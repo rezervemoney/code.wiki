@@ -1,5 +1,5 @@
 # BridgeL1
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/cdbb7f18fee48a117d03fc86c201100b056b7001/contracts/periphery/bridge/BridgeL1.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/7385cc5593f71816f413d7c3c153536ce8c8a383/contracts/periphery/bridge/BridgeL1.sol)
 
 **Inherits:**
 [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), OAppRead, OAppOptionsType3, [IBridgeL1](/contracts/interfaces/IBridgeL1.sol/interface.IBridgeL1.md)
