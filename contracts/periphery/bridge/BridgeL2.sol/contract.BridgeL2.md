@@ -1,0 +1,236 @@
+# BridgeL2
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/033ef9e8be9abfcd85d30805a2afd301a98ee9b7/contracts/periphery/bridge/BridgeL2.sol)
+
+**Inherits:**
+[AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), OAppRead, OAppOptionsType3, [IBridgeL2](/contracts/interfaces/IBridgeL2.sol/interface.IBridgeL2.md)
+
+
+## State Variables
+### READ_CHANNEL
+The read channel
+
+
+```solidity
+uint32 public READ_CHANNEL;
+```
+
+
+### READ_TYPE
+Message type identifier for read operations
+
+
+```solidity
+uint16 public constant READ_TYPE = 1;
+```
+
+
+### LIQUID_STAKING_MAINNET
+The liquid staking
+
+
+```solidity
+address public immutable LIQUID_STAKING_MAINNET = 0xB33f4B9C6f0624EdeAE8881c97381837760D52CB;
+```
+
+
+### BRIDGE_MAINNET
+
+```solidity
+address public immutable BRIDGE_MAINNET = 0x507427Db12766d70445C85e683eFD30143Bf99DF;
+```
+
+
+### MAINNET_EID
+The mainnet eid
+
+
+```solidity
+uint32 public immutable MAINNET_EID = 30101;
+```
+
+
+### eid
+
+```solidity
+uint32 public immutable eid;
+```
+
+
+### liquidStaking
+
+```solidity
+IStaking4626L2 public liquidStaking;
+```
+
+
+### treasury
+
+```solidity
+IAppTreasury public treasury;
+```
+
+
+### rzr
+
+```solidity
+IOFT public immutable rzr;
+```
+
+
+## Functions
+### constructor
+
+Initialize the contract
+
+
+```solidity
+constructor(
+    uint32 _eid,
+    uint32 _readChannel,
+    address _endpoint,
+    address _authority,
+    address _liquidStaking,
+    address _treasury,
+    address _rzr
+) OAppRead(_endpoint, msg.sender) Ownable(msg.sender);
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`_eid`|`uint32`|The EID of the L2 chain|
+|`_readChannel`|`uint32`|The read channel to use|
+|`_endpoint`|`address`|The endpoint to use|
+|`_authority`|`address`|The address of the authority|
+|`_liquidStaking`|`address`|The address of the liquid staking|
+|`_treasury`|`address`|The address of the treasury|
+|`_rzr`|`address`||
+
+
+### receive
+
+
+```solidity
+receive() external payable;
+```
+
+### _checkOwner
+
+
+```solidity
+function _checkOwner() internal view virtual override;
+```
+
+### flushToL1
+
+
+```solidity
+function flushToL1() external payable onlyExecutor;
+```
+
+### setReadChannel
+
+
+```solidity
+function setReadChannel(uint32 _channelId, bool _active) public virtual override onlyGovernor;
+```
+
+### syncRate
+
+Sync the rate of the bridge
+
+
+```solidity
+function syncRate(bytes calldata _extraOptions) external payable onlyExecutor returns (MessagingReceipt memory);
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`_extraOptions`|`bytes`|Extra options for the read|
+
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`<none>`|`MessagingReceipt`|receipt LayerZero messaging receipt containing transaction details|
+
+
+### quoteReadFee
+
+Quote the read fee
+
+
+```solidity
+function quoteReadFee(bytes calldata _extraOptions) external view returns (MessagingFee memory fee);
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`_extraOptions`|`bytes`|Extra options for the read|
+
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`fee`|`MessagingFee`|The fee to pay for the read|
+
+
+### _getCmd
+
+Internal function to build the LayerZero read command for target function execution
+
+
+```solidity
+function _getCmd() internal view returns (bytes memory);
+```
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`<none>`|`bytes`|cmd Encoded read command for LayerZero execution|
+
+
+### _readData
+
+Internal function to read data from a single bridge on the target chain
+
+
+```solidity
+function _readData(uint256 fee, bytes calldata _extraOptions) internal returns (MessagingReceipt memory);
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`fee`|`uint256`|The fee to pay for the read|
+|`_extraOptions`|`bytes`|Extra options for the read|
+
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`<none>`|`MessagingReceipt`|receipt LayerZero messaging receipt containing transaction details|
+
+
+### data
+
+Get the state of the bridge
+
+*This function is used to get the state of the bridge*
+
+
+```solidity
+function data() public view returns (uint32 _eid, uint256 _rzrReserves, uint256 _usdReserves);
+```
+
+### _lzReceive
+
+Internal function to process the received data from the target chain
+
+
+```solidity
+function _lzReceive(Origin calldata, bytes32, bytes calldata _message, address, bytes calldata) internal override;
+```
+
