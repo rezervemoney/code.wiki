@@ -1,0 +1,116 @@
+# DiaAdapterOracle
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/f534c112084c4ce1c39530148ab7177a3227a48e/contracts/oracles/pricefeeds/v2/DiaAdapterOracle.sol)
+
+**Inherits:**
+[IOracleV2](/contracts/interfaces/IOracleV2.sol/interface.IOracleV2.md), [IAggregatorV3](/contracts/interfaces/IAggregatorV3.sol/interface.IAggregatorV3.md)
+
+
+## State Variables
+### DIAL_ORACLE
+
+```solidity
+IDiaOracle public immutable DIAL_ORACLE;
+```
+
+
+### asset
+
+```solidity
+IERC20Metadata public immutable asset;
+```
+
+
+### key
+
+```solidity
+string public key;
+```
+
+
+## Functions
+### constructor
+
+
+```solidity
+constructor(IDiaOracle _diaOracle, string memory _key, address _asset);
+```
+
+### description
+
+
+```solidity
+function description() external pure returns (string memory);
+```
+
+### version
+
+
+```solidity
+function version() external pure returns (uint256);
+```
+
+### getPriceForAmount
+
+Get the price of an asset for a given amount
+
+*If the asset is an LP token, the RZR and USD amounts are the amounts of RZR and USD in the LP*
+
+
+```solidity
+function getPriceForAmount(uint256)
+    external
+    view
+    override
+    returns (uint256 rzrAssets, uint256 usdAssets, uint256 lastUpdatedAt);
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`<none>`|`uint256`||
+
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`rzrAssets`|`uint256`|The amount of RZR assets|
+|`usdAssets`|`uint256`|The amount of USD assets|
+|`lastUpdatedAt`|`uint256`|The timestamp of the last update|
+
+
+### latestAnswer
+
+
+```solidity
+function latestAnswer() external view returns (int256);
+```
+
+### decimals
+
+
+```solidity
+function decimals() external pure returns (uint8);
+```
+
+### latestRoundData
+
+
+```solidity
+function latestRoundData()
+    public
+    view
+    override
+    returns (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound);
+```
+
+### getRoundData
+
+
+```solidity
+function getRoundData(uint80)
+    external
+    view
+    override
+    returns (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound);
+```
+

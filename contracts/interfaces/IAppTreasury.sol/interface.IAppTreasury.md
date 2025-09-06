@@ -1,0 +1,357 @@
+# IAppTreasury
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/f534c112084c4ce1c39530148ab7177a3227a48e/contracts/interfaces/IAppTreasury.sol)
+
+
+## Functions
+### app
+
+Gets the app
+
+
+```solidity
+function app() external view returns (IApp app_);
+```
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`app_`|`IApp`|The app|
+
+
+### deposit
+
+allow approved address to deposit an asset for app
+
+
+```solidity
+function deposit(uint256 _amount, address _token, uint256 _profit) external returns (uint256 send_);
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`_amount`|`uint256`|uint256 amount of token to deposit|
+|`_token`|`address`|address of token to deposit|
+|`_profit`|`uint256`|uint256 amount of profit to mint|
+
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`send_`|`uint256`|uint256 amount of app minted|
+
+
+### tokenValueE18
+
+Returns the value of a token in RZR, 18 decimals
+
+
+```solidity
+function tokenValueE18(address _token, uint256 _amount) external view returns (uint256 rzrValue_, uint256 usdValue_);
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`_token`|`address`|The address of the token|
+|`_amount`|`uint256`|The amount of the token|
+
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`rzrValue_`|`uint256`|The value of the token in RZR|
+|`usdValue_`|`uint256`|The value of the token in USD|
+
+
+### tokenValueE18
+
+Returns the value of a token in RZR, 18 decimals
+
+
+```solidity
+function tokenValueE18(address _token) external view returns (uint256 rzrValue_, uint256 usdValue_);
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`_token`|`address`|The address of the token|
+
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`rzrValue_`|`uint256`|The value of the token in RZR|
+|`usdValue_`|`uint256`|The value of the token in USD|
+
+
+### manage
+
+allow approved address to manage the reserves of the treasury
+
+
+```solidity
+function manage(address _token, uint256 _amount, address _recipient)
+    external
+    returns (uint256 rzrValue_, uint256 usdValue_);
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`_token`|`address`|address of the token to manage|
+|`_amount`|`uint256`|amount of the token to manage|
+|`_recipient`|`address`|address of the recipient|
+
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`rzrValue_`|`uint256`|amount of app that was managed in RZR terms|
+|`usdValue_`|`uint256`|amount of app that was managed in USD terms|
+
+
+### enable
+
+allow approved address to enable a token as a reserve
+
+
+```solidity
+function enable(address _address) external;
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`_address`|`address`|address to enable|
+
+
+### disable
+
+allow approved address to disable a token as a reserve
+
+
+```solidity
+function disable(address _address) external;
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`_address`|`address`|address to disable|
+
+
+### totalReservesUsd
+
+Returns the total reserves of the treasury in USD terms (including credit and debit)
+
+*This is the total USD reserves of the treasury, including credit and debit*
+
+
+```solidity
+function totalReservesUsd() external view returns (uint256);
+```
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`<none>`|`uint256`|totalReserves_ The total reserves of the treasury in USD terms|
+
+
+### totalReservesRzr
+
+Returns the total reserves of the treasury in RZR terms (including credit and debit)
+
+*This is the total RZR reserves of the treasury, including credit and debit*
+
+
+```solidity
+function totalReservesRzr() external view returns (uint256);
+```
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`<none>`|`uint256`|totalReserves_ The total reserves of the treasury in RZR terms|
+
+
+### setReserveFee
+
+Sets the reserve fee
+
+
+```solidity
+function setReserveFee(uint256 _reserveFee) external;
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`_reserveFee`|`uint256`|The new reserve fee|
+
+
+### syncReserves
+
+Syncs the reserves of the treasury
+
+
+```solidity
+function syncReserves() external returns (uint256 usdReserves, uint256 rzrReserves);
+```
+
+### calculateReserves
+
+Calculates the total reserves of the treasury in RZR terms (including credit and debit)
+
+
+```solidity
+function calculateReserves() external view returns (uint256 usdReserves_, uint256 rzrReserves_);
+```
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`usdReserves_`|`uint256`|The total reserves of the treasury in USD terms|
+|`rzrReserves_`|`uint256`|The total reserves of the treasury in RZR terms|
+
+
+### reserveFee
+
+Gets the reserve fee
+
+
+```solidity
+function reserveFee() external view returns (uint256 reserveFee_);
+```
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`reserveFee_`|`uint256`|The reserve fee|
+
+
+### appOracle
+
+Gets the app oracle
+
+
+```solidity
+function appOracle() external view returns (IAppOracle appOracle_);
+```
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`appOracle_`|`IAppOracle`|The app oracle|
+
+
+### enabledTokens
+
+Gets the enabled tokens
+
+
+```solidity
+function enabledTokens(address _token) external view returns (bool enabledTokens_);
+```
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`enabledTokens_`|`bool`|The enabled tokens|
+
+
+### tokens
+
+Gets the tokens enabled in the treasury
+
+
+```solidity
+function tokens() external view returns (address[] memory tokens_);
+```
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`tokens_`|`address[]`|The tokens|
+
+
+### tokenAt
+
+Gets the token at a given index in the enabled tokens array
+
+
+```solidity
+function tokenAt(uint256 _index) external view returns (address token_);
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`_index`|`uint256`|The index of the token|
+
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`token_`|`address`|The token at the given index|
+
+
+### enabledTokensLength
+
+Gets the number of enabled tokens
+
+
+```solidity
+function enabledTokensLength() external view returns (uint256 length_);
+```
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`length_`|`uint256`|The number of enabled tokens|
+
+
+## Events
+### Deposit
+
+```solidity
+event Deposit(address indexed token, uint256 amount, uint256 usdValue, uint256 rzrValue);
+```
+
+### Withdrawal
+
+```solidity
+event Withdrawal(address indexed token, uint256 amount, uint256 usdValue, uint256 rzrValue);
+```
+
+### Managed
+
+```solidity
+event Managed(address indexed token, uint256 amount);
+```
+
+### ReservesAudited
+
+```solidity
+event ReservesAudited(uint256 indexed totalReserves, uint256 indexed totalReservesWithCredit);
+```
+
+### Minted
+
+```solidity
+event Minted(address indexed caller, address indexed recipient, uint256 amount);
+```
+
+### TokenEnabled
+
+```solidity
+event TokenEnabled(address addr, bool result);
+```
+
+### ReserveFeeSet
+
+```solidity
+event ReserveFeeSet(uint256 newFee, uint256 oldFee);
+```
+
