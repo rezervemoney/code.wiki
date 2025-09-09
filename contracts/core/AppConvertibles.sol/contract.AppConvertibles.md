@@ -1,5 +1,5 @@
 # AppConvertibles
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/45c75a9ac49994c3042fc45d5c1a6bbe01ce0437/contracts/core/AppConvertibles.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/87a30f8156cf009ff9ad037ca3c5fd48a6dedb0c/contracts/core/AppConvertibles.sol)
 
 **Inherits:**
 [IAppConvertibles](/contracts/interfaces/IAppConvertibles.sol/interface.IAppConvertibles.md), [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), ERC721EnumerableUpgradeable, ReentrancyGuardUpgradeable
@@ -339,13 +339,14 @@ Redeem a convertible position for loan tokens + accumulated interest
 
 
 ```solidity
-function redeem(uint256 tokenId) external nonReentrant onlyOwnerOrAuthorized(tokenId);
+function redeem(uint256 tokenId, bool unwrap4626) external nonReentrant onlyOwnerOrAuthorized(tokenId);
 ```
 **Parameters**
 
 |Name|Type|Description|
 |----|----|-----------|
 |`tokenId`|`uint256`|The NFT token ID to redeem|
+|`unwrap4626`|`bool`|Whether to unwrap the loan tokens from the 4626 vault|
 
 
 ### split
@@ -370,7 +371,7 @@ Claim interest from a convertible position
 
 
 ```solidity
-function claimInterest(uint256 tokenId)
+function claimInterest(uint256 tokenId, bool unwrap4626)
     external
     nonReentrant
     returns (uint256 interestClaimed, uint256 totalInterestClaimed);
@@ -380,6 +381,7 @@ function claimInterest(uint256 tokenId)
 |Name|Type|Description|
 |----|----|-----------|
 |`tokenId`|`uint256`|The NFT token ID to claim interest from|
+|`unwrap4626`|`bool`|Whether to unwrap the interest from the 4626 vault|
 
 **Returns**
 
@@ -595,5 +597,12 @@ function _getStakingPower(IERC20 loanToken, uint256 amount, uint256 duration)
     internal
     view
     returns (uint256 stakingPower);
+```
+
+### _onlyOwnerOrAuthorized
+
+
+```solidity
+function _onlyOwnerOrAuthorized(uint256 tokenId) internal view;
 ```
 

@@ -1,5 +1,5 @@
 # TotalReservesOracle
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/45c75a9ac49994c3042fc45d5c1a6bbe01ce0437/contracts/oracles/crosschain/TotalReservesOracle.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/87a30f8156cf009ff9ad037ca3c5fd48a6dedb0c/contracts/oracles/crosschain/TotalReservesOracle.sol)
 
 **Inherits:**
 [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), [ITotalReservesOracle](/contracts/interfaces/ITotalReservesOracle.sol/interface.ITotalReservesOracle.md)

@@ -1,5 +1,5 @@
 # AppAccessControlled
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/45c75a9ac49994c3042fc45d5c1a6bbe01ce0437/contracts/core/AppAccessControlled.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/87a30f8156cf009ff9ad037ca3c5fd48a6dedb0c/contracts/core/AppAccessControlled.sol)
 
 **Inherits:**
 Initializable
@@ -224,6 +224,83 @@ function setFeeMProjectId(address registry, uint256 projectID) external onlyGove
 
 ```solidity
 function _ensureUnpaused() internal view;
+```
+
+### _onlyBridgeOrGovernor
+
+
+```solidity
+function _onlyBridgeOrGovernor() internal view;
+```
+
+### _onlyGovernor
+
+
+```solidity
+function _onlyGovernor() internal view;
+```
+
+### _onlyGuardianOrGovernor
+
+
+```solidity
+function _onlyGuardianOrGovernor() internal view;
+```
+
+### _onlyGuardian
+
+
+```solidity
+function _onlyGuardian() internal view;
+```
+
+### _onlyPolicy
+
+
+```solidity
+function _onlyPolicy() internal view;
+```
+
+### _onlyReserveManager
+
+
+```solidity
+function _onlyReserveManager() internal view;
+```
+
+### _onlyReserveDepositor
+
+
+```solidity
+function _onlyReserveDepositor() internal view;
+```
+
+### _onlyExecutor
+
+
+```solidity
+function _onlyExecutor() internal view;
+```
+
+### _onlyBondManager
+
+
+```solidity
+function _onlyBondManager() internal view;
+```
+
+### _onlyTreasury
+
+
+```solidity
+function _onlyTreasury() internal view;
+```
+
+### _onlyBridge
+
+
+```solidity
+function _onlyBridge() internal view;
 ```
 
 ## Events

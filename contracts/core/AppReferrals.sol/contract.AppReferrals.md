@@ -1,5 +1,5 @@
 # AppReferrals
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/45c75a9ac49994c3042fc45d5c1a6bbe01ce0437/contracts/core/AppReferrals.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/87a30f8156cf009ff9ad037ca3c5fd48a6dedb0c/contracts/core/AppReferrals.sol)
 
 **Inherits:**
 [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), ReentrancyGuardUpgradeable, [IAppReferrals](/contracts/interfaces/IAppReferrals.sol/interface.IAppReferrals.md)
@@ -314,6 +314,16 @@ function stakeWithReferral(uint256 amount, uint256 declaredValue, bytes8 _referr
 |`tokenId`|`uint256`|tokenId_ The ID of the created stake position NFT|
 |`taxPaid`|`uint256`|taxPaid_ The amount of tax paid|
 
+
+### lendWithReferral
+
+
+```solidity
+function lendWithReferral(uint256 amount, bytes8 _referralCode, address _to)
+    external
+    nonReentrant
+    returns (uint256 tokenId, uint256 taxPaid);
+```
 
 ### stakeIntoLSTWithReferral
 

@@ -1,5 +1,5 @@
 # IAppConvertibles
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/45c75a9ac49994c3042fc45d5c1a6bbe01ce0437/contracts/interfaces/IAppConvertibles.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/87a30f8156cf009ff9ad037ca3c5fd48a6dedb0c/contracts/interfaces/IAppConvertibles.sol)
 
 **Inherits:**
 IERC721Enumerable
@@ -42,13 +42,16 @@ Claim interest from a convertible position
 
 
 ```solidity
-function claimInterest(uint256 tokenId) external returns (uint256 interestClaimed, uint256 totalInterestClaimed);
+function claimInterest(uint256 tokenId, bool unwrap4626)
+    external
+    returns (uint256 interestClaimed, uint256 totalInterestClaimed);
 ```
 **Parameters**
 
 |Name|Type|Description|
 |----|----|-----------|
 |`tokenId`|`uint256`|The NFT token ID to claim interest from|
+|`unwrap4626`|`bool`|Whether to unwrap the interest from the 4626 vault|
 
 **Returns**
 
@@ -450,13 +453,14 @@ Redeem a convertible position for loan tokens + accumulated interest
 
 
 ```solidity
-function redeem(uint256 tokenId) external;
+function redeem(uint256 tokenId, bool unwrap4626) external;
 ```
 **Parameters**
 
 |Name|Type|Description|
 |----|----|-----------|
 |`tokenId`|`uint256`|The NFT token ID to redeem|
+|`unwrap4626`|`bool`|Whether to unwrap the loan tokens from the 4626 vault|
 
 
 ### split
@@ -707,7 +711,7 @@ Position data structure for convertible positions
 
 ```solidity
 struct Position {
-    IERC20 asset;
+    IERC4626 asset;
     uint256 amountStaked;
     uint256 amountConvertible;
     uint256 stakingPower;
@@ -724,7 +728,7 @@ struct Position {
 
 |Name|Type|Description|
 |----|----|-----------|
-|`asset`|`IERC20`||
+|`asset`|`IERC4626`||
 |`amountStaked`|`uint256`|Amount of loan tokens staked in this position|
 |`amountConvertible`|`uint256`|Amount of RZR tokens convertible in this position|
 |`stakingPower`|`uint256`||
