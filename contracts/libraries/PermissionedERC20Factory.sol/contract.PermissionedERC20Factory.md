@@ -1,5 +1,5 @@
 # PermissionedERC20Factory
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/75819c48b1a3739f813906ad1ae1b895b8be8233/contracts/libraries/PermissionedERC20Factory.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/45c75a9ac49994c3042fc45d5c1a6bbe01ce0437/contracts/libraries/PermissionedERC20Factory.sol)
 
 **Inherits:**
 [IPermissionedERC20Factory](/contracts/interfaces/IPermissionedERC20Factory.sol/interface.IPermissionedERC20Factory.md)

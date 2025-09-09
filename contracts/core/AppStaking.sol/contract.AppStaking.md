@@ -1,5 +1,5 @@
 # AppStaking
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/75819c48b1a3739f813906ad1ae1b895b8be8233/contracts/core/AppStaking.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/45c75a9ac49994c3042fc45d5c1a6bbe01ce0437/contracts/core/AppStaking.sol)
 
 **Inherits:**
 [IAppStaking](/contracts/interfaces/IAppStaking.sol/interface.IAppStaking.md), [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), ERC721EnumerableUpgradeable, ReentrancyGuardUpgradeable
@@ -115,7 +115,7 @@ Initializes the staking contract
 ```solidity
 function initialize(address _appToken, address _trackingToken, address _authority, address _burner)
     public
-    reinitializer(3);
+    reinitializer(4);
 ```
 **Parameters**
 
