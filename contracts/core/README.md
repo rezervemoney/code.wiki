@@ -17,4 +17,7 @@
 - [RZR](RZR.sol/contract.RZR.md)
 - [RebaseController](RebaseController.sol/contract.RebaseController.md)
 - [Staking4626](Staking4626.sol/contract.Staking4626.md)
+- [USD69](USD69.sol/contract.USD69.md)
+- [USD69Bond](USD69Bond.sol/contract.USD69Bond.md)
+- [USD69Treasury](USD69Treasury.sol/contract.USD69Treasury.md)
 - [sRZR](sRZR.sol/contract.sRZR.md)

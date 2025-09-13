@@ -1,5 +1,5 @@
 # PermissionedERC20
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/300feb635a286df5bcfcfefabf7228c6f83cf9bc/contracts/libraries/PermissionedERC20.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/5331dd38f5b75feafed48e2010201cb8ba61cfef/contracts/libraries/PermissionedERC20.sol)
 
 **Inherits:**
 ERC20, [IPermissionedERC20](/contracts/interfaces/IPermissionedERC20.sol/interface.IPermissionedERC20.md)
@@ -173,6 +173,13 @@ function transferFrom(address from, address to, uint256 value) public override(E
 |----|----|-----------|
 |`<none>`|`bool`|bool True if the transfer is successful, false otherwise|
 
+
+### _onlyPermissionedContract
+
+
+```solidity
+function _onlyPermissionedContract() internal view;
+```
 
 ## Events
 ### PermissionedContractUpdated

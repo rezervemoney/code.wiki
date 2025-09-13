@@ -1,5 +1,5 @@
 # sRZR
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/300feb635a286df5bcfcfefabf7228c6f83cf9bc/contracts/core/sRZR.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/5331dd38f5b75feafed48e2010201cb8ba61cfef/contracts/core/sRZR.sol)
 
 **Inherits:**
 ERC20Permit, [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md)
@@ -145,6 +145,13 @@ function transferFrom(address from, address to, uint256 value) public override r
 |----|----|-----------|
 |`<none>`|`bool`|bool True if the transfer is successful, false otherwise|
 
+
+### _onlyStakingContract
+
+
+```solidity
+function _onlyStakingContract() internal view;
+```
 
 ## Events
 ### StakingContractUpdated
