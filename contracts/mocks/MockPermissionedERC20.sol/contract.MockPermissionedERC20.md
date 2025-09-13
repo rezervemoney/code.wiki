@@ -1,5 +1,5 @@
 # MockPermissionedERC20
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/5331dd38f5b75feafed48e2010201cb8ba61cfef/contracts/mocks/MockPermissionedERC20.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/55ed7511931a16f591cb9fe32eeb45dd9335139c/contracts/mocks/MockPermissionedERC20.sol)
 
 **Inherits:**
 ERC20, [IPermissionedERC20](/contracts/interfaces/IPermissionedERC20.sol/interface.IPermissionedERC20.md)

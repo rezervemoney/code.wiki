@@ -1,5 +1,5 @@
 # Staking4626L2
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/5331dd38f5b75feafed48e2010201cb8ba61cfef/contracts/periphery/bridge/Staking4626L2.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/55ed7511931a16f591cb9fe32eeb45dd9335139c/contracts/periphery/bridge/Staking4626L2.sol)
 
 **Inherits:**
 [IStaking4626L2](/contracts/interfaces/IStaking4626L2.sol/interface.IStaking4626L2.md), [OFTProxy](/contracts/periphery/oft/OFTProxy.sol/abstract.OFTProxy.md), [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md)

@@ -1,0 +1,364 @@
+# IUSD69Treasury
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/55ed7511931a16f591cb9fe32eeb45dd9335139c/contracts/interfaces/IUSD69Treasury.sol)
+
+Interface for USD69 Treasury that manages asset-backed stablecoin operations
+
+
+## Functions
+### usd69
+
+The USD69 token
+
+
+```solidity
+function usd69() external view returns (IApp usd69_);
+```
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`usd69_`|`IApp`|The USD69 token|
+
+
+### appOracle
+
+The App Oracle
+
+
+```solidity
+function appOracle() external view returns (IAppOracle appOracle_);
+```
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`appOracle_`|`IAppOracle`|The App Oracle|
+
+
+### assetInfos
+
+The Asset Info
+
+
+```solidity
+function assetInfos(IERC20 asset) external view returns (AssetInfo memory);
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`asset`|`IERC20`|The asset|
+
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`<none>`|`AssetInfo`|assetInfo_ The Asset Info|
+
+
+### initialize
+
+Initialize the contract
+
+
+```solidity
+function initialize(address _authority, address _usd69, address _appOracle) external;
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`_authority`|`address`|The authority address|
+|`_usd69`|`address`|The address of the USD69 token|
+|`_appOracle`|`address`|The address of the app oracle|
+
+
+### mint
+
+Mint function is only callable by the policy
+
+*This function is only callable by the policy*
+
+
+```solidity
+function mint(IERC20 asset, address account_, uint256 amount_) external;
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`asset`|`IERC20`|The asset to mint against|
+|`account_`|`address`|The address of the recipient|
+|`amount_`|`uint256`|The amount of tokens to mint|
+
+
+### borrow
+
+Borrow assets from the treasury
+
+
+```solidity
+function borrow(IERC20 asset, address destination, uint256 amount_) external;
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`asset`|`IERC20`|The asset to borrow|
+|`destination`|`address`|The destination address for the borrowed assets|
+|`amount_`|`uint256`|The amount to borrow|
+
+
+### repay
+
+Repay borrowed assets to the treasury
+
+
+```solidity
+function repay(IERC20 asset, uint256 amount_) external;
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`asset`|`IERC20`|The asset to repay|
+|`amount_`|`uint256`|The amount to repay|
+
+
+### burn
+
+Burn function is only callable by the policy
+
+*This function is only callable by the policy*
+
+
+```solidity
+function burn(uint256 amountToBurn, IERC20 asset) external;
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`amountToBurn`|`uint256`|The amount of tokens to burn|
+|`asset`|`IERC20`|The asset to burn|
+
+
+### setAsset
+
+Set asset configuration
+
+
+```solidity
+function setAsset(IERC20 asset, uint256 price, uint256 redeemFee, uint256 supplyCap) external;
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`asset`|`IERC20`|The asset to configure|
+|`price`|`uint256`|The price of the asset|
+|`redeemFee`|`uint256`|The redeem fee for the asset|
+|`supplyCap`|`uint256`|The supply cap for the asset|
+
+
+### setAssetSupplyCap
+
+Set asset supply cap
+
+
+```solidity
+function setAssetSupplyCap(IERC20 asset, uint256 supplyCap) external;
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`asset`|`IERC20`|The asset to configure|
+|`supplyCap`|`uint256`|The new supply cap|
+
+
+### disableAsset
+
+Disable an asset
+
+
+```solidity
+function disableAsset(IERC20 asset) external;
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`asset`|`IERC20`|The asset to pause|
+
+
+### enableAsset
+
+Enable an asset
+
+
+```solidity
+function enableAsset(IERC20 asset) external;
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`asset`|`IERC20`|The asset to unpause|
+
+
+### assets
+
+Get the assets
+
+
+```solidity
+function assets() external view returns (address[] memory);
+```
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`<none>`|`address[]`|assets_ The assets|
+
+
+## Events
+### AssetSet
+The Asset Set Event
+
+
+```solidity
+event AssetSet(IERC20 asset, uint256 price, uint256 redeemFee, uint256 supplyCap);
+```
+
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`asset`|`IERC20`|The asset|
+|`price`|`uint256`|The price of the asset|
+|`redeemFee`|`uint256`|The redeem fee of the asset|
+|`supplyCap`|`uint256`|The supply cap of the asset|
+
+### AssetSupplyCapSet
+The Asset Supply Cap Set Event
+
+
+```solidity
+event AssetSupplyCapSet(IERC20 asset, uint256 supplyCap);
+```
+
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`asset`|`IERC20`|The asset|
+|`supplyCap`|`uint256`|The supply cap of the asset|
+
+### AssetPaused
+The Asset Paused Event
+
+
+```solidity
+event AssetPaused(IERC20 asset);
+```
+
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`asset`|`IERC20`|The asset|
+
+### AssetUnpaused
+The Asset Unpaused Event
+
+
+```solidity
+event AssetUnpaused(IERC20 asset);
+```
+
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`asset`|`IERC20`|The asset|
+
+### Borrowed
+The Borrowed Event
+
+
+```solidity
+event Borrowed(IERC20 asset, address destination, uint256 amount);
+```
+
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`asset`|`IERC20`|The asset|
+|`destination`|`address`|The destination of the borrowed assets|
+|`amount`|`uint256`|The amount of the borrowed assets|
+
+### Repaid
+The Repaid Event
+
+
+```solidity
+event Repaid(IERC20 asset, address destination, uint256 amount);
+```
+
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`asset`|`IERC20`|The asset|
+|`destination`|`address`|The destination of the repaid assets|
+|`amount`|`uint256`|The amount of the repaid assets|
+
+### Burned
+The Burned Event
+
+
+```solidity
+event Burned(IERC20 asset, address destination, uint256 amount);
+```
+
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`asset`|`IERC20`|The asset|
+|`destination`|`address`|The destination of the burned assets|
+|`amount`|`uint256`|The amount of the burned assets|
+
+### Minted
+The Minted Event
+
+
+```solidity
+event Minted(IERC20 asset, address destination, uint256 amount);
+```
+
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`asset`|`IERC20`|The asset|
+|`destination`|`address`|The destination of the minted assets|
+|`amount`|`uint256`|The amount of the minted assets|
+
+## Structs
+### AssetInfo
+The Asset Info
+
+
+```solidity
+struct AssetInfo {
+    uint256 price;
+    uint256 redeemFee;
+    uint256 supplied;
+    uint256 borrowed;
+    uint256 supplyCap;
+}
+```
+

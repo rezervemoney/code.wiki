@@ -1,5 +1,5 @@
 # USD69
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/5331dd38f5b75feafed48e2010201cb8ba61cfef/contracts/core/USD69.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/55ed7511931a16f591cb9fe32eeb45dd9335139c/contracts/core/USD69.sol)
 
 **Inherits:**
 ERC20Permit, [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), [IApp](/contracts/interfaces/IApp.sol/interface.IApp.md)
@@ -51,7 +51,7 @@ Burn function is only callable by the policy
 
 
 ```solidity
-function burn(uint256 amount) external override whenNotPaused;
+function burn(uint256 amount) external override onlyPolicy whenNotPaused;
 ```
 **Parameters**
 

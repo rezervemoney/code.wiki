@@ -1,8 +1,8 @@
 # USD69Bond
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/5331dd38f5b75feafed48e2010201cb8ba61cfef/contracts/core/USD69Bond.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/55ed7511931a16f591cb9fe32eeb45dd9335139c/contracts/core/USD69Bond.sol)
 
 **Inherits:**
-ERC4626, [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md)
+ERC4626Upgradeable, [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md)
 
 A token that is locked for a period of time
 
@@ -13,7 +13,7 @@ The time at which the token is unlocked
 
 
 ```solidity
-uint256 public immutable unlockTime;
+uint256 public unlockTime;
 ```
 
 
@@ -29,15 +29,19 @@ uint256 public maxSupply;
 
 
 ## Functions
-### constructor
+### initialize
 
 Constructor
 
 
 ```solidity
-constructor(address _authority, string memory _name, string memory _symbol, IERC20 _underlying, uint256 _unlockTime)
-    ERC20(_name, _symbol)
-    ERC4626(_underlying);
+function initialize(
+    address _authority,
+    string memory _name,
+    string memory _symbol,
+    IERC20 _underlying,
+    uint256 _unlockTime
+) external initializer;
 ```
 **Parameters**
 
@@ -54,9 +58,15 @@ constructor(address _authority, string memory _name, string memory _symbol, IERC
 
 Set the max supply of the token
 
+*This function is only callable by the guardian or governor*
+
+*If the max supply is less than the current max supply, the function is only callable by the guardian or governor*
+
+*If the max supply is greater than the current max supply, the function is only callable by the governor*
+
 
 ```solidity
-function setMaxSupply(uint256 _maxSupply) public onlyGovernor;
+function setMaxSupply(uint256 _maxSupply) public;
 ```
 **Parameters**
 
@@ -105,52 +115,6 @@ function maxMint(address) public view override returns (uint256);
 |Name|Type|Description|
 |----|----|-----------|
 |`<none>`|`uint256`|The max amount of shares the account can mint|
-
-
-### redeem
-
-Burn requested shares and transfer corresponding underlying tokens from the vault to the receiver
-
-
-```solidity
-function redeem(uint256 shares, address receiver, address owner) public override returns (uint256 assets);
-```
-**Parameters**
-
-|Name|Type|Description|
-|----|----|-----------|
-|`shares`|`uint256`||
-|`receiver`|`address`|Account to receive the withdrawn assets|
-|`owner`|`address`|Account holding the shares to burn.|
-
-**Returns**
-
-|Name|Type|Description|
-|----|----|-----------|
-|`assets`|`uint256`|Amount of assets transferred|
-
-
-### withdraw
-
-Transfer requested amount of underlying tokens from the vault and decrease account's shares balance
-
-
-```solidity
-function withdraw(uint256 assets, address receiver, address owner) public override returns (uint256 shares);
-```
-**Parameters**
-
-|Name|Type|Description|
-|----|----|-----------|
-|`assets`|`uint256`||
-|`receiver`|`address`|Account to receive the withdrawn assets|
-|`owner`|`address`|Account holding the shares to burn|
-
-**Returns**
-
-|Name|Type|Description|
-|----|----|-----------|
-|`shares`|`uint256`|Amount of shares burned|
 
 
 ### previewRedeem
