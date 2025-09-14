@@ -1,5 +1,5 @@
 # USD69Treasury
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/0a3e6b3e26e0b2393d6b5ddf77dd82f7f7d84758/contracts/core/usd69/USD69Treasury.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/8c4351adf5679577daf2434e9968b1907495c791/contracts/core/usd69/USD69Treasury.sol)
 
 **Inherits:**
 [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), ReentrancyGuardUpgradeable, [IUSD69Treasury](/contracts/interfaces/IUSD69Treasury.sol/interface.IUSD69Treasury.md)
@@ -72,7 +72,7 @@ Initialize the contract
 
 
 ```solidity
-function initialize(address _authority, address _usd69, address _appOracle) external reinitializer(2);
+function initialize(address _authority, address _usd69, address _appOracle) external reinitializer(3);
 ```
 **Parameters**
 
