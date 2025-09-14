@@ -1,10 +1,10 @@
 # USD69
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/55ed7511931a16f591cb9fe32eeb45dd9335139c/contracts/core/USD69.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/21156bae33272d906c1022af02add449c2b61d2b/contracts/core/USD69.sol)
 
 **Inherits:**
 ERC20Permit, [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), [IApp](/contracts/interfaces/IApp.sol/interface.IApp.md)
 
-USD69 is a stablecoin that is used to lock debt for the protocol
+USD69 is a stablecoin that is used to lock debt for the Rezerve.money protocol
 
 
 ## Functions

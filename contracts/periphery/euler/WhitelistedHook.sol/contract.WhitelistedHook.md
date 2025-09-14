@@ -1,5 +1,5 @@
 # WhitelistedHook
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/55ed7511931a16f591cb9fe32eeb45dd9335139c/contracts/periphery/euler/WhitelistedHook.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/21156bae33272d906c1022af02add449c2b61d2b/contracts/periphery/euler/WhitelistedHook.sol)
 
 **Inherits:**
 [BaseHookTarget](/contracts/periphery/euler/BaseHookTarget.sol/abstract.BaseHookTarget.md), [SelectorAccessControl](/contracts/periphery/euler/SelectorAccessControl.sol/abstract.SelectorAccessControl.md)

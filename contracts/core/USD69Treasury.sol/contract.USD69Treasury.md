@@ -1,5 +1,5 @@
 # USD69Treasury
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/55ed7511931a16f591cb9fe32eeb45dd9335139c/contracts/core/USD69Treasury.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/21156bae33272d906c1022af02add449c2b61d2b/contracts/core/USD69Treasury.sol)
 
 **Inherits:**
 [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), ReentrancyGuardUpgradeable, [IUSD69Treasury](/contracts/interfaces/IUSD69Treasury.sol/interface.IUSD69Treasury.md)
@@ -98,7 +98,11 @@ Mint function is only callable by the policy
 
 
 ```solidity
-function mint(IERC20 asset, address account_, uint256 amount_) external nonReentrant whenNotPaused;
+function mint(IERC20 asset, address account_, uint256 amount_)
+    external
+    nonReentrant
+    whenNotPaused
+    returns (uint256 mintAmount);
 ```
 **Parameters**
 
@@ -107,6 +111,12 @@ function mint(IERC20 asset, address account_, uint256 amount_) external nonReent
 |`asset`|`IERC20`|The asset to mint against|
 |`account_`|`address`|The address of the recipient|
 |`amount_`|`uint256`|The amount of tokens to mint|
+
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`mintAmount`|`uint256`|The amount of tokens minted|
 
 
 ### borrow
@@ -150,7 +160,7 @@ Burn function is only callable by the policy
 
 
 ```solidity
-function burn(uint256 amountToBurn, IERC20 asset) external whenNotPaused nonReentrant;
+function burn(uint256 amountToBurn, IERC20 asset) external whenNotPaused nonReentrant returns (uint256 redeemAmount);
 ```
 **Parameters**
 
@@ -158,6 +168,12 @@ function burn(uint256 amountToBurn, IERC20 asset) external whenNotPaused nonReen
 |----|----|-----------|
 |`amountToBurn`|`uint256`|The amount of tokens to burn|
 |`asset`|`IERC20`|The asset to burn|
+
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`redeemAmount`|`uint256`|The amount of tokens redeemed|
 
 
 ### setAsset
@@ -241,18 +257,18 @@ function assets() external view returns (address[] memory);
 
 ### _checkDeviation
 
-*This function is used to check the deviation of the mint price and the redeem price*
+*This function is used to check the deviation of the current price and the oracle price*
 
 
 ```solidity
-function _checkDeviation(uint256 mintPrice, uint256 redeemPrice) internal pure;
+function _checkDeviation(uint256 currentPrice, uint256 oraclePrice) internal pure;
 ```
 **Parameters**
 
 |Name|Type|Description|
 |----|----|-----------|
-|`mintPrice`|`uint256`|The mint price|
-|`redeemPrice`|`uint256`|The redeem price|
+|`currentPrice`|`uint256`|The current price|
+|`oraclePrice`|`uint256`|The oracle price|
 
 
 ### _getMintPriceAndCheckDeviation
@@ -335,5 +351,26 @@ function _getOneUnitOfAsset(IERC20 asset) internal view returns (uint256 amount)
 |Name|Type|Description|
 |----|----|-----------|
 |`amount`|`uint256`|The one unit of the asset|
+
+
+### _getAssetPrice
+
+*This function is used to get the price of the asset*
+
+
+```solidity
+function _getAssetPrice(IERC20 asset) internal view returns (uint256 price);
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`asset`|`IERC20`|The asset|
+
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`price`|`uint256`|The price of the asset|
 
 

@@ -1,5 +1,5 @@
 # IUSD69Treasury
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/55ed7511931a16f591cb9fe32eeb45dd9335139c/contracts/interfaces/IUSD69Treasury.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/21156bae33272d906c1022af02add449c2b61d2b/contracts/interfaces/IUSD69Treasury.sol)
 
 Interface for USD69 Treasury that manages asset-backed stablecoin operations
 
@@ -81,7 +81,7 @@ Mint function is only callable by the policy
 
 
 ```solidity
-function mint(IERC20 asset, address account_, uint256 amount_) external;
+function mint(IERC20 asset, address account_, uint256 amount_) external returns (uint256 mintAmount);
 ```
 **Parameters**
 
@@ -90,6 +90,12 @@ function mint(IERC20 asset, address account_, uint256 amount_) external;
 |`asset`|`IERC20`|The asset to mint against|
 |`account_`|`address`|The address of the recipient|
 |`amount_`|`uint256`|The amount of tokens to mint|
+
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`mintAmount`|`uint256`|The amount of tokens minted|
 
 
 ### borrow
@@ -133,7 +139,7 @@ Burn function is only callable by the policy
 
 
 ```solidity
-function burn(uint256 amountToBurn, IERC20 asset) external;
+function burn(uint256 amountToBurn, IERC20 asset) external returns (uint256 redeemAmount);
 ```
 **Parameters**
 
@@ -141,6 +147,12 @@ function burn(uint256 amountToBurn, IERC20 asset) external;
 |----|----|-----------|
 |`amountToBurn`|`uint256`|The amount of tokens to burn|
 |`asset`|`IERC20`|The asset to burn|
+
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`redeemAmount`|`uint256`|The amount of tokens redeemed|
 
 
 ### setAsset
