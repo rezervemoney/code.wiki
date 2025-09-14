@@ -1,5 +1,5 @@
 # AppStaking
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/21156bae33272d906c1022af02add449c2b61d2b/contracts/core/AppStaking.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/b28248cf9af31758f6a10424ecef636b2c70e851/contracts/core/AppStaking.sol)
 
 **Inherits:**
 [IAppStaking](/contracts/interfaces/IAppStaking.sol/interface.IAppStaking.md), [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), ERC721EnumerableUpgradeable, ReentrancyGuardUpgradeable
@@ -637,14 +637,8 @@ Distributes the deposit fee to the operations treasury and protocol treasury
 
 
 ```solidity
-function _chargeDepositFee(uint256 amount) internal returns (uint256 depositFee);
+function _chargeDepositFee(uint256) internal view returns (uint256 depositFee);
 ```
-**Parameters**
-
-|Name|Type|Description|
-|----|----|-----------|
-|`amount`|`uint256`|The amount of RZR to distribute|
-
 **Returns**
 
 |Name|Type|Description|

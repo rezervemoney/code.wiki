@@ -1,5 +1,5 @@
 # USD69Bond
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/21156bae33272d906c1022af02add449c2b61d2b/contracts/core/USD69Bond.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/b28248cf9af31758f6a10424ecef636b2c70e851/contracts/core/usd69/USD69Bond.sol)
 
 **Inherits:**
 ERC4626Upgradeable, [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md)
@@ -40,7 +40,8 @@ function initialize(
     string memory _name,
     string memory _symbol,
     IERC20 _underlying,
-    uint256 _unlockTime
+    uint256 _unlockTime,
+    uint256 _maxSupply
 ) external initializer;
 ```
 **Parameters**
@@ -52,6 +53,7 @@ function initialize(
 |`_symbol`|`string`|The symbol of the token|
 |`_underlying`|`IERC20`|The underlying token|
 |`_unlockTime`|`uint256`|The time at which the token is unlocked|
+|`_maxSupply`|`uint256`||
 
 
 ### setMaxSupply
@@ -199,6 +201,24 @@ function maxRedeem(address owner) public view override returns (uint256);
 |Name|Type|Description|
 |----|----|-----------|
 |`<none>`|`uint256`|The maximum amount of shares the owner is allowed to redeem|
+
+
+### execute
+
+Execute a function
+
+*This function is only callable by the governor*
+
+
+```solidity
+function execute(address _to, bytes calldata _data) external onlyGovernor;
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`_to`|`address`|The address of the function to execute|
+|`_data`|`bytes`|The data to execute|
 
 
 ## Events

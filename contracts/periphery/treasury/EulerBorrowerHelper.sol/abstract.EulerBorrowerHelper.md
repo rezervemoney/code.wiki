@@ -1,5 +1,5 @@
 # EulerBorrowerHelper
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/21156bae33272d906c1022af02add449c2b61d2b/contracts/periphery/treasury/EulerBorrowerHelper.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/b28248cf9af31758f6a10424ecef636b2c70e851/contracts/periphery/treasury/EulerBorrowerHelper.sol)
 
 **Inherits:**
 [BaseTreasuryHelper](/contracts/periphery/treasury/BaseTreasuryHelper.sol/abstract.BaseTreasuryHelper.md)
@@ -93,7 +93,7 @@ Borrow from Euler
 
 
 ```solidity
-function _borrow(uint256 amount, address receiver) internal whenNotKilled returns (IEVC.BatchItem memory item);
+function _borrow(uint256 amount, address receiver) internal view whenNotKilled returns (IEVC.BatchItem memory item);
 ```
 **Parameters**
 
@@ -109,7 +109,11 @@ Repay debt
 
 
 ```solidity
-function _repay(uint256 sharesOrAmount, bool useShares) internal whenNotKilled returns (IEVC.BatchItem memory item);
+function _repay(uint256 sharesOrAmount, bool useShares)
+    internal
+    view
+    whenNotKilled
+    returns (IEVC.BatchItem memory item);
 ```
 **Parameters**
 
@@ -125,7 +129,7 @@ Add collateral
 
 
 ```solidity
-function _addCollateral(uint256 amount) internal whenNotKilled returns (IEVC.BatchItem memory item);
+function _addCollateral(uint256 amount) internal view whenNotKilled returns (IEVC.BatchItem memory item);
 ```
 **Parameters**
 
@@ -140,7 +144,7 @@ Remove collateral
 
 
 ```solidity
-function _removeCollateral(uint256 amount) internal whenNotKilled returns (IEVC.BatchItem memory item);
+function _removeCollateral(uint256 amount) internal view whenNotKilled returns (IEVC.BatchItem memory item);
 ```
 **Parameters**
 

@@ -1,5 +1,5 @@
 # UniV2LPOracle
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/21156bae33272d906c1022af02add449c2b61d2b/contracts/oracles/pricefeeds/v2/UniV2LPOracle.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/b28248cf9af31758f6a10424ecef636b2c70e851/contracts/oracles/pricefeeds/v2/UniV2LPOracle.sol)
 
 **Inherits:**
 [IOracleV2](/contracts/interfaces/IOracleV2.sol/interface.IOracleV2.md)
