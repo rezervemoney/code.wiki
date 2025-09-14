@@ -1,5 +1,5 @@
 # BeaconOracle
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/b28248cf9af31758f6a10424ecef636b2c70e851/contracts/oracles/pricefeeds/v2/BeaconOracle.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/f6ab63efe1ef29c59603966c9ac7a3d2a06a9cb5/contracts/oracles/pricefeeds/v2/BeaconOracle.sol)
 
 **Inherits:**
 [IOracleV2](/contracts/interfaces/IOracleV2.sol/interface.IOracleV2.md), Ownable

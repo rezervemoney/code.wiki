@@ -1,5 +1,5 @@
 # SpectraCurveOracleLib
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/b28248cf9af31758f6a10424ecef636b2c70e851/contracts/libraries/SpectraCurveOracleLib.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/f6ab63efe1ef29c59603966c9ac7a3d2a06a9cb5/contracts/libraries/SpectraCurveOracleLib.sol)
 
 *Utilities for computing prices of Spectra PTs, YTs and LP tokens in Curve CryptoSwap pools.*
 

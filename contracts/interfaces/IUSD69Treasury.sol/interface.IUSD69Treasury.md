@@ -1,5 +1,5 @@
 # IUSD69Treasury
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/b28248cf9af31758f6a10424ecef636b2c70e851/contracts/interfaces/IUSD69Treasury.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/f6ab63efe1ef29c59603966c9ac7a3d2a06a9cb5/contracts/interfaces/IUSD69Treasury.sol)
 
 Interface for USD69 Treasury that manages asset-backed stablecoin operations
 
@@ -77,8 +77,6 @@ function initialize(address _authority, address _usd69, address _appOracle) exte
 
 Mint function is only callable by the policy
 
-*This function is only callable by the policy*
-
 
 ```solidity
 function mint(IERC20 asset, address account_, uint256 amount_) external returns (uint256 mintAmount);
@@ -134,8 +132,6 @@ function repay(IERC20 asset, uint256 amount_) external;
 ### burn
 
 Burn function is only callable by the policy
-
-*This function is only callable by the policy*
 
 
 ```solidity
