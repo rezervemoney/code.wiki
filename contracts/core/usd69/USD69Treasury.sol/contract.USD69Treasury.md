@@ -1,5 +1,5 @@
 # USD69Treasury
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/f6ab63efe1ef29c59603966c9ac7a3d2a06a9cb5/contracts/core/usd69/USD69Treasury.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/0a3e6b3e26e0b2393d6b5ddf77dd82f7f7d84758/contracts/core/usd69/USD69Treasury.sol)
 
 **Inherits:**
 [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), ReentrancyGuardUpgradeable, [IUSD69Treasury](/contracts/interfaces/IUSD69Treasury.sol/interface.IUSD69Treasury.md)
@@ -16,6 +16,13 @@ The maximum deviation allowed for the price of an asset
 
 ```solidity
 uint256 public immutable MAX_DEVIATION = 0.001e18;
+```
+
+
+### BURN_CANCEL_TIME
+
+```solidity
+uint256 public constant BURN_CANCEL_TIME = 1 days;
 ```
 
 
@@ -48,6 +55,13 @@ mapping(IERC20 asset => AssetInfo assetInfo) private _assetInfos;
 
 ```solidity
 EnumerableSet.AddressSet private _assets;
+```
+
+
+### _pendingBurns
+
+```solidity
+mapping(address who => PendingBurn pendingBurn) private _pendingBurns;
 ```
 
 
@@ -89,6 +103,13 @@ function assetInfos(IERC20 asset) external view override returns (AssetInfo memo
 |----|----|-----------|
 |`<none>`|`AssetInfo`|assetInfo_ The Asset Info|
 
+
+### pendingBurn
+
+
+```solidity
+function pendingBurn(address who) external view override returns (PendingBurn memory);
+```
 
 ### mint
 
@@ -171,6 +192,20 @@ function burn(uint256 amountToBurn, IERC20 asset) external whenNotPaused nonReen
 |----|----|-----------|
 |`redeemAmount`|`uint256`|The amount of tokens redeemed|
 
+
+### completeBurn
+
+
+```solidity
+function completeBurn() external override nonReentrant;
+```
+
+### cancelBurn
+
+
+```solidity
+function cancelBurn() external override nonReentrant;
+```
 
 ### setAsset
 

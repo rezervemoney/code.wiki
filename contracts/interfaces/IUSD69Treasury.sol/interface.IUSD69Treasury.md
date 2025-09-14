@@ -1,5 +1,5 @@
 # IUSD69Treasury
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/f6ab63efe1ef29c59603966c9ac7a3d2a06a9cb5/contracts/interfaces/IUSD69Treasury.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/0a3e6b3e26e0b2393d6b5ddf77dd82f7f7d84758/contracts/interfaces/IUSD69Treasury.sol)
 
 Interface for USD69 Treasury that manages asset-backed stablecoin operations
 
@@ -33,6 +33,21 @@ function appOracle() external view returns (IAppOracle appOracle_);
 |Name|Type|Description|
 |----|----|-----------|
 |`appOracle_`|`IAppOracle`|The App Oracle|
+
+
+### BURN_CANCEL_TIME
+
+The burn cancel time
+
+
+```solidity
+function BURN_CANCEL_TIME() external view returns (uint256 burnCancelTime_);
+```
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`burnCancelTime_`|`uint256`|The burn cancel time|
 
 
 ### assetInfos
@@ -150,6 +165,27 @@ function burn(uint256 amountToBurn, IERC20 asset) external returns (uint256 rede
 |----|----|-----------|
 |`redeemAmount`|`uint256`|The amount of tokens redeemed|
 
+
+### completeBurn
+
+
+```solidity
+function completeBurn() external;
+```
+
+### cancelBurn
+
+
+```solidity
+function cancelBurn() external;
+```
+
+### pendingBurn
+
+
+```solidity
+function pendingBurn(address who) external view returns (PendingBurn memory);
+```
 
 ### setAsset
 
@@ -355,6 +391,50 @@ event Minted(IERC20 asset, address destination, uint256 amount);
 |`destination`|`address`|The destination of the minted assets|
 |`amount`|`uint256`|The amount of the minted assets|
 
+### BurnSubmitted
+The Burn Submitted Event
+
+
+```solidity
+event BurnSubmitted(address who, IERC20 asset, uint256 amount);
+```
+
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`who`|`address`|The address of the who submitted the burn|
+|`asset`|`IERC20`|The asset of the burn|
+|`amount`|`uint256`|The amount of the burn|
+
+### BurnCompleted
+The Burn Completed Event
+
+
+```solidity
+event BurnCompleted(address who);
+```
+
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`who`|`address`|The address of the who completed the burn|
+
+### BurnCanceled
+The Burn Canceled Event
+
+
+```solidity
+event BurnCanceled(address who);
+```
+
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`who`|`address`|The address of the who canceled the burn|
+
 ## Structs
 ### AssetInfo
 The Asset Info
@@ -367,6 +447,17 @@ struct AssetInfo {
     uint256 supplied;
     uint256 borrowed;
     uint256 supplyCap;
+}
+```
+
+### PendingBurn
+
+```solidity
+struct PendingBurn {
+    IERC20 asset;
+    uint256 assetRedeemed;
+    uint256 amountBurned;
+    uint256 submittedAt;
 }
 ```
 

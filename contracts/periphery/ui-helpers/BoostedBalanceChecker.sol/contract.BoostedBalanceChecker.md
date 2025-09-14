@@ -1,5 +1,5 @@
 # BoostedBalanceChecker
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/f6ab63efe1ef29c59603966c9ac7a3d2a06a9cb5/contracts/periphery/ui-helpers/BoostedBalanceChecker.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/0a3e6b3e26e0b2393d6b5ddf77dd82f7f7d84758/contracts/periphery/ui-helpers/BoostedBalanceChecker.sol)
 
 
 ## State Variables
