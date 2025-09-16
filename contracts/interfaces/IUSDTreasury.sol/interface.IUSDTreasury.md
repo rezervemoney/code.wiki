@@ -1,23 +1,23 @@
-# IUSD69Treasury
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/8c4351adf5679577daf2434e9968b1907495c791/contracts/interfaces/IUSD69Treasury.sol)
+# IUSDTreasury
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/6fdd612cd60f320cc4a715fe35b945ecf89f7578/contracts/interfaces/IUSDTreasury.sol)
 
-Interface for USD69 Treasury that manages asset-backed stablecoin operations
+Interface for USDR Treasury that manages asset-backed stablecoin operations
 
 
 ## Functions
-### usd69
+### usdr
 
-The USD69 token
+The USDR token
 
 
 ```solidity
-function usd69() external view returns (IApp usd69_);
+function usdr() external view returns (IApp usdr_);
 ```
 **Returns**
 
 |Name|Type|Description|
 |----|----|-----------|
-|`usd69_`|`IApp`|The USD69 token|
+|`usdr_`|`IApp`|The USDR token|
 
 
 ### appOracle
@@ -77,14 +77,14 @@ Initialize the contract
 
 
 ```solidity
-function initialize(address _authority, address _usd69, address _appOracle) external;
+function initialize(address _authority, address _usdr, address _appOracle) external;
 ```
 **Parameters**
 
 |Name|Type|Description|
 |----|----|-----------|
 |`_authority`|`address`|The authority address|
-|`_usd69`|`address`|The address of the USD69 token|
+|`_usdr`|`address`|The address of the USDR token|
 |`_appOracle`|`address`|The address of the app oracle|
 
 

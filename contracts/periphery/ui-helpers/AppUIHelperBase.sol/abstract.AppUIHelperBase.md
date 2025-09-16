@@ -1,5 +1,5 @@
 # AppUIHelperBase
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/8c4351adf5679577daf2434e9968b1907495c791/contracts/periphery/ui-helpers/AppUIHelperBase.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/6fdd612cd60f320cc4a715fe35b945ecf89f7578/contracts/periphery/ui-helpers/AppUIHelperBase.sol)
 
 **Author:**
 RZR Protocol
@@ -108,6 +108,13 @@ IERC4626 public loanToken;
 
 ```solidity
 IERC20 public loanTokenUnderlying;
+```
+
+
+### usdtreasury
+
+```solidity
+IUSDTreasury public usdtreasury;
 ```
 
 
@@ -257,6 +264,7 @@ struct InitParams {
     address staking4626;
     address referrals;
     address totalReservesOracle;
+    address usdtreasury;
 }
 ```
 

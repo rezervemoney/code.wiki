@@ -1,5 +1,5 @@
 # AppUIHelperWrite
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/8c4351adf5679577daf2434e9968b1907495c791/contracts/periphery/ui-helpers/AppUIHelperWrite.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/6fdd612cd60f320cc4a715fe35b945ecf89f7578/contracts/periphery/ui-helpers/AppUIHelperWrite.sol)
 
 **Inherits:**
 [AppUIHelperBase](/contracts/periphery/ui-helpers/AppUIHelperBase.sol/abstract.AppUIHelperBase.md)
@@ -93,13 +93,40 @@ function zapAndBuyConvertible(OdosParams memory odosParams, ConvertibleParams me
 |`stakingPower`|`uint256`||
 
 
+### zapIntoBond
+
+Zaps and deposits into a bond
+
+
+```solidity
+function zapIntoBond(OdosParams memory odosParams, IERC20 zapAsset, IERC4626 bond, uint256 minPayout)
+    external
+    payable
+    returns (uint256 payout);
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`odosParams`|`OdosParams`|The parameters for the zap|
+|`zapAsset`|`IERC20`|The asset to zap into the bond|
+|`bond`|`IERC4626`|The bond to deposit into|
+|`minPayout`|`uint256`||
+
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`payout`|`uint256`|The amount of payout tokens received|
+
+
 ### zapIntoLST
 
 Zaps and deposits into the LST
 
 
 ```solidity
-function zapIntoLST(OdosParams memory odosParams, bytes8 referralCode, address destination)
+function zapIntoLST(OdosParams memory odosParams, bytes8 referralCode, address destination, uint256 minMinted)
     external
     payable
     returns (uint256 minted);
@@ -111,6 +138,7 @@ function zapIntoLST(OdosParams memory odosParams, bytes8 referralCode, address d
 |`odosParams`|`OdosParams`|The parameters for the zap|
 |`referralCode`|`bytes8`|The referral code to use|
 |`destination`|`address`|The destination address|
+|`minMinted`|`uint256`|The minimum amount of tokens minted|
 
 **Returns**
 
@@ -125,7 +153,7 @@ Zaps and stakes the given token amount
 
 
 ```solidity
-function zapAndStake(OdosParams memory odosParams, StakeParams memory stakeParams)
+function zapAndStake(OdosParams memory odosParams, StakeParams memory stakeParams, uint256 minStaked)
     external
     payable
     returns (uint256 tokenId, uint256 taxPaid, uint256 amountStaked, uint256 amountDeclared);
@@ -136,6 +164,7 @@ function zapAndStake(OdosParams memory odosParams, StakeParams memory stakeParam
 |----|----|-----------|
 |`odosParams`|`OdosParams`|The parameters for the zap|
 |`stakeParams`|`StakeParams`|The parameters for the stake|
+|`minStaked`|`uint256`||
 
 **Returns**
 
@@ -153,7 +182,7 @@ Zaps and stakes the given token amount as a percentage of the app token balance
 
 
 ```solidity
-function zapAndStakeAsPercentage(OdosParams memory odosParams, StakeParams memory stakeParams)
+function zapAndStakeAsPercentage(OdosParams memory odosParams, StakeParams memory stakeParams, uint256 minStaked)
     external
     payable
     returns (uint256 tokenId, uint256 taxPaid, uint256 amountStaked, uint256 amountDeclared);
@@ -164,6 +193,7 @@ function zapAndStakeAsPercentage(OdosParams memory odosParams, StakeParams memor
 |----|----|-----------|
 |`odosParams`|`OdosParams`|The parameters for the zap|
 |`stakeParams`|`StakeParams`|The parameters for the stake|
+|`minStaked`|`uint256`|The minimum amount of app tokens staked|
 
 **Returns**
 

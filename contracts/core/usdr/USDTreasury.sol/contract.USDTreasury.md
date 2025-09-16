@@ -1,12 +1,12 @@
-# USD69Treasury
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/8c4351adf5679577daf2434e9968b1907495c791/contracts/core/usd69/USD69Treasury.sol)
+# USDTreasury
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/6fdd612cd60f320cc4a715fe35b945ecf89f7578/contracts/core/usdr/USDTreasury.sol)
 
 **Inherits:**
-[AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), ReentrancyGuardUpgradeable, [IUSD69Treasury](/contracts/interfaces/IUSD69Treasury.sol/interface.IUSD69Treasury.md)
+[AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), ReentrancyGuardUpgradeable, [IUSDTreasury](/contracts/interfaces/IUSDTreasury.sol/interface.IUSDTreasury.md)
 
-USD69 is a stablecoin that is used to lock debt for the protocol
+USDR is a stablecoin that is used to lock debt for the protocol
 
-*This contract is used to manage the USD69 token and the assets that are backed by it*
+*This contract is used to manage the USDR token and the assets that are backed by it*
 
 
 ## State Variables
@@ -26,12 +26,12 @@ uint256 public constant BURN_CANCEL_TIME = 1 days;
 ```
 
 
-### usd69
-The USD69 token
+### usdr
+The USDR token
 
 
 ```solidity
-IApp public override usd69;
+IApp public override usdr;
 ```
 
 
@@ -72,14 +72,14 @@ Initialize the contract
 
 
 ```solidity
-function initialize(address _authority, address _usd69, address _appOracle) external reinitializer(3);
+function initialize(address _authority, address _usdr, address _appOracle) external reinitializer(3);
 ```
 **Parameters**
 
 |Name|Type|Description|
 |----|----|-----------|
 |`_authority`|`address`|The authority address|
-|`_usd69`|`address`|The address of the USD69 token|
+|`_usdr`|`address`|The address of the USDR token|
 |`_appOracle`|`address`|The address of the app oracle|
 
 

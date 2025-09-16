@@ -47,7 +47,7 @@
 - [ITokenOracleE18](ITokenOracleE18.sol/interface.ITokenOracleE18.md)
 - [ITotalReservesOracle](ITotalReservesOracle.sol/interface.ITotalReservesOracle.md)
 - [ITotalSupplyOracle](ITotalSupplyOracle.sol/interface.ITotalSupplyOracle.md)
-- [IUSD69Treasury](IUSD69Treasury.sol/interface.IUSD69Treasury.md)
+- [IUSDTreasury](IUSDTreasury.sol/interface.IUSDTreasury.md)
 - [IUniswapV2ERC20](IUniswapV2ERC20.sol/interface.IUniswapV2ERC20.md)
 - [IUniswapV2Pair](IUniswapV2Pair.sol/interface.IUniswapV2Pair.md)
 - [IUniswapV2Router](IUniswapV2Router.sol/interface.IUniswapV2Router.md)

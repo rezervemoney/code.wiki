@@ -1,5 +1,5 @@
 # StakingDistributionLogic
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/8c4351adf5679577daf2434e9968b1907495c791/contracts/libraries/StakingDistributionLogic.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/6fdd612cd60f320cc4a715fe35b945ecf89f7578/contracts/libraries/StakingDistributionLogic.sol)
 
 Library‐style contract that, given one epoch's inputs, returns:
 - how many RZR tokens to mint to stakers

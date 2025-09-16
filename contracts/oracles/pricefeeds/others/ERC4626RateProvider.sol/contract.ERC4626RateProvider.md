@@ -1,5 +1,5 @@
 # ERC4626RateProvider
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/8c4351adf5679577daf2434e9968b1907495c791/contracts/oracles/pricefeeds/others/ERC4626RateProvider.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/6fdd612cd60f320cc4a715fe35b945ecf89f7578/contracts/oracles/pricefeeds/others/ERC4626RateProvider.sol)
 
 **Inherits:**
 [IRateProvider](/contracts/interfaces/IRateProvider.sol/interface.IRateProvider.md)

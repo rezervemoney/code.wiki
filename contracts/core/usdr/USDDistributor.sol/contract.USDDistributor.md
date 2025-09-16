@@ -1,5 +1,5 @@
-# USD69Distributor
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/8c4351adf5679577daf2434e9968b1907495c791/contracts/core/usd69/USD69Distributor.sol)
+# USDDistributor
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/6fdd612cd60f320cc4a715fe35b945ecf89f7578/contracts/core/usdr/USDDistributor.sol)
 
 **Inherits:**
 [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md)
@@ -20,10 +20,10 @@ mapping(address asset => uint256 shares) private _shares;
 ```
 
 
-### usd69
+### usdr
 
 ```solidity
-IERC20 public immutable usd69;
+IERC20 public immutable usdr;
 ```
 
 
@@ -32,7 +32,7 @@ IERC20 public immutable usd69;
 
 
 ```solidity
-constructor(address _authority, IERC20 _usd69);
+constructor(address _authority, IERC20 _usdr);
 ```
 
 ### setDistribution
@@ -54,7 +54,7 @@ function setDistribution(Distribution[] memory _distributions) external onlyGove
 
 ### distribute
 
-Distribute the USD69 to the assets
+Distribute the USDR to the assets
 
 *This function is only callable by the executor*
 

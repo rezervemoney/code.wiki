@@ -1,7 +1,7 @@
 
 
 # Contents
-- [usd69](/contracts/core/usd69)
+- [usdr](/contracts/core/usdr)
 - [ISonicFeeMRegistry](AppAccessControlled.sol/interface.ISonicFeeMRegistry.md)
 - [AppAccessControlled](AppAccessControlled.sol/abstract.AppAccessControlled.md)
 - [AppAuthority](AppAuthority.sol/contract.AppAuthority.md)
