@@ -22,6 +22,7 @@
 - [IBridgeL2](IBridgeL2.sol/interface.IBridgeL2.md)
 - [ICreateX](ICreateX.sol/interface.ICreateX.md)
 - [ICurveNGPool](ICurveNGPool.sol/interface.ICurveNGPool.md)
+- [IFarmingPoolsUI](IFarmingPoolsUI.sol/interface.IFarmingPoolsUI.md)
 - [SetConfigParam](IL0EndpointV2.sol/struct.SetConfigParam.md)
 - [IL0EndpointV2](IL0EndpointV2.sol/interface.IL0EndpointV2.md)
 - [ILiquidityAdapter](ILiquidityAdapter.sol/interface.ILiquidityAdapter.md)
