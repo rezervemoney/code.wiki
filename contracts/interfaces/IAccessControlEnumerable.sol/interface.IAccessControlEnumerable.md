@@ -1,5 +1,5 @@
 # IAccessControlEnumerable
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/f70c1d99a9695baed66010d093f92a43d1d63471/contracts/interfaces/IAccessControlEnumerable.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/684d533d5e2d9d7fd83925283648c8a02aa3225f/contracts/interfaces/IAccessControlEnumerable.sol)
 
 *External interface of AccessControlEnumerable declared to support ERC165 detection.*
 

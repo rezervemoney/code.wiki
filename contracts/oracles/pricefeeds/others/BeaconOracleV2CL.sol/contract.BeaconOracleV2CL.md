@@ -1,5 +1,5 @@
 # BeaconOracleV2CL
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/f70c1d99a9695baed66010d093f92a43d1d63471/contracts/oracles/pricefeeds/others/BeaconOracleV2CL.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/684d533d5e2d9d7fd83925283648c8a02aa3225f/contracts/oracles/pricefeeds/others/BeaconOracleV2CL.sol)
 
 **Inherits:**
 [IAggregatorV3](/contracts/interfaces/IAggregatorV3.sol/interface.IAggregatorV3.md), [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md)

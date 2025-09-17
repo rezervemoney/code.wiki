@@ -1,5 +1,5 @@
 # AppUIHelperWrite
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/f70c1d99a9695baed66010d093f92a43d1d63471/contracts/periphery/ui-helpers/AppUIHelperWrite.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/684d533d5e2d9d7fd83925283648c8a02aa3225f/contracts/periphery/ui-helpers/AppUIHelperWrite.sol)
 
 **Inherits:**
 [AppUIHelperBase](/contracts/periphery/ui-helpers/AppUIHelperBase.sol/abstract.AppUIHelperBase.md)
@@ -99,16 +99,20 @@ Zaps and deposits into a bond
 
 
 ```solidity
-function zapIntoBond(OdosParams memory odosParams, IERC20 zapAsset, IERC4626 bond, uint256 minPayout)
-    external
-    payable
-    returns (uint256 payout);
+function zapIntoBond(
+    OdosParams memory odosParams,
+    bytes8 referralCode,
+    IERC20 zapAsset,
+    IERC4626 bond,
+    uint256 minPayout
+) external payable returns (uint256 payout);
 ```
 **Parameters**
 
 |Name|Type|Description|
 |----|----|-----------|
 |`odosParams`|`OdosParams`|The parameters for the zap|
+|`referralCode`|`bytes8`||
 |`zapAsset`|`IERC20`|The asset to zap into the bond|
 |`bond`|`IERC4626`|The bond to deposit into|
 |`minPayout`|`uint256`||

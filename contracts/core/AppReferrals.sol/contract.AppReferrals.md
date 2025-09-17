@@ -1,5 +1,5 @@
 # AppReferrals
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/f70c1d99a9695baed66010d093f92a43d1d63471/contracts/core/AppReferrals.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/684d533d5e2d9d7fd83925283648c8a02aa3225f/contracts/core/AppReferrals.sol)
 
 **Inherits:**
 [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), ReentrancyGuardUpgradeable, [IAppReferrals](/contracts/interfaces/IAppReferrals.sol/interface.IAppReferrals.md)
@@ -10,13 +10,6 @@ This contract is used to track referrals and rewards
 
 
 ## State Variables
-### bondDepository
-
-```solidity
-IAppBondDepository public bondDepository;
-```
-
-
 ### staking
 
 ```solidity
@@ -24,17 +17,38 @@ IAppStaking public staking;
 ```
 
 
-### app
+### rzr
 
 ```solidity
-IApp public app;
+IApp public rzr;
 ```
 
 
-### treasury
+### usdr
 
 ```solidity
-IAppTreasury public treasury;
+IApp public usdr;
+```
+
+
+### bond4626
+
+```solidity
+IERC4626 public bond4626;
+```
+
+
+### usdtreasury
+
+```solidity
+IUSDTreasury public usdtreasury;
+```
+
+
+### appTreasury
+
+```solidity
+IAppTreasury public appTreasury;
 ```
 
 
@@ -52,13 +66,6 @@ bytes32 public merkleRoot;
 ```
 
 
-### enableWhitelisting
-
-```solidity
-bool public enableWhitelisting;
-```
-
-
 ### claimedRewards
 
 ```solidity
@@ -66,38 +73,31 @@ mapping(address user => uint256 claimed) public claimedRewards;
 ```
 
 
-### whitelisted
-
-```solidity
-mapping(address user => bool whitelisted) public whitelisted;
-```
-
-
 ### trackedReferrals
 
 ```solidity
-mapping(address user => address referrer) public trackedReferrals;
+mapping(address user => bytes8 referralCode) public trackedReferrals;
 ```
 
 
 ### _referrals
 
 ```solidity
-mapping(address referrer => EnumerableSet.AddressSet referrals) private _referrals;
+mapping(bytes8 referrerCode => EnumerableSet.AddressSet referrals) private _referrals;
 ```
 
 
-### referrerCodes
+### userToReferralCode
 
 ```solidity
-mapping(address user => bytes8 code) public referrerCodes;
+mapping(address user => bytes8 code) public userToReferralCode;
 ```
 
 
-### referralCodes
+### referralCodeToUser
 
 ```solidity
-mapping(bytes8 code => address user) public referralCodes;
+mapping(bytes8 code => address user) public referralCodeToUser;
 ```
 
 
@@ -123,10 +123,12 @@ Initializes the contract
 
 ```solidity
 function initialize(
-    address _bondDepository,
+    address _rzr,
+    address _usdr,
+    address _bond4626,
+    address _usdtreasury,
+    address _appTreasury,
     address _staking,
-    address _app,
-    address _treasury,
     address _staking4626,
     address _authority
 ) external reinitializer(4);
@@ -135,10 +137,12 @@ function initialize(
 
 |Name|Type|Description|
 |----|----|-----------|
-|`_bondDepository`|`address`|The address of the bond depository|
+|`_rzr`|`address`|The address of the rzr contract|
+|`_usdr`|`address`|The address of the usdr contract|
+|`_bond4626`|`address`|The address of the bond4626 contract|
+|`_usdtreasury`|`address`|The address of the usdtreasury contract|
+|`_appTreasury`|`address`|The address of the app treasury contract|
 |`_staking`|`address`|The address of the staking contract|
-|`_app`|`address`|The address of the app|
-|`_treasury`|`address`|The address of the treasury|
 |`_staking4626`|`address`|The address of the staking4626 contract|
 |`_authority`|`address`|The address of the authority|
 
@@ -156,21 +160,6 @@ function setMerkleServer(address _merkleServer) external onlyGovernor;
 |Name|Type|Description|
 |----|----|-----------|
 |`_merkleServer`|`address`|The merkle server address|
-
-
-### setEnableWhitelisting
-
-Sets the enable whitelisting
-
-
-```solidity
-function setEnableWhitelisting(bool _enableWhitelisting) external onlyGovernor;
-```
-**Parameters**
-
-|Name|Type|Description|
-|----|----|-----------|
-|`_enableWhitelisting`|`bool`|The enable whitelisting|
 
 
 ### setMerkleRoot
@@ -220,7 +209,7 @@ Registers a referral code for the given referrer
 
 
 ```solidity
-function registerReferralCodeFor(bytes8 _code, address _referrer) external onlyExecutor;
+function registerReferralCodeFor(bytes8 _code, address _referrer) external onlyGovernor;
 ```
 **Parameters**
 
@@ -228,21 +217,6 @@ function registerReferralCodeFor(bytes8 _code, address _referrer) external onlyE
 |----|----|-----------|
 |`_code`|`bytes8`|The referral code to register|
 |`_referrer`|`address`|The referrer to register the referral code for|
-
-
-### whitelist
-
-Whitelists an address
-
-
-```solidity
-function whitelist(address _user) external onlyExecutor;
-```
-**Parameters**
-
-|Name|Type|Description|
-|----|----|-----------|
-|`_user`|`address`|The address to whitelist|
 
 
 ### totalReferralsMade
@@ -315,16 +289,6 @@ function stakeWithReferral(uint256 amount, uint256 declaredValue, bytes8 _referr
 |`taxPaid`|`uint256`|taxPaid_ The amount of tax paid|
 
 
-### lendWithReferral
-
-
-```solidity
-function lendWithReferral(uint256 amount, bytes8 _referralCode, address _to)
-    external
-    nonReentrant
-    returns (uint256 tokenId, uint256 taxPaid);
-```
-
 ### stakeIntoLSTWithReferral
 
 Stakes RZR tokens with a referral code into the LST
@@ -357,23 +321,16 @@ Buys a bond with a referral code
 
 
 ```solidity
-function bondWithReferral(
-    uint256 _id,
-    uint256 _amount,
-    uint256 _maxPrice,
-    uint256 _minPayout,
-    bytes8 _referralCode,
-    address _to
-) external nonReentrant returns (uint256 payout_, uint256 tokenId_);
+function bondWithReferral(uint256 _amount, bytes8 _referralCode, address _to)
+    external
+    nonReentrant
+    returns (uint256 payout);
 ```
 **Parameters**
 
 |Name|Type|Description|
 |----|----|-----------|
-|`_id`|`uint256`|The ID of the bond to buy|
-|`_amount`|`uint256`|The amount of quote tokens to pay|
-|`_maxPrice`|`uint256`|The maximum price to pay|
-|`_minPayout`|`uint256`|The minimum payout to receive|
+|`_amount`|`uint256`|The amount of USDR tokens to buy|
 |`_referralCode`|`bytes8`|The referral code to use|
 |`_to`|`address`|The address to buy the bond for|
 
@@ -381,8 +338,7 @@ function bondWithReferral(
 
 |Name|Type|Description|
 |----|----|-----------|
-|`payout_`|`uint256`|The amount of RZR tokens received|
-|`tokenId_`|`uint256`|The ID of the created bond position NFT|
+|`payout`|`uint256`|The amount of RZR tokens received|
 
 
 ### _registerReferral
@@ -391,13 +347,13 @@ function bondWithReferral(
 
 
 ```solidity
-function _registerReferral(bytes8 _referralCode, address _user) internal returns (bytes8 _registeredReferralCode);
+function _registerReferral(bytes8 _code, address _user) internal returns (bytes8 _registeredReferralCode);
 ```
 **Parameters**
 
 |Name|Type|Description|
 |----|----|-----------|
-|`_referralCode`|`bytes8`|The referral code to use|
+|`_code`|`bytes8`|The referral code to use|
 |`_user`|`address`|The user to register the referral for|
 
 

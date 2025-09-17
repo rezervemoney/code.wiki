@@ -1,5 +1,5 @@
 # AppUIHelperBase
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/f70c1d99a9695baed66010d093f92a43d1d63471/contracts/periphery/ui-helpers/AppUIHelperBase.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/684d533d5e2d9d7fd83925283648c8a02aa3225f/contracts/periphery/ui-helpers/AppUIHelperBase.sol)
 
 **Author:**
 RZR Protocol
@@ -34,10 +34,17 @@ IAppTreasury public treasury;
 ```
 
 
-### appToken
+### rzr
 
 ```solidity
-IERC20 public appToken;
+IERC20 public rzr;
+```
+
+
+### usdr
+
+```solidity
+IERC20 public usdr;
 ```
 
 
@@ -254,7 +261,8 @@ struct InitParams {
     address staking;
     address convertibles;
     address treasury;
-    address appToken;
+    address rzr;
+    address usdr;
     address stakingToken;
     address rebaseController;
     address appOracle;
