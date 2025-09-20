@@ -1,5 +1,5 @@
 # Staking4626L2
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/684d533d5e2d9d7fd83925283648c8a02aa3225f/contracts/periphery/bridge/Staking4626L2.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/bb1fa17936eed7f4dc30dbcac67544ccbed10c8e/contracts/periphery/bridge/Staking4626L2.sol)
 
 **Inherits:**
 [IStaking4626L2](/contracts/interfaces/IStaking4626L2.sol/interface.IStaking4626L2.md), [OFTProxy](/contracts/periphery/oft/OFTProxy.sol/abstract.OFTProxy.md), [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md)
@@ -41,6 +41,15 @@ Total fees collected from deposits
 
 ```solidity
 uint256 public totalFeesCollected;
+```
+
+
+### lastRateUpdated
+The last time the rate was updated
+
+
+```solidity
+uint256 public lastRateUpdated;
 ```
 
 

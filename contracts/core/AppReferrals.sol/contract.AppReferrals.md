@@ -1,5 +1,5 @@
 # AppReferrals
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/684d533d5e2d9d7fd83925283648c8a02aa3225f/contracts/core/AppReferrals.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/bb1fa17936eed7f4dc30dbcac67544ccbed10c8e/contracts/core/AppReferrals.sol)
 
 **Inherits:**
 [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), ReentrancyGuardUpgradeable, [IAppReferrals](/contracts/interfaces/IAppReferrals.sol/interface.IAppReferrals.md)
@@ -115,6 +115,13 @@ uint256 public totalClaimed;
 ```
 
 
+### allowReferralCodeRegistration
+
+```solidity
+bool public allowReferralCodeRegistration;
+```
+
+
 ## Functions
 ### initialize
 
@@ -130,7 +137,8 @@ function initialize(
     address _appTreasury,
     address _staking,
     address _staking4626,
-    address _authority
+    address _authority,
+    bool _allowReferralCodeRegistration
 ) external reinitializer(4);
 ```
 **Parameters**
@@ -145,6 +153,7 @@ function initialize(
 |`_staking`|`address`|The address of the staking contract|
 |`_staking4626`|`address`|The address of the staking4626 contract|
 |`_authority`|`address`|The address of the authority|
+|`_allowReferralCodeRegistration`|`bool`|The flag to allow referral code registration|
 
 
 ### setMerkleServer
@@ -209,7 +218,7 @@ Registers a referral code for the given referrer
 
 
 ```solidity
-function registerReferralCodeFor(bytes8 _code, address _referrer) external onlyGovernor;
+function registerReferralCodeFor(bytes8 _code, address _referrer) external onlyExecutor;
 ```
 **Parameters**
 

@@ -1,5 +1,5 @@
 # ManualOracleE18
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/684d533d5e2d9d7fd83925283648c8a02aa3225f/contracts/oracles/pricefeeds/v2/ManualOracleE18.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/bb1fa17936eed7f4dc30dbcac67544ccbed10c8e/contracts/oracles/pricefeeds/v2/ManualOracleE18.sol)
 
 **Inherits:**
 [IOracleV2](/contracts/interfaces/IOracleV2.sol/interface.IOracleV2.md), Ownable
@@ -48,14 +48,14 @@ Constructor
 
 
 ```solidity
-constructor(uint256 _priceUsd, uint256 _priceRzr, address _asset) Ownable(msg.sender);
+constructor(uint256 _priceRzr, uint256 _priceUsd, address _asset) Ownable(msg.sender);
 ```
 **Parameters**
 
 |Name|Type|Description|
 |----|----|-----------|
-|`_priceUsd`|`uint256`|The initial price in USD|
 |`_priceRzr`|`uint256`|The initial price in RZR|
+|`_priceUsd`|`uint256`|The initial price in USD|
 |`_asset`|`address`||
 
 
@@ -65,14 +65,14 @@ Sets the price
 
 
 ```solidity
-function setPrice(uint256 _priceUsd, uint256 _priceRzr) external onlyOwner;
+function setPrice(uint256 _priceRzr, uint256 _priceUsd) external onlyOwner;
 ```
 **Parameters**
 
 |Name|Type|Description|
 |----|----|-----------|
-|`_priceUsd`|`uint256`|The price in USD|
 |`_priceRzr`|`uint256`|The price in RZR|
+|`_priceUsd`|`uint256`|The price in USD|
 
 
 ### getPriceForAmount

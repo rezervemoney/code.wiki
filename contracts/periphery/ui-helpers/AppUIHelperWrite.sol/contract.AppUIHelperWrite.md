@@ -1,5 +1,5 @@
 # AppUIHelperWrite
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/684d533d5e2d9d7fd83925283648c8a02aa3225f/contracts/periphery/ui-helpers/AppUIHelperWrite.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/bb1fa17936eed7f4dc30dbcac67544ccbed10c8e/contracts/periphery/ui-helpers/AppUIHelperWrite.sol)
 
 **Inherits:**
 [AppUIHelperBase](/contracts/periphery/ui-helpers/AppUIHelperBase.sol/abstract.AppUIHelperBase.md)
@@ -54,43 +54,6 @@ function claimAllInterestAndMerklRewards(address user, bool unwrap4626, bytes me
 |Name|Type|Description|
 |----|----|-----------|
 |`amount`|`uint256`|The amount of rewards claimed|
-
-
-### zapAndBuyConvertible
-
-Zaps and buys a bond
-
-
-```solidity
-function zapAndBuyConvertible(OdosParams memory odosParams, ConvertibleParams memory convertibleParams)
-    external
-    payable
-    returns (
-        uint256 tokenId,
-        uint256 conversionPrice,
-        uint256 conversionAmount,
-        uint256 fixedInterestRate,
-        uint256 fixedInterestRateAmount,
-        uint256 stakingPower
-    );
-```
-**Parameters**
-
-|Name|Type|Description|
-|----|----|-----------|
-|`odosParams`|`OdosParams`|The parameters for the zap|
-|`convertibleParams`|`ConvertibleParams`|The parameters for the convertible|
-
-**Returns**
-
-|Name|Type|Description|
-|----|----|-----------|
-|`tokenId`|`uint256`|The ID of the created convertible position NFT|
-|`conversionPrice`|`uint256`|The price of the convertible|
-|`conversionAmount`|`uint256`|The amount of RZR tokens convertible|
-|`fixedInterestRate`|`uint256`|The fixed interest rate per second|
-|`fixedInterestRateAmount`|`uint256`|The fixed interest rate amount|
-|`stakingPower`|`uint256`||
 
 
 ### zapIntoBond
