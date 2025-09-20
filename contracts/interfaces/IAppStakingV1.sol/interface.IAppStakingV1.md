@@ -1,5 +1,5 @@
 # IAppStakingV1
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/bb1fa17936eed7f4dc30dbcac67544ccbed10c8e/contracts/interfaces/IAppStakingV1.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/76f0068052230b9f8709aa208b1cfef2e427fe1a/contracts/interfaces/IAppStakingV1.sol)
 
 **Inherits:**
 IERC721Enumerable
