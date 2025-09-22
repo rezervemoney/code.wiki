@@ -1,5 +1,5 @@
 # OAppControlledProxy
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/0758c446b747c612d115965fe37010bc8da9208e/contracts/libraries/OAppControlledProxy.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/1cbbc1b64213a7ea193e5aaf17015a1495bd8a60/contracts/libraries/OAppControlledProxy.sol)
 
 **Inherits:**
 [OAppProxy](/contracts/periphery/oft/OAppProxy.sol/abstract.OAppProxy.md), [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md)

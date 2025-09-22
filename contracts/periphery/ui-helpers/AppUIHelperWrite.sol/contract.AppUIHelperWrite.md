@@ -1,5 +1,5 @@
 # AppUIHelperWrite
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/0758c446b747c612d115965fe37010bc8da9208e/contracts/periphery/ui-helpers/AppUIHelperWrite.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/1cbbc1b64213a7ea193e5aaf17015a1495bd8a60/contracts/periphery/ui-helpers/AppUIHelperWrite.sol)
 
 **Inherits:**
 [AppUIHelperBase](/contracts/periphery/ui-helpers/AppUIHelperBase.sol/abstract.AppUIHelperBase.md)
@@ -86,6 +86,22 @@ function zapIntoBond(
 |----|----|-----------|
 |`payout`|`uint256`|The amount of payout tokens received|
 
+
+### zapAndBuyConvertible
+
+
+```solidity
+function zapAndBuyConvertible(OdosParams memory odosParams, ConvertibleParams memory convertibleParams)
+    external
+    payable
+    returns (
+        uint256 tokenId,
+        uint256 conversionPrice,
+        uint256 conversionAmount,
+        uint256 fixedInterestRate,
+        uint256 fixedInterestRateAmount
+    );
+```
 
 ### zapIntoLST
 

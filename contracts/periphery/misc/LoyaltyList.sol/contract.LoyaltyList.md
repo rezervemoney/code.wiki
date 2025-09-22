@@ -1,5 +1,5 @@
 # LoyaltyList
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/0758c446b747c612d115965fe37010bc8da9208e/contracts/periphery/misc/LoyaltyList.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/1cbbc1b64213a7ea193e5aaf17015a1495bd8a60/contracts/periphery/misc/LoyaltyList.sol)
 
 **Inherits:**
 [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), [ILoyaltyList](/contracts/interfaces/ILoyaltyList.sol/interface.ILoyaltyList.md)
