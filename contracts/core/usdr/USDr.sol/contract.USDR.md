@@ -1,5 +1,5 @@
 # USDR
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/1cbbc1b64213a7ea193e5aaf17015a1495bd8a60/contracts/core/usdr/USDr.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/131a0ff7370a5f6e635f4ba5f14406a25c5684d9/contracts/core/usdr/USDr.sol)
 
 **Inherits:**
 ERC20Permit, [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), [IApp](/contracts/interfaces/IApp.sol/interface.IApp.md)

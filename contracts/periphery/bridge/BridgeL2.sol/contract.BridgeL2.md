@@ -1,5 +1,5 @@
 # BridgeL2
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/1cbbc1b64213a7ea193e5aaf17015a1495bd8a60/contracts/periphery/bridge/BridgeL2.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/131a0ff7370a5f6e635f4ba5f14406a25c5684d9/contracts/periphery/bridge/BridgeL2.sol)
 
 **Inherits:**
 [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), OAppRead, OAppOptionsType3, [IBridgeL2](/contracts/interfaces/IBridgeL2.sol/interface.IBridgeL2.md)
@@ -30,6 +30,13 @@ The liquid staking
 
 ```solidity
 address public immutable LIQUID_STAKING_MAINNET = 0xB33f4B9C6f0624EdeAE8881c97381837760D52CB;
+```
+
+
+### BOND_TOKEN_MAINNET
+
+```solidity
+address public immutable BOND_TOKEN_MAINNET = 0x3839A0DD920463eB5d8231eFe4d8c5edC44145eC;
 ```
 
 
@@ -77,6 +84,22 @@ IOFT public immutable rzr;
 ```
 
 
+### usdcOft
+*stargate usdc oft*
+
+
+```solidity
+IOFT public immutable usdcOft;
+```
+
+
+### usdc
+
+```solidity
+IERC20 public immutable usdc;
+```
+
+
 ## Functions
 ### constructor
 
@@ -91,7 +114,9 @@ constructor(
     address _authority,
     address _liquidStaking,
     address _treasury,
-    address _rzr
+    address _rzr,
+    address _usdc,
+    address _usdcOft
 ) OAppRead(_endpoint, msg.sender) Ownable(msg.sender);
 ```
 **Parameters**
@@ -105,6 +130,8 @@ constructor(
 |`_liquidStaking`|`address`|The address of the liquid staking|
 |`_treasury`|`address`|The address of the treasury|
 |`_rzr`|`address`||
+|`_usdc`|`address`||
+|`_usdcOft`|`address`||
 
 
 ### receive
@@ -121,11 +148,18 @@ receive() external payable;
 function _checkOwner() internal view virtual override;
 ```
 
-### flushToL1
+### flushRzrToL1
 
 
 ```solidity
-function flushToL1() external payable onlyExecutor;
+function flushRzrToL1() external payable onlyExecutor;
+```
+
+### flushUsdcToL1
+
+
+```solidity
+function flushUsdcToL1() external payable onlyExecutor;
 ```
 
 ### setReadChannel
