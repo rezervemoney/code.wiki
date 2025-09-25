@@ -1,5 +1,5 @@
 # SushiV3LPPosOracle
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/cac7761632a5a4a7b289018ad5e780223dcd70fa/contracts/oracles/pricefeeds/v2/SushiV3LPPosOracle.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/74fcb7c1a91758c9904b48216e5d7163a5901d10/contracts/oracles/pricefeeds/v2/SushiV3LPPosOracle.sol)
 
 **Inherits:**
 [IOracleV2](/contracts/interfaces/IOracleV2.sol/interface.IOracleV2.md), IERC20Metadata, [SushiV3PositionHelper](/contracts/libraries/SushiV3PositionHelper.sol/contract.SushiV3PositionHelper.md)
