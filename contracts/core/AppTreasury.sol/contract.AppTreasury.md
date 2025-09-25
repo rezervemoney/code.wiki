@@ -1,5 +1,5 @@
 # AppTreasury
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/131a0ff7370a5f6e635f4ba5f14406a25c5684d9/contracts/core/AppTreasury.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/cac7761632a5a4a7b289018ad5e780223dcd70fa/contracts/core/AppTreasury.sol)
 
 **Inherits:**
 [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), [IAppTreasury](/contracts/interfaces/IAppTreasury.sol/interface.IAppTreasury.md), ReentrancyGuardUpgradeable
@@ -54,12 +54,35 @@ uint256 public reserveFee;
 ```
 
 
+### revenueDestination
+used for revenue calculations
+
+
+```solidity
+address public revenueDestination;
+```
+
+
+### rateProviders
+
+```solidity
+mapping(address asset => address rateProvider) public rateProviders;
+```
+
+
+### rateSnapshots
+
+```solidity
+mapping(address asset => uint256 rateSnapshot) public rateSnapshots;
+```
+
+
 ## Functions
 ### initialize
 
 
 ```solidity
-function initialize(address _app, address _appOracle, address _authority) public reinitializer(13);
+function initialize(address _app, address _appOracle, address _authority) public reinitializer(14);
 ```
 
 ### setReserveFee
@@ -106,6 +129,29 @@ function deposit(uint256 _amount, address _token, uint256 _profit)
 |`send_`|`uint256`|uint256 amount of app minted|
 
 
+### registerRateProvider
+
+Registers a rate provider for an asset
+
+
+```solidity
+function registerRateProvider(address _asset, address _rateProvider) external onlyGovernor;
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`_asset`|`address`|The asset to register the rate provider for|
+|`_rateProvider`|`address`|The rate provider to register|
+
+
+### setRevenueDestination
+
+
+```solidity
+function setRevenueDestination(address _revenueDestination) external onlyGovernor;
+```
+
 ### manage
 
 allow approved address to manage the reserves of the treasury
@@ -144,6 +190,36 @@ Syncs the reserves of the treasury
 ```solidity
 function syncReserves() external onlyBridge returns (uint256 usdReserves, uint256 rzrReserves);
 ```
+
+### collectRevenue
+
+Collects the revenue for an asset
+
+
+```solidity
+function collectRevenue(address _asset) external onlyExecutor;
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`_asset`|`address`|The asset to collect the revenue for|
+
+
+### collectRevenueMultiple
+
+Collects the revenue for multiple assets
+
+
+```solidity
+function collectRevenueMultiple(address[] calldata _assets) external onlyExecutor;
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`_assets`|`address[]`|The assets to collect the revenue for|
+
 
 ### enable
 
@@ -330,6 +406,13 @@ function enabledTokens(address _token) public view override returns (bool);
 
 ```solidity
 function _updateReserves() internal;
+```
+
+### _collectRevenue
+
+
+```solidity
+function _collectRevenue(address _asset) internal;
 ```
 
 ### execute

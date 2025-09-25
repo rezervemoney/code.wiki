@@ -1,5 +1,5 @@
 # USDBond
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/131a0ff7370a5f6e635f4ba5f14406a25c5684d9/contracts/core/usdr/USDBond.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/cac7761632a5a4a7b289018ad5e780223dcd70fa/contracts/core/usdr/USDBond.sol)
 
 **Inherits:**
 ERC4626Upgradeable, [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md)
@@ -79,129 +79,104 @@ function setMaxSupply(uint256 _maxSupply) public;
 
 ### maxDeposit
 
-Fetch the maximum amount of assets a user can deposit
+Returns the maximum amount of the underlying asset that can be deposited into the Vault for the receiver,
+through a deposit call.
+
+*
+- MUST return a limited value if receiver is subject to some deposit limit.
+- MUST return 2 ** 256 - 1 if there is no limit on the maximum amount of assets that may be deposited.
+- MUST NOT revert.*
 
 
 ```solidity
 function maxDeposit(address) public view override returns (uint256);
 ```
-**Parameters**
-
-|Name|Type|Description|
-|----|----|-----------|
-|`<none>`|`address`||
-
-**Returns**
-
-|Name|Type|Description|
-|----|----|-----------|
-|`<none>`|`uint256`|The max amount of assets the account can deposit|
-
 
 ### maxMint
 
-Fetch the maximum amount of shares a user can mint
+Returns the maximum amount of the Vault shares that can be minted for the receiver, through a mint call.
+
+*
+- MUST return a limited value if receiver is subject to some mint limit.
+- MUST return 2 ** 256 - 1 if there is no limit on the maximum amount of shares that may be minted.
+- MUST NOT revert.*
 
 
 ```solidity
 function maxMint(address) public view override returns (uint256);
 ```
-**Parameters**
-
-|Name|Type|Description|
-|----|----|-----------|
-|`<none>`|`address`||
-
-**Returns**
-
-|Name|Type|Description|
-|----|----|-----------|
-|`<none>`|`uint256`|The max amount of shares the account can mint|
-
 
 ### previewRedeem
 
-Calculate the amount of assets that will be transferred when redeeming requested amount of shares
+Allows an on-chain or off-chain user to simulate the effects of their redeemption at the current block,
+given current on-chain conditions.
+
+*
+- MUST return as close to and no more than the exact amount of assets that would be withdrawn in a redeem call
+in the same transaction. I.e. redeem should return the same or more assets as previewRedeem if called in the
+same transaction.
+- MUST NOT account for redemption limits like those returned from maxRedeem and should always act as though the
+redemption would be accepted, regardless if the user has enough shares, etc.
+- MUST be inclusive of withdrawal fees. Integrators should be aware of the existence of withdrawal fees.
+- MUST NOT revert.
+NOTE: any unfavorable discrepancy between convertToAssets and previewRedeem SHOULD be considered slippage in
+share price or some other type of condition, meaning the depositor will lose assets by redeeming.*
 
 
 ```solidity
 function previewRedeem(uint256 shares) public view override returns (uint256 assets);
 ```
-**Parameters**
-
-|Name|Type|Description|
-|----|----|-----------|
-|`shares`|`uint256`|Amount of shares redeemed|
-
-**Returns**
-
-|Name|Type|Description|
-|----|----|-----------|
-|`assets`|`uint256`|Amount of assets transferred|
-
 
 ### previewWithdraw
 
-Calculate the amount of shares that will be burned when withdrawing requested amount of assets
+Allows an on-chain or off-chain user to simulate the effects of their withdrawal at the current block,
+given current on-chain conditions.
+
+*
+- MUST return as close to and no fewer than the exact amount of Vault shares that would be burned in a withdraw
+call in the same transaction. I.e. withdraw should return the same or fewer shares as previewWithdraw if
+called
+in the same transaction.
+- MUST NOT account for withdrawal limits like those returned from maxWithdraw and should always act as though
+the withdrawal would be accepted, regardless if the user has enough shares, etc.
+- MUST be inclusive of withdrawal fees. Integrators should be aware of the existence of withdrawal fees.
+- MUST NOT revert.
+NOTE: any unfavorable discrepancy between convertToShares and previewWithdraw SHOULD be considered slippage in
+share price or some other type of condition, meaning the depositor will lose assets by depositing.*
 
 
 ```solidity
 function previewWithdraw(uint256 assets) public view override returns (uint256 shares);
 ```
-**Parameters**
-
-|Name|Type|Description|
-|----|----|-----------|
-|`assets`|`uint256`|Amount of assets withdrawn|
-
-**Returns**
-
-|Name|Type|Description|
-|----|----|-----------|
-|`shares`|`uint256`|Amount of shares burned|
-
 
 ### maxWithdraw
 
-Fetch the maximum amount of assets a user is allowed to withdraw
+Returns the maximum amount of the underlying asset that can be withdrawn from the owner balance in the
+Vault, through a withdraw call.
+
+*
+- MUST return a limited value if owner is subject to some withdrawal limit or timelock.
+- MUST NOT revert.*
 
 
 ```solidity
 function maxWithdraw(address owner) public view override returns (uint256);
 ```
-**Parameters**
-
-|Name|Type|Description|
-|----|----|-----------|
-|`owner`|`address`|Account holding the shares|
-
-**Returns**
-
-|Name|Type|Description|
-|----|----|-----------|
-|`<none>`|`uint256`|The maximum amount of assets the owner is allowed to withdraw|
-
 
 ### maxRedeem
 
-Fetch the maximum amount of shares a user is allowed to redeem for assets
+Returns the maximum amount of Vault shares that can be redeemed from the owner balance in the Vault,
+through a redeem call.
+
+*
+- MUST return a limited value if owner is subject to some withdrawal limit or timelock.
+- MUST return balanceOf(owner) if owner is not subject to any withdrawal limit or timelock.
+- MUST NOT revert.*
 
 
 ```solidity
 function maxRedeem(address owner) public view override returns (uint256);
 ```
-**Parameters**
-
-|Name|Type|Description|
-|----|----|-----------|
-|`owner`|`address`|Account holding the shares|
-
-**Returns**
-
-|Name|Type|Description|
-|----|----|-----------|
-|`<none>`|`uint256`|The maximum amount of shares the owner is allowed to redeem|
-
 
 ### execute
 

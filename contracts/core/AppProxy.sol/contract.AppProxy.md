@@ -1,5 +1,5 @@
 # AppProxy
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/131a0ff7370a5f6e635f4ba5f14406a25c5684d9/contracts/core/AppProxy.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/cac7761632a5a4a7b289018ad5e780223dcd70fa/contracts/core/AppProxy.sol)
 
 **Inherits:**
 ERC1967Proxy
@@ -50,7 +50,7 @@ function _fallback() internal virtual override;
 
 ### _dispatchUpgradeToAndCall
 
-*Upgrade the implementation of the proxy. See [ERC1967Utils-upgradeToAndCall](/lib/euler-vault-kit/lib/permit2/lib/openzeppelin-contracts/contracts/mocks/UUPS/UUPSLegacy.sol/contract.UUPSUpgradeableLegacyMock.md#upgradetoandcall).
+*Upgrade the implementation of the proxy. See [ERC1967Utils-upgradeToAndCall](/lib/euler-vault-kit/lib/openzeppelin-contracts/contracts/proxy/utils/UUPSUpgradeable.sol/abstract.UUPSUpgradeable.md#upgradetoandcall).
 Requirements:
 - If `data` is empty, `msg.value` must be zero.*
 

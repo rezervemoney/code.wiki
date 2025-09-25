@@ -1,5 +1,5 @@
 # IAppTreasury
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/131a0ff7370a5f6e635f4ba5f14406a25c5684d9/contracts/interfaces/IAppTreasury.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/cac7761632a5a4a7b289018ad5e780223dcd70fa/contracts/interfaces/IAppTreasury.sol)
 
 
 ## Functions
@@ -312,6 +312,124 @@ function enabledTokensLength() external view returns (uint256 length_);
 |`length_`|`uint256`|The number of enabled tokens|
 
 
+### registerRateProvider
+
+Registers a rate provider for an asset
+
+
+```solidity
+function registerRateProvider(address _asset, address _rateProvider) external;
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`_asset`|`address`|The asset to register the rate provider for|
+|`_rateProvider`|`address`|The rate provider to register|
+
+
+### setRevenueDestination
+
+Sets the revenue destination
+
+
+```solidity
+function setRevenueDestination(address _revenueDestination) external;
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`_revenueDestination`|`address`|The revenue destination|
+
+
+### collectRevenue
+
+Collects the revenue for an asset
+
+
+```solidity
+function collectRevenue(address _asset) external;
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`_asset`|`address`|The asset to collect the revenue for|
+
+
+### collectRevenueMultiple
+
+Collects the revenue for multiple assets
+
+
+```solidity
+function collectRevenueMultiple(address[] calldata _assets) external;
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`_assets`|`address[]`|The assets to collect the revenue for|
+
+
+### revenueDestination
+
+Gets the revenue destination
+
+
+```solidity
+function revenueDestination() external view returns (address revenueDestination_);
+```
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`revenueDestination_`|`address`|The revenue destination|
+
+
+### rateProviders
+
+Gets the rate provider for an asset
+
+
+```solidity
+function rateProviders(address _asset) external view returns (address rateProvider_);
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`_asset`|`address`|The asset to get the rate provider for|
+
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`rateProvider_`|`address`|The rate provider|
+
+
+### rateSnapshots
+
+Gets the rate snapshot for an asset
+
+
+```solidity
+function rateSnapshots(address _asset) external view returns (uint256 rateSnapshot_);
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`_asset`|`address`|The asset to get the rate snapshot for|
+
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`rateSnapshot_`|`uint256`|The rate snapshot|
+
+
 ## Events
 ### Deposit
 
@@ -353,5 +471,23 @@ event TokenEnabled(address addr, bool result);
 
 ```solidity
 event ReserveFeeSet(uint256 newFee, uint256 oldFee);
+```
+
+### RateProviderRegistered
+
+```solidity
+event RateProviderRegistered(address indexed asset, address indexed rateProvider, uint256 indexed rateSnapshot);
+```
+
+### RevenueDestinationSet
+
+```solidity
+event RevenueDestinationSet(address indexed revenueDestination);
+```
+
+### RevenueCollected
+
+```solidity
+event RevenueCollected(address indexed asset, uint256 revenue, uint256 revenueToProtocol, uint256 revenueToTreasury);
 ```
 

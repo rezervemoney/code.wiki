@@ -10,3 +10,4 @@
 - [MockOracle](MockOracle.sol/contract.MockOracle.md)
 - [MockOracleV2](MockOracleV2.sol/contract.MockOracleV2.md)
 - [MockPermissionedERC20](MockPermissionedERC20.sol/contract.MockPermissionedERC20.md)
+- [MockRateProvider](MockRateProvider.sol/contract.MockRateProvider.md)

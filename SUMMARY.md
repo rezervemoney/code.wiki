@@ -100,6 +100,7 @@
     - [MockOracle](contracts/mocks/MockOracle.sol/contract.MockOracle.md)
     - [MockOracleV2](contracts/mocks/MockOracleV2.sol/contract.MockOracleV2.md)
     - [MockPermissionedERC20](contracts/mocks/MockPermissionedERC20.sol/contract.MockPermissionedERC20.md)
+    - [MockRateProvider](contracts/mocks/MockRateProvider.sol/contract.MockRateProvider.md)
   - [❱ oracles](contracts/oracles/README.md)
     - [❱ crosschain](contracts/oracles/crosschain/README.md)
       - [TotalReservesOracle](contracts/oracles/crosschain/TotalReservesOracle.sol/contract.TotalReservesOracle.md)
