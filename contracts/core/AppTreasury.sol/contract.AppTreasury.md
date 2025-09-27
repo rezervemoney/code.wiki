@@ -1,5 +1,5 @@
 # AppTreasury
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/4d4c0b2ef7baba2bd023a0b55e1e26aba311ac06/contracts/core/AppTreasury.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/6a50abec469c49acc350533f6f8f6f9dc75df4cb/contracts/core/AppTreasury.sol)
 
 **Inherits:**
 [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), [IAppTreasury](/contracts/interfaces/IAppTreasury.sol/interface.IAppTreasury.md), ReentrancyGuardUpgradeable

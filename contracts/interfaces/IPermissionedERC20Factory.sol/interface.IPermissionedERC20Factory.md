@@ -1,5 +1,5 @@
 # IPermissionedERC20Factory
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/4d4c0b2ef7baba2bd023a0b55e1e26aba311ac06/contracts/interfaces/IPermissionedERC20Factory.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/6a50abec469c49acc350533f6f8f6f9dc75df4cb/contracts/interfaces/IPermissionedERC20Factory.sol)
 
 
 ## Functions

@@ -1,5 +1,5 @@
 # UserRoleChecker
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/4d4c0b2ef7baba2bd023a0b55e1e26aba311ac06/contracts/periphery/ui-helpers/UserRoleChecker.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/6a50abec469c49acc350533f6f8f6f9dc75df4cb/contracts/periphery/ui-helpers/UserRoleChecker.sol)
 
 A UI helper contract that provides read functions
 to check various user roles and conditions with detailed metrics
@@ -144,6 +144,28 @@ function getUsdValue(address user, bytes memory data) public view returns (uint2
 |Name|Type|Description|
 |----|----|-----------|
 |`totalUsdValue`|`uint256`|The total USD value of the user's holdings|
+
+
+### getRzrValue
+
+Get the RZR value of a user's holdings
+
+
+```solidity
+function getRzrValue(address user, bytes memory data) public view returns (uint256 totalRzrValue);
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`user`|`address`|The address of the user to check|
+|`data`|`bytes`|The data to decode|
+
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`totalRzrValue`|`uint256`|The total RZR value of the user's holdings|
 
 
 ### spotPrice
