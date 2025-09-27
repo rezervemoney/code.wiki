@@ -1,5 +1,5 @@
 # MockRateProvider
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/74fcb7c1a91758c9904b48216e5d7163a5901d10/contracts/mocks/MockRateProvider.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/123d9edc74e54b129d4674d3a8a7221887c618e6/contracts/mocks/MockRateProvider.sol)
 
 **Inherits:**
 [IRateProvider](/contracts/interfaces/IRateProvider.sol/interface.IRateProvider.md)

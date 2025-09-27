@@ -1,5 +1,5 @@
 # FarmingPoolsUI
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/74fcb7c1a91758c9904b48216e5d7163a5901d10/contracts/periphery/farming-pools-ui/FarmingPoolsUI.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/123d9edc74e54b129d4674d3a8a7221887c618e6/contracts/periphery/farming-pools-ui/FarmingPoolsUI.sol)
 
 **Inherits:**
 AccessControl, [IFarmingPoolsUI](/contracts/interfaces/IFarmingPoolsUI.sol/interface.IFarmingPoolsUI.md)
@@ -14,6 +14,13 @@ This contract provides both unified and individual pool data access methods
 
 ```solidity
 mapping(address => PoolConfig) private _poolConfigs;
+```
+
+
+### markets
+
+```solidity
+address[] public markets;
 ```
 
 
@@ -188,6 +195,49 @@ function poolConfigs(address pool) external view returns (PoolConfig memory);
 |Name|Type|Description|
 |----|----|-----------|
 |`<none>`|`PoolConfig`|PoolConfig struct with pool configuration|
+
+
+### length
+
+*Get the total number of configured pools*
+
+
+```solidity
+function length() external view returns (uint256);
+```
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`<none>`|`uint256`|The length of the markets array|
+
+
+### getAllPoolsDataPaginated
+
+Similar to getAllStakingPositions in AppUIHelperRead with pagination
+
+*Get paginated pool data for all configured pools for a specific user*
+
+
+```solidity
+function getAllPoolsDataPaginated(address user, uint256 startingIndex, uint256 endingIndex)
+    external
+    view
+    returns (PoolData[] memory);
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`user`|`address`|User address to get data for|
+|`startingIndex`|`uint256`|Starting index|
+|`endingIndex`|`uint256`|Ending index|
+
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`<none>`|`PoolData[]`|Array of PoolData structs for the requested page|
 
 
 ### _getPoolData
