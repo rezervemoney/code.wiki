@@ -1,5 +1,5 @@
 # OracleV2CL
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/6a50abec469c49acc350533f6f8f6f9dc75df4cb/contracts/oracles/pricefeeds/others/OracleV2CL.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/c8e79556eadf424a9901b9536c3f5d12c78856a5/contracts/oracles/pricefeeds/others/OracleV2CL.sol)
 
 **Inherits:**
 [IAggregatorV3](/contracts/interfaces/IAggregatorV3.sol/interface.IAggregatorV3.md)
