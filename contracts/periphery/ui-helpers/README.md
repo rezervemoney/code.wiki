@@ -8,3 +8,4 @@
 - [AppUIHelperWrite](AppUIHelperWrite.sol/contract.AppUIHelperWrite.md)
 - [BoostedBalanceChecker](BoostedBalanceChecker.sol/contract.BoostedBalanceChecker.md)
 - [HoldersAnalysis](HoldersAnalysis.sol/contract.HoldersAnalysis.md)
+- [UserRoleChecker](UserRoleChecker.sol/contract.UserRoleChecker.md)

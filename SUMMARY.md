@@ -179,3 +179,4 @@
       - [AppUIHelperWrite](contracts/periphery/ui-helpers/AppUIHelperWrite.sol/contract.AppUIHelperWrite.md)
       - [BoostedBalanceChecker](contracts/periphery/ui-helpers/BoostedBalanceChecker.sol/contract.BoostedBalanceChecker.md)
       - [HoldersAnalysis](contracts/periphery/ui-helpers/HoldersAnalysis.sol/contract.HoldersAnalysis.md)
+      - [UserRoleChecker](contracts/periphery/ui-helpers/UserRoleChecker.sol/contract.UserRoleChecker.md)
