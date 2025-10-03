@@ -1,5 +1,5 @@
 # DiaAdapterOracle
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/7ca82c12d6bab65a3aba9cc5a63c734b02bc25b9/contracts/oracles/pricefeeds/v2/DiaAdapterOracle.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/9a01f9c21cff01622f94bb3c292ee0f3cc42cc4c/contracts/oracles/pricefeeds/v2/DiaAdapterOracle.sol)
 
 **Inherits:**
 [IOracleV2](/contracts/interfaces/IOracleV2.sol/interface.IOracleV2.md), [IAggregatorV3](/contracts/interfaces/IAggregatorV3.sol/interface.IAggregatorV3.md)

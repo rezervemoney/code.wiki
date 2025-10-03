@@ -1,5 +1,5 @@
 # YieldLogic
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/7ca82c12d6bab65a3aba9cc5a63c734b02bc25b9/contracts/libraries/YieldLogic.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/9a01f9c21cff01622f94bb3c292ee0f3cc42cc4c/contracts/libraries/YieldLogic.sol)
 
 Pure‐math helper for RZR's "capped-inflation" policy.
 • Calculates the current APR band from collateral backing.

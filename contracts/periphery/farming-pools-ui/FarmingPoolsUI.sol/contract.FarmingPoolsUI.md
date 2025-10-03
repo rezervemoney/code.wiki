@@ -1,5 +1,5 @@
 # FarmingPoolsUI
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/7ca82c12d6bab65a3aba9cc5a63c734b02bc25b9/contracts/periphery/farming-pools-ui/FarmingPoolsUI.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/9a01f9c21cff01622f94bb3c292ee0f3cc42cc4c/contracts/periphery/farming-pools-ui/FarmingPoolsUI.sol)
 
 **Inherits:**
 AccessControl, [IFarmingPoolsUI](/contracts/interfaces/IFarmingPoolsUI.sol/interface.IFarmingPoolsUI.md)
