@@ -1,6 +1,7 @@
 
 
 # Contents
+- [arbitrage](/contracts/periphery/arbitrage)
 - [bridge](/contracts/periphery/bridge)
 - [euler](/contracts/periphery/euler)
 - [farming-pools-ui](/contracts/periphery/farming-pools-ui)

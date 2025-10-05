@@ -134,6 +134,8 @@
         - [UniV2LPOracle](contracts/oracles/pricefeeds/v2/UniV2LPOracle.sol/contract.UniV2LPOracle.md)
         - [UniV4LPPosOracle](contracts/oracles/pricefeeds/v2/UniV4LPPosOracle.sol/contract.UniV4LPPosOracle.md)
   - [❱ periphery](contracts/periphery/README.md)
+    - [❱ arbitrage](contracts/periphery/arbitrage/README.md)
+      - [ArbitrageWallet](contracts/periphery/arbitrage/ArbitrageWallet.sol/contract.ArbitrageWallet.md)
     - [❱ bridge](contracts/periphery/bridge/README.md)
       - [BridgeL1](contracts/periphery/bridge/BridgeL1.sol/contract.BridgeL1.md)
       - [BridgeL2](contracts/periphery/bridge/BridgeL2.sol/contract.BridgeL2.md)
