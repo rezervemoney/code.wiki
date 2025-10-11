@@ -1,5 +1,5 @@
 # ManualOracle4626E18
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/e603500aa052811a04852c617adf137d59e8676c/contracts/oracles/pricefeeds/v2/ManualOracle4626E18.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/9c52d39d3cd7c994c18a6a66fc2dc228775612c0/contracts/oracles/pricefeeds/v2/ManualOracle4626E18.sol)
 
 **Inherits:**
 [IOracleV2](/contracts/interfaces/IOracleV2.sol/interface.IOracleV2.md), Ownable

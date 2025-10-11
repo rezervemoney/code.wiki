@@ -1,5 +1,5 @@
 # IPermissionedERC20
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/e603500aa052811a04852c617adf137d59e8676c/contracts/interfaces/IPermissionedERC20.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/9c52d39d3cd7c994c18a6a66fc2dc228775612c0/contracts/interfaces/IPermissionedERC20.sol)
 
 **Inherits:**
 IERC20

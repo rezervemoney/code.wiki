@@ -7,6 +7,7 @@
 - [IAppAuthority](IAppAuthority.sol/interface.IAppAuthority.md)
 - [IAppBondDepository](IAppBondDepository.sol/interface.IAppBondDepository.md)
 - [IAppConvertibles](IAppConvertibles.sol/interface.IAppConvertibles.md)
+- [IAppOptions](IAppOptions.sol/interface.IAppOptions.md)
 - [IAppOracle](IAppOracle.sol/interface.IAppOracle.md)
 - [IAppReferrals](IAppReferrals.sol/interface.IAppReferrals.md)
 - [IAppStaking](IAppStaking.sol/interface.IAppStaking.md)

@@ -12,6 +12,8 @@
 - [CurveTriCryptoOracle](CurveTriCryptoOracle.sol/contract.CurveTriCryptoOracle.md)
 - [IDiaOracle](DiaAdapterOracle.sol/interface.IDiaOracle.md)
 - [DiaAdapterOracle](DiaAdapterOracle.sol/contract.DiaAdapterOracle.md)
+- [IDiaOracle](DiaAdapterOracleCapped.sol/interface.IDiaOracle.md)
+- [DiaAdapterOracleCapped](DiaAdapterOracleCapped.sol/contract.DiaAdapterOracleCapped.md)
 - [Euler4626Oracle](Euler4626Oracle.sol/contract.Euler4626Oracle.md)
 - [FixedOracle](FixedOracle.sol/contract.FixedOracle.md)
 - [ManualOracle4626E18](ManualOracle4626E18.sol/contract.ManualOracle4626E18.md)

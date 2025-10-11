@@ -1,5 +1,5 @@
 # OAppProxy
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/e603500aa052811a04852c617adf137d59e8676c/contracts/periphery/oft/OAppProxy.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/9c52d39d3cd7c994c18a6a66fc2dc228775612c0/contracts/periphery/oft/OAppProxy.sol)
 
 **Inherits:**
 [OAppSenderProxy](/contracts/periphery/oft/OAppSenderProxy.sol/abstract.OAppSenderProxy.md), [OAppReceiverProxy](/contracts/periphery/oft/OAppReceiverProxy.sol/abstract.OAppReceiverProxy.md)
