@@ -1,5 +1,5 @@
 # TwapOracleV3
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/9c52d39d3cd7c994c18a6a66fc2dc228775612c0/contracts/oracles/pricefeeds/v2/TwapOracleV3.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/6dbdd50db25f66edb77a0d55dc14d1b5b4e01626/contracts/oracles/pricefeeds/v2/TwapOracleV3.sol)
 
 **Inherits:**
 [IOracleV2](/contracts/interfaces/IOracleV2.sol/interface.IOracleV2.md), [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md)

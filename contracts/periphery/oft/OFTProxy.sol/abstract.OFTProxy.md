@@ -1,5 +1,5 @@
 # OFTProxy
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/9c52d39d3cd7c994c18a6a66fc2dc228775612c0/contracts/periphery/oft/OFTProxy.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/6dbdd50db25f66edb77a0d55dc14d1b5b4e01626/contracts/periphery/oft/OFTProxy.sol)
 
 **Inherits:**
 [OFTCoreProxy](/contracts/periphery/oft/OFTCoreProxy.sol/abstract.OFTCoreProxy.md), ERC20Upgradeable
