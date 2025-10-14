@@ -1,5 +1,5 @@
 # IAppOptions
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/6dbdd50db25f66edb77a0d55dc14d1b5b4e01626/contracts/interfaces/IAppOptions.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/46b3093b2ab410d83135d3d965c8ce464d21d98a/contracts/interfaces/IAppOptions.sol)
 
 **Inherits:**
 IERC721Enumerable
@@ -81,7 +81,8 @@ function createOffering(
     uint256 dateEnd,
     uint256 dateStart,
     uint256 maxQuoteToken,
-    uint256 redemptionPrice
+    uint256 redemptionPrice,
+    uint256 withdrawalDelay
 ) external returns (uint256 offeringId);
 ```
 **Parameters**
@@ -93,12 +94,61 @@ function createOffering(
 |`dateStart`|`uint256`|Timestamp when the offering starts|
 |`maxQuoteToken`|`uint256`|Maximum amount of quote tokens that can be collected|
 |`redemptionPrice`|`uint256`|Price in quote tokens to redeem the option|
+|`withdrawalDelay`|`uint256`|Delay in seconds before redemption can be executed|
 
 **Returns**
 
 |Name|Type|Description|
 |----|----|-----------|
 |`offeringId`|`uint256`|The unique identifier for the newly created offering|
+
+
+### manage
+
+Manages an asset
+
+
+```solidity
+function manage(address asset, uint256 amount, address recipient) external;
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`asset`|`address`|The address of the asset to manage|
+|`amount`|`uint256`|The amount of the asset to manage|
+|`recipient`|`address`|The address receiving the asset|
+
+
+### requestRedemption
+
+Requests redemption of an option position
+
+
+```solidity
+function requestRedemption(uint256 positionId, uint256 percentageE18) external;
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`positionId`|`uint256`|The ID of the position to request redemption|
+|`percentageE18`|`uint256`|Percentage of the position to redeem (in 18 decimal fixed point, where 1e18 = 100%)|
+
+
+### cancelRedemption
+
+Cancels redemption of an option position
+
+
+```solidity
+function cancelRedemption(uint256 positionId) external;
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`positionId`|`uint256`|The ID of the position to cancel redemption|
 
 
 ### cancelOffering
@@ -137,16 +187,17 @@ function buy(uint256 offeringId, uint256 quoteAmount, address receiver) external
 
 Redeems an option position to recover quote tokens without exercising
 
+*Redemption must be requested first via requestRedemption and the withdrawal delay must have passed*
+
 
 ```solidity
-function redeem(uint256 positionId, uint256 percentageE18) external;
+function redeem(uint256 positionId) external;
 ```
 **Parameters**
 
 |Name|Type|Description|
 |----|----|-----------|
 |`positionId`|`uint256`|The ID of the position to redeem|
-|`percentageE18`|`uint256`|Percentage of the position to redeem (in 18 decimal fixed point, where 1e18 = 100%)|
 
 
 ### excercise
@@ -312,6 +363,52 @@ event OfferingCanceled(uint256 indexed offeringId);
 |----|----|-----------|
 |`offeringId`|`uint256`|The ID of the offering being canceled|
 
+### RedemptionRequested
+Emitted when a redemption is requested
+
+
+```solidity
+event RedemptionRequested(uint256 indexed positionId, uint256 delay, uint256 percentage);
+```
+
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`positionId`|`uint256`|The ID of the position requesting redemption|
+|`delay`|`uint256`|The withdrawal delay in seconds|
+|`percentage`|`uint256`|The percentage of the position to redeem|
+
+### RedemptionCancelled
+Emitted when a redemption is cancelled
+
+
+```solidity
+event RedemptionCancelled(uint256 indexed positionId);
+```
+
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`positionId`|`uint256`|The ID of the position cancelling redemption|
+
+### AssetManaged
+Emitted when an asset is managed
+
+
+```solidity
+event AssetManaged(address indexed asset, uint256 amount, address indexed recipient);
+```
+
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`asset`|`address`|The address of the asset|
+|`amount`|`uint256`|The amount of the asset|
+|`recipient`|`address`|The address receiving the asset|
+
 ## Structs
 ### Position
 Represents an individual option position held by a user
@@ -328,6 +425,8 @@ struct Position {
     uint256 rzrAmountAllocated;
     uint256 rzrAmountRedeemed;
     uint256 rzrAmountExercised;
+    uint256 withdrawalTimestamp;
+    uint256 withdrawalPercentage;
 }
 ```
 
@@ -346,6 +445,7 @@ struct Offering {
     uint256 maxQuoteToken;
     uint256 filled;
     uint256 redemptionPrice;
+    uint256 withdrawalDelay;
 }
 ```
 

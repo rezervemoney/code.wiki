@@ -1,5 +1,5 @@
 # AppOptions
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/6dbdd50db25f66edb77a0d55dc14d1b5b4e01626/contracts/core/AppOptions.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/46b3093b2ab410d83135d3d965c8ce464d21d98a/contracts/core/AppOptions.sol)
 
 **Inherits:**
 [IAppOptions](/contracts/interfaces/IAppOptions.sol/interface.IAppOptions.md), [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), ERC721Enumerable, ReentrancyGuard
@@ -86,7 +86,8 @@ function createOffering(
     uint256 dateEnd,
     uint256 dateStart,
     uint256 maxQuoteToken,
-    uint256 redemptionPrice
+    uint256 redemptionPrice,
+    uint256 withdrawalDelay
 ) external onlyGovernor returns (uint256 offeringId);
 ```
 **Parameters**
@@ -98,6 +99,7 @@ function createOffering(
 |`dateStart`|`uint256`|Timestamp when the offering starts|
 |`maxQuoteToken`|`uint256`|Maximum amount of quote tokens that can be collected|
 |`redemptionPrice`|`uint256`|Price in quote tokens to redeem the option|
+|`withdrawalDelay`|`uint256`|Delay in seconds before redemption can be executed|
 
 **Returns**
 
@@ -138,20 +140,52 @@ function buy(uint256 offeringId, uint256 quoteAmount, address receiver) external
 |`receiver`|`address`|Address that will receive the option position NFT|
 
 
+### requestRedemption
+
+Requests redemption of an option position
+
+
+```solidity
+function requestRedemption(uint256 positionId, uint256 percentageE18) external onlyOwnerOrAuthorized(positionId);
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`positionId`|`uint256`|The ID of the position to request redemption|
+|`percentageE18`|`uint256`|Percentage of the position to redeem (in 18 decimal fixed point, where 1e18 = 100%)|
+
+
+### cancelRedemption
+
+Cancels redemption of an option position
+
+
+```solidity
+function cancelRedemption(uint256 positionId) external onlyOwnerOrAuthorized(positionId);
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`positionId`|`uint256`|The ID of the position to cancel redemption|
+
+
 ### redeem
 
 Redeems an option position to recover quote tokens without exercising
 
+*Redemption must be requested first via requestRedemption and the withdrawal delay must have passed*
+
 
 ```solidity
-function redeem(uint256 positionId, uint256 percentageE18) external nonReentrant onlyOwnerOrAuthorized(positionId);
+function redeem(uint256 positionId) external nonReentrant onlyOwnerOrAuthorized(positionId);
 ```
 **Parameters**
 
 |Name|Type|Description|
 |----|----|-----------|
 |`positionId`|`uint256`|The ID of the position to redeem|
-|`percentageE18`|`uint256`|Percentage of the position to redeem (in 18 decimal fixed point, where 1e18 = 100%)|
 
 
 ### excercise
@@ -168,6 +202,23 @@ function excercise(uint256 positionId, uint256 percentageE18) external nonReentr
 |----|----|-----------|
 |`positionId`|`uint256`|The ID of the position to exercise|
 |`percentageE18`|`uint256`|Percentage of the position to exercise (in 18 decimal fixed point, where 1e18 = 100%)|
+
+
+### manage
+
+Manages an asset
+
+
+```solidity
+function manage(address asset, uint256 amount, address recipient) external onlyReserveManager;
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`asset`|`address`|The address of the asset to manage|
+|`amount`|`uint256`|The amount of the asset to manage|
+|`recipient`|`address`|The address receiving the asset|
 
 
 ### getPosition
@@ -219,6 +270,13 @@ function getOffering(uint256 offeringId) external view returns (Offering memory)
 
 ```solidity
 function _checkPositionInvariants(Position memory p, Offering memory o) internal pure;
+```
+
+### _checkPercentage
+
+
+```solidity
+function _checkPercentage(uint256 percentageE18) internal pure;
 ```
 
 ### _treasury
