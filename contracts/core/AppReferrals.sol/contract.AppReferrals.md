@@ -1,5 +1,5 @@
 # AppReferrals
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/46b3093b2ab410d83135d3d965c8ce464d21d98a/contracts/core/AppReferrals.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/72f8df83f3fc495a133929bb25d9fe6684725eba/contracts/core/AppReferrals.sol)
 
 **Inherits:**
 [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), ReentrancyGuardUpgradeable, [IAppReferrals](/contracts/interfaces/IAppReferrals.sol/interface.IAppReferrals.md)

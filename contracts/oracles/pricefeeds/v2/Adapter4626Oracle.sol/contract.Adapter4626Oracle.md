@@ -1,5 +1,5 @@
 # Adapter4626Oracle
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/46b3093b2ab410d83135d3d965c8ce464d21d98a/contracts/oracles/pricefeeds/v2/Adapter4626Oracle.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/72f8df83f3fc495a133929bb25d9fe6684725eba/contracts/oracles/pricefeeds/v2/Adapter4626Oracle.sol)
 
 **Inherits:**
 [IOracleV2](/contracts/interfaces/IOracleV2.sol/interface.IOracleV2.md)

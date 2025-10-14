@@ -1,5 +1,5 @@
 # IStaking4626L2
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/46b3093b2ab410d83135d3d965c8ce464d21d98a/contracts/interfaces/IStaking4626L2.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/72f8df83f3fc495a133929bb25d9fe6684725eba/contracts/interfaces/IStaking4626L2.sol)
 
 **Inherits:**
 IERC4626

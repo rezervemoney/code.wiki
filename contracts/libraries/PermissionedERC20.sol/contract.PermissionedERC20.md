@@ -1,8 +1,8 @@
 # PermissionedERC20
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/46b3093b2ab410d83135d3d965c8ce464d21d98a/contracts/libraries/PermissionedERC20.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/72f8df83f3fc495a133929bb25d9fe6684725eba/contracts/libraries/PermissionedERC20.sol)
 
 **Inherits:**
-ERC20, [IPermissionedERC20](/contracts/interfaces/IPermissionedERC20.sol/interface.IPermissionedERC20.md)
+ERC20Votes, [IPermissionedERC20](/contracts/interfaces/IPermissionedERC20.sol/interface.IPermissionedERC20.md)
 
 
 ## State Variables
@@ -43,7 +43,8 @@ Constructor
 
 ```solidity
 constructor(string memory _name, string memory _symbol, uint8 _decimals, address _permissionedContract)
-    ERC20(_name, _symbol);
+    ERC20(_name, _symbol)
+    EIP712(_name, "1");
 ```
 **Parameters**
 
