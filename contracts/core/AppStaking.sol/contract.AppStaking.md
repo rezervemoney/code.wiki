@@ -1,5 +1,5 @@
 # AppStaking
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/38634d2f39a38580fae65bce026f71bd29256509/contracts/core/AppStaking.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/core/AppStaking.sol)
 
 **Inherits:**
 [IAppStaking](/contracts/interfaces/IAppStaking.sol/interface.IAppStaking.md), [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), ERC721EnumerableUpgradeable, ReentrancyGuardUpgradeable
