@@ -1,5 +1,5 @@
 # AppUIHelperRead
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/72f8df83f3fc495a133929bb25d9fe6684725eba/contracts/periphery/ui-helpers/AppUIHelperRead.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/38634d2f39a38580fae65bce026f71bd29256509/contracts/periphery/ui-helpers/AppUIHelperRead.sol)
 
 **Inherits:**
 [AppUIHelperBase](/contracts/periphery/ui-helpers/AppUIHelperBase.sol/abstract.AppUIHelperBase.md)

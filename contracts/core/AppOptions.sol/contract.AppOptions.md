@@ -1,5 +1,5 @@
 # AppOptions
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/72f8df83f3fc495a133929bb25d9fe6684725eba/contracts/core/AppOptions.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/38634d2f39a38580fae65bce026f71bd29256509/contracts/core/AppOptions.sol)
 
 **Inherits:**
 [IAppOptions](/contracts/interfaces/IAppOptions.sol/interface.IAppOptions.md), [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), ERC721Enumerable, ReentrancyGuard
@@ -49,14 +49,21 @@ uint256 public lastOfferingId;
 ### _positions
 
 ```solidity
-mapping(uint256 => Position) private _positions;
+mapping(uint256 tokenId => Position position) private _positions;
 ```
 
 
 ### _offerings
 
 ```solidity
-mapping(uint256 => Offering) private _offerings;
+mapping(uint256 tokenId => Offering offering) private _offerings;
+```
+
+
+### blacklisted
+
+```solidity
+mapping(uint256 tokenId => bool blacklisted) public blacklisted;
 ```
 
 
@@ -263,6 +270,13 @@ function getOffering(uint256 offeringId) external view returns (Offering memory)
 |`<none>`|`Offering`|The Offering struct containing all offering details|
 
 
+### blacklist
+
+
+```solidity
+function blacklist(uint256 tokenId) external onlyGuardianOrGovernor;
+```
+
 ### _checkPositionInvariants
 
 *Check that the position invariants are satisfied*
@@ -291,5 +305,40 @@ function _treasury() internal view returns (address);
 
 ```solidity
 function _onlyOwnerOrAuthorized(uint256 tokenId) internal view;
+```
+
+### _onlyNotBlacklisted
+
+
+```solidity
+function _onlyNotBlacklisted(uint256 tokenId) internal view;
+```
+
+### _notUnderWithdrawalDelay
+
+
+```solidity
+function _notUnderWithdrawalDelay(uint256 positionId) internal view;
+```
+
+### _update
+
+
+```solidity
+function _update(address to, uint256 tokenId, address auth) internal override returns (address from);
+```
+
+### _updateTrackingTokens
+
+
+```solidity
+function _updateTrackingTokens(address receiver, uint256 added, uint256 removed) internal;
+```
+
+### _rzrAmount
+
+
+```solidity
+function _rzrAmount(Position memory p) internal pure returns (uint256);
 ```
 

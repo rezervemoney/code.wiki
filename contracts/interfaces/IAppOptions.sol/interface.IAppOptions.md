@@ -1,5 +1,5 @@
 # IAppOptions
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/72f8df83f3fc495a133929bb25d9fe6684725eba/contracts/interfaces/IAppOptions.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/38634d2f39a38580fae65bce026f71bd29256509/contracts/interfaces/IAppOptions.sol)
 
 **Inherits:**
 IERC721Enumerable
@@ -216,6 +216,21 @@ function excercise(uint256 positionId, uint256 percentageE18) external;
 |`percentageE18`|`uint256`|Percentage of the position to exercise (in 18 decimal fixed point, where 1e18 = 100%)|
 
 
+### blacklist
+
+Blacklists a position
+
+
+```solidity
+function blacklist(uint256 positionId) external;
+```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`positionId`|`uint256`|The ID of the position to blacklist|
+
+
 ### getPosition
 
 Retrieves the details of a specific position
@@ -408,6 +423,37 @@ event AssetManaged(address indexed asset, uint256 amount, address indexed recipi
 |`asset`|`address`|The address of the asset|
 |`amount`|`uint256`|The amount of the asset|
 |`recipient`|`address`|The address receiving the asset|
+
+### PositionBlacklisted
+Emitted when a position is blacklisted
+
+
+```solidity
+event PositionBlacklisted(uint256 indexed positionId);
+```
+
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`positionId`|`uint256`|The ID of the position blacklisted|
+
+### PositionTransferred
+Emitted when a position is transferred
+
+
+```solidity
+event PositionTransferred(address indexed from, address indexed to, uint256 tokenId, uint256 amount);
+```
+
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`from`|`address`|The address of the sender|
+|`to`|`address`|The address of the receiver|
+|`tokenId`|`uint256`|The ID of the position|
+|`amount`|`uint256`|The amount of the position|
 
 ## Structs
 ### Position

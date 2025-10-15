@@ -13,6 +13,7 @@
 - [IAppStaking](IAppStaking.sol/interface.IAppStaking.md)
 - [IAppStakingV1](IAppStakingV1.sol/interface.IAppStakingV1.md)
 - [IAppTreasury](IAppTreasury.sol/interface.IAppTreasury.md)
+- [IAppVeStaking](IAppVeStaking.sol/interface.IAppVeStaking.md)
 - [IBalancerLiquidityGauge](IBalancerLiquidityGauge.sol/interface.IBalancerLiquidityGauge.md)
 - [IBalancerLiquidityInjector](IBalancerLiquidityInjector.sol/interface.IBalancerLiquidityInjector.md)
 - [IBalancerVault](IBalancerVault.sol/interface.IBalancerVault.md)

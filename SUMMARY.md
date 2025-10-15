@@ -39,6 +39,7 @@
     - [IAppStaking](contracts/interfaces/IAppStaking.sol/interface.IAppStaking.md)
     - [IAppStakingV1](contracts/interfaces/IAppStakingV1.sol/interface.IAppStakingV1.md)
     - [IAppTreasury](contracts/interfaces/IAppTreasury.sol/interface.IAppTreasury.md)
+    - [IAppVeStaking](contracts/interfaces/IAppVeStaking.sol/interface.IAppVeStaking.md)
     - [IBalancerLiquidityGauge](contracts/interfaces/IBalancerLiquidityGauge.sol/interface.IBalancerLiquidityGauge.md)
     - [IBalancerLiquidityInjector](contracts/interfaces/IBalancerLiquidityInjector.sol/interface.IBalancerLiquidityInjector.md)
     - [IBalancerVault](contracts/interfaces/IBalancerVault.sol/interface.IBalancerVault.md)
