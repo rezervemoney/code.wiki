@@ -1,8 +1,8 @@
 # BeaconOracleV2CL
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/oracles/pricefeeds/others/BeaconOracleV2CL.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/oracles/pricefeeds/others/BeaconOracleV2CL.sol)
 
 **Inherits:**
-[IAggregatorV3](/contracts/interfaces/IAggregatorV3.sol/interface.IAggregatorV3.md), [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md)
+[IAggregatorV3](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IAggregatorV3.sol/interface.IAggregatorV3.md), [AppAccessControlled](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md)
 
 This contract is a wrapper around an IOracleV2 that allows for the beacon to be updated.
 
@@ -13,7 +13,7 @@ The beacon to use
 
 
 ```solidity
-IOracleV2 public beacon;
+IOracleV2 public beacon
 ```
 
 
@@ -24,7 +24,7 @@ Constructor
 
 
 ```solidity
-constructor(IOracleV2 _beacon, address _authority);
+constructor(IOracleV2 _beacon, address _authority) ;
 ```
 **Parameters**
 
@@ -111,7 +111,7 @@ function latestAnswer() external view override returns (int256);
 
 Returns the latest round data
 
-*Returns the TWAP as the answer with current timestamp*
+Returns the TWAP as the answer with current timestamp
 
 
 ```solidity
@@ -126,7 +126,7 @@ function latestRoundData()
 
 Returns round data for a specific round
 
-*For this implementation, returns the same as latestRoundData*
+For this implementation, returns the same as latestRoundData
 
 
 ```solidity

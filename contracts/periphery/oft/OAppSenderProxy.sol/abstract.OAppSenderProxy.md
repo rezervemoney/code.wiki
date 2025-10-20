@@ -1,17 +1,17 @@
 # OAppSenderProxy
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/periphery/oft/OAppSenderProxy.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/periphery/oft/OAppSenderProxy.sol)
 
 **Inherits:**
-[OAppCoreProxy](/contracts/periphery/oft/OAppCoreProxy.sol/abstract.OAppCoreProxy.md)
+[OAppCoreProxy](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/periphery/oft/OAppCoreProxy.sol/abstract.OAppCoreProxy.md)
 
-*Abstract contract implementing the OAppSender functionality for sending messages to a LayerZero endpoint.*
+Abstract contract implementing the OAppSender functionality for sending messages to a LayerZero endpoint.
 
 
 ## State Variables
 ### SENDER_VERSION
 
 ```solidity
-uint64 internal constant SENDER_VERSION = 1;
+uint64 internal constant SENDER_VERSION = 1
 ```
 
 
@@ -20,10 +20,10 @@ uint64 internal constant SENDER_VERSION = 1;
 
 Retrieves the OApp version information.
 
-*Providing 0 as the default for OAppReceiver version. Indicates that the OAppReceiver is not implemented.
-ie. this is a SEND only OApp.*
+Providing 0 as the default for OAppReceiver version. Indicates that the OAppReceiver is not implemented.
+ie. this is a SEND only OApp.
 
-*If the OApp uses both OAppSender and OAppReceiver, then this needs to be override returning the correct versions*
+If the OApp uses both OAppSender and OAppReceiver, then this needs to be override returning the correct versions
 
 
 ```solidity
@@ -39,7 +39,7 @@ function oAppVersion() public view virtual returns (uint64 senderVersion, uint64
 
 ### _quote
 
-*Internal function to interact with the LayerZero EndpointV2.quote() for fee calculation.*
+Internal function to interact with the LayerZero EndpointV2.quote() for fee calculation.
 
 
 ```solidity
@@ -67,7 +67,7 @@ function _quote(uint32 _dstEid, bytes memory _message, bytes memory _options, bo
 
 ### _lzSend
 
-*Internal function to interact with the LayerZero EndpointV2.send() for sending a message.*
+Internal function to interact with the LayerZero EndpointV2.send() for sending a message.
 
 
 ```solidity
@@ -98,16 +98,16 @@ function _lzSend(
 
 ### _payNative
 
-*Internal function to pay the native fee associated with the message.*
+Internal function to pay the native fee associated with the message.
 
-*If the OApp needs to initiate MULTIPLE LayerZero messages in a single transaction,
-this will need to be overridden because msg.value would contain multiple lzFees.*
+If the OApp needs to initiate MULTIPLE LayerZero messages in a single transaction,
+this will need to be overridden because msg.value would contain multiple lzFees.
 
-*Should be overridden in the event the LayerZero endpoint requires a different native currency.*
+Should be overridden in the event the LayerZero endpoint requires a different native currency.
 
-*Some EVMs use an ERC20 as a method for paying transactions/gasFees.*
+Some EVMs use an ERC20 as a method for paying transactions/gasFees.
 
-*The endpoint is EITHER/OR, ie. it will NOT support both types of native payment at a time.*
+The endpoint is EITHER/OR, ie. it will NOT support both types of native payment at a time.
 
 
 ```solidity
@@ -128,11 +128,11 @@ function _payNative(uint256 _nativeFee) internal virtual returns (uint256 native
 
 ### _payLzToken
 
-*Internal function to pay the LZ token fee associated with the message.*
+Internal function to pay the LZ token fee associated with the message.
 
-*If the caller is trying to pay in the specified lzToken, then the lzTokenFee is passed to the endpoint.*
+If the caller is trying to pay in the specified lzToken, then the lzTokenFee is passed to the endpoint.
 
-*Any excess sent, is passed back to the specified _refundAddress in the _lzSend().*
+Any excess sent, is passed back to the specified _refundAddress in the _lzSend().
 
 
 ```solidity

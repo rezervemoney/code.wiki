@@ -1,8 +1,8 @@
 # BeaconOracle
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/oracles/pricefeeds/v2/BeaconOracle.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/oracles/pricefeeds/v2/BeaconOracle.sol)
 
 **Inherits:**
-[IOracleV2](/contracts/interfaces/IOracleV2.sol/interface.IOracleV2.md), Ownable
+[IOracleV2](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IOracleV2.sol/interface.IOracleV2.md), Ownable
 
 This contract is a wrapper around an IOracleV2 that allows for the beacon to be updated.
 
@@ -13,7 +13,7 @@ The beacon to use
 
 
 ```solidity
-IOracleV2 public beacon;
+IOracleV2 public beacon
 ```
 
 
@@ -22,7 +22,7 @@ The asset
 
 
 ```solidity
-IERC20Metadata public immutable asset;
+IERC20Metadata public immutable asset
 ```
 
 
@@ -62,7 +62,7 @@ function setBeacon(IOracleV2 _beacon) external onlyOwner;
 
 Get the price of an asset for a given amount
 
-*If the asset is an LP token, the RZR and USD amounts are the amounts of RZR and USD in the LP*
+If the asset is an LP token, the RZR and USD amounts are the amounts of RZR and USD in the LP
 
 
 ```solidity

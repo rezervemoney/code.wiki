@@ -1,19 +1,19 @@
 # IAccessControlEnumerable
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/interfaces/IAccessControlEnumerable.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/interfaces/IAccessControlEnumerable.sol)
 
-*External interface of AccessControlEnumerable declared to support ERC165 detection.*
+External interface of AccessControlEnumerable declared to support ERC165 detection.
 
 
 ## Functions
 ### getRoleMember
 
-*Returns one of the accounts that have `role`. `index` must be a
-value between 0 and [getRoleMemberCount](/contracts/interfaces/IAccessControlEnumerable.sol/interface.IAccessControlEnumerable.md#getrolemembercount), non-inclusive.
+Returns one of the accounts that have `role`. `index` must be a
+value between 0 and [getRoleMemberCount](//home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IAccessControlEnumerable.sol/interface.IAccessControlEnumerable.md#getrolemembercount), non-inclusive.
 Role bearers are not sorted in any particular way, and their ordering may
 change at any point.
-WARNING: When using {getRoleMember} and {getRoleMemberCount}, make sure
+WARNING: When using [getRoleMember](//home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IAccessControlEnumerable.sol/interface.IAccessControlEnumerable.md#getrolemember) and [getRoleMemberCount](//home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IAccessControlEnumerable.sol/interface.IAccessControlEnumerable.md#getrolemembercount), make sure
 you perform all queries on the same block. See the following
-for more information.*
+for more information.
 
 
 ```solidity
@@ -22,8 +22,8 @@ function getRoleMember(bytes32 role, uint256 index) external view returns (addre
 
 ### getRoleMemberCount
 
-*Returns the number of accounts that have `role`. Can be used
-together with [getRoleMember](/contracts/interfaces/IAccessControlEnumerable.sol/interface.IAccessControlEnumerable.md#getrolemember) to enumerate all bearers of a role.*
+Returns the number of accounts that have `role`. Can be used
+together with [getRoleMember](//home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IAccessControlEnumerable.sol/interface.IAccessControlEnumerable.md#getrolemember) to enumerate all bearers of a role.
 
 
 ```solidity

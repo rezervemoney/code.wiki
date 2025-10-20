@@ -1,5 +1,5 @@
 # CronWallet
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/periphery/misc/CronWallet.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/periphery/misc/CronWallet.sol)
 
 **Inherits:**
 Ownable
@@ -9,35 +9,35 @@ Ownable
 ### bot
 
 ```solidity
-address public bot;
+address public bot
 ```
 
 
 ### RZR
 
 ```solidity
-IERC20 public immutable RZR;
+IERC20 public immutable RZR
 ```
 
 
 ### actions
 
 ```solidity
-mapping(uint256 => Action) public actions;
+mapping(uint256 => Action) public actions
 ```
 
 
 ### actionIdCounter
 
 ```solidity
-uint256 public actionIdCounter;
+uint256 public actionIdCounter
 ```
 
 
 ### _actionIds
 
 ```solidity
-EnumerableSet.UintSet private _actionIds;
+EnumerableSet.UintSet private _actionIds
 ```
 
 
@@ -60,7 +60,7 @@ receive() external payable;
 
 
 ```solidity
-modifier onlyBot();
+modifier onlyBot() ;
 ```
 
 ### setBot

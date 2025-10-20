@@ -1,5 +1,5 @@
 # BaseHookTarget
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/periphery/euler/BaseHookTarget.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/periphery/euler/BaseHookTarget.sol)
 
 **Inherits:**
 IHookTarget
@@ -19,7 +19,7 @@ The EVault factory contract.
 
 
 ```solidity
-GenericFactory public immutable eVaultFactory;
+GenericFactory public immutable eVaultFactory
 ```
 
 
@@ -30,7 +30,7 @@ Constructor
 
 
 ```solidity
-constructor(address _eVaultFactory);
+constructor(address _eVaultFactory) ;
 ```
 **Parameters**
 
@@ -44,8 +44,8 @@ constructor(address _eVaultFactory);
 If given contract is a hook target, it is expected to return the bytes4 magic value that is the selector
 of this function
 
-*This function returns the expected magic value only if the caller is a proxy deployed by the recognized
-EVault factory.*
+This function returns the expected magic value only if the caller is a proxy deployed by the recognized
+EVault factory.
 
 
 ```solidity
@@ -62,8 +62,8 @@ function isHookTarget() external view override returns (bytes4);
 
 Retrieves the message sender in the context of the calling vault.
 
-*If the caller is a vault deployed by the recognized EVault factory, this function extracts the target
-contract address from the calldata. Otherwise, it returns the original caller.*
+If the caller is a vault deployed by the recognized EVault factory, this function extracts the target
+contract address from the calldata. Otherwise, it returns the original caller.
 
 
 ```solidity

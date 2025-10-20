@@ -1,16 +1,16 @@
 # ManualOracleE18
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/oracles/pricefeeds/v2/ManualOracleE18.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/oracles/pricefeeds/v2/ManualOracleE18.sol)
 
 **Inherits:**
-[IOracleV2](/contracts/interfaces/IOracleV2.sol/interface.IOracleV2.md), Ownable
+[IOracleV2](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IOracleV2.sol/interface.IOracleV2.md), Ownable
 
 An oracle that allows the operator to set the price.
 
-*This oracle is used to set the price of a token.*
+This oracle is used to set the price of a token.
 
-*The operator is the address that can set the price.*
+The operator is the address that can set the price.
 
-*The price is set in 1e18.*
+The price is set in 1e18.
 
 
 ## State Variables
@@ -19,7 +19,7 @@ The price in USD
 
 
 ```solidity
-uint256 public priceUsd;
+uint256 public priceUsd
 ```
 
 
@@ -28,7 +28,7 @@ The price in RZR
 
 
 ```solidity
-uint256 public priceRzr;
+uint256 public priceRzr
 ```
 
 
@@ -37,7 +37,7 @@ The asset
 
 
 ```solidity
-IERC20Metadata public immutable asset;
+IERC20Metadata public immutable asset
 ```
 
 
@@ -79,7 +79,7 @@ function setPrice(uint256 _priceRzr, uint256 _priceUsd) external onlyOwner;
 
 Get the price of an asset for a given amount
 
-*If the asset is an LP token, the RZR and USD amounts are the amounts of RZR and USD in the LP*
+If the asset is an LP token, the RZR and USD amounts are the amounts of RZR and USD in the LP
 
 
 ```solidity

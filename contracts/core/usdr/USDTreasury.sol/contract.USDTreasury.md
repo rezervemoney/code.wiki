@@ -1,12 +1,12 @@
 # USDTreasury
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/core/usdr/USDTreasury.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/core/usdr/USDTreasury.sol)
 
 **Inherits:**
-[AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), ReentrancyGuardUpgradeable, [IUSDTreasury](/contracts/interfaces/IUSDTreasury.sol/interface.IUSDTreasury.md)
+[AppAccessControlled](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), ReentrancyGuardUpgradeable, [IUSDTreasury](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IUSDTreasury.sol/interface.IUSDTreasury.md)
 
 USDR is a stablecoin that is used to lock debt for the protocol
 
-*This contract is used to manage the USDR token and the assets that are backed by it*
+This contract is used to manage the USDR token and the assets that are backed by it
 
 
 ## State Variables
@@ -15,14 +15,14 @@ The maximum deviation allowed for the price of an asset
 
 
 ```solidity
-uint256 public immutable MAX_DEVIATION = 0.001e18;
+uint256 public immutable MAX_DEVIATION = 0.001e18
 ```
 
 
 ### BURN_CANCEL_TIME
 
 ```solidity
-uint256 public constant BURN_CANCEL_TIME = 1 days;
+uint256 public constant BURN_CANCEL_TIME = 1 days
 ```
 
 
@@ -31,7 +31,7 @@ The USDR token
 
 
 ```solidity
-IApp public override usdr;
+IApp public override usdr
 ```
 
 
@@ -40,28 +40,28 @@ The App Oracle
 
 
 ```solidity
-IAppOracle public override appOracle;
+IAppOracle public override appOracle
 ```
 
 
 ### _assetInfos
 
 ```solidity
-mapping(IERC20 asset => AssetInfo assetInfo) private _assetInfos;
+mapping(IERC20 asset => AssetInfo assetInfo) private _assetInfos
 ```
 
 
 ### _assets
 
 ```solidity
-EnumerableSet.AddressSet private _assets;
+EnumerableSet.AddressSet private _assets
 ```
 
 
 ### _pendingBurns
 
 ```solidity
-mapping(address who => PendingBurn pendingBurn) private _pendingBurns;
+mapping(address who => PendingBurn pendingBurn) private _pendingBurns
 ```
 
 
@@ -177,7 +177,11 @@ Burn function is only callable by the policy
 
 
 ```solidity
-function burn(uint256 amountToBurn, IERC20 asset) external whenNotPaused nonReentrant returns (uint256 redeemAmount);
+function burn(uint256 amountToBurn, IERC20 asset)
+    external
+    whenNotPaused
+    nonReentrant
+    returns (uint256 redeemAmount);
 ```
 **Parameters**
 
@@ -288,7 +292,7 @@ function assets() external view returns (address[] memory);
 
 ### _checkDeviation
 
-*This function is used to check the deviation of the current price and the oracle price*
+This function is used to check the deviation of the current price and the oracle price
 
 
 ```solidity
@@ -304,7 +308,7 @@ function _checkDeviation(uint256 currentPrice, uint256 oraclePrice) internal pur
 
 ### _getMintPriceAndCheckDeviation
 
-*This function is used to get the mint price and check the deviation*
+This function is used to get the mint price and check the deviation
 
 
 ```solidity
@@ -325,7 +329,7 @@ function _getMintPriceAndCheckDeviation(IERC20 asset) internal view returns (uin
 
 ### _getRedeemPriceAndCheckDeviation
 
-*This function is used to get the redeem price and check the deviation*
+This function is used to get the redeem price and check the deviation
 
 
 ```solidity
@@ -350,7 +354,7 @@ function _getRedeemPriceAndCheckDeviation(IERC20 asset)
 
 ### _checkValidAsset
 
-*This function is used to check if the asset is valid*
+This function is used to check if the asset is valid
 
 
 ```solidity
@@ -365,7 +369,7 @@ function _checkValidAsset(IERC20 asset) internal view;
 
 ### _getOneUnitOfAsset
 
-*This function is used to get the one unit of the asset*
+This function is used to get the one unit of the asset
 
 
 ```solidity
@@ -386,7 +390,7 @@ function _getOneUnitOfAsset(IERC20 asset) internal view returns (uint256 amount)
 
 ### _getAssetPrice
 
-*This function is used to get the price of the asset*
+This function is used to get the price of the asset
 
 
 ```solidity

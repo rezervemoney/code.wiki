@@ -1,36 +1,36 @@
 # AppBondDepository
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/core/AppBondDepository.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/core/AppBondDepository.sol)
 
 **Inherits:**
-[AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), ERC721EnumerableUpgradeable, ReentrancyGuardUpgradeable, [IAppBondDepository](/contracts/interfaces/IAppBondDepository.sol/interface.IAppBondDepository.md)
+[AppAccessControlled](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), ERC721EnumerableUpgradeable, ReentrancyGuardUpgradeable, [IAppBondDepository](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IAppBondDepository.sol/interface.IAppBondDepository.md)
 
 **Author:**
 RZR Protocol
 
 Implementation of the bond depository system that allows users to purchase bonds with quote tokens
 
-*This contract handles bond creation, management, and NFT-based bond positions*
+This contract handles bond creation, management, and NFT-based bond positions
 
 
 ## State Variables
 ### BASIS_POINTS
 
 ```solidity
-uint256 public immutable BASIS_POINTS = 10000;
+uint256 public immutable BASIS_POINTS = 10000
 ```
 
 
 ### _bonds
 
 ```solidity
-Bond[] private _bonds;
+Bond[] private _bonds
 ```
 
 
 ### _positions
 
 ```solidity
-mapping(uint256 => BondPosition) private _positions;
+mapping(uint256 => BondPosition) private _positions
 ```
 
 
@@ -39,7 +39,7 @@ Gets the staking contract address
 
 
 ```solidity
-IAppStaking public override staking;
+IAppStaking public override staking
 ```
 
 
@@ -48,7 +48,7 @@ Gets the main app contract address
 
 
 ```solidity
-IApp public override app;
+IApp public override app
 ```
 
 
@@ -57,7 +57,7 @@ Gets the treasury contract address
 
 
 ```solidity
-IAppTreasury public override treasury;
+IAppTreasury public override treasury
 ```
 
 
@@ -66,7 +66,7 @@ Gets the last used bond ID
 
 
 ```solidity
-uint256 public override lastId = 1;
+uint256 public override lastId = 1
 ```
 
 
@@ -75,7 +75,7 @@ Gets whether a bond is blacklisted
 
 
 ```solidity
-mapping(uint256 => bool) public override blacklisted;
+mapping(uint256 => bool) public override blacklisted
 ```
 
 
@@ -84,7 +84,7 @@ Gets the loyalty list contract address
 
 
 ```solidity
-ILoyaltyList public override loyaltyList;
+ILoyaltyList public override loyaltyList
 ```
 
 

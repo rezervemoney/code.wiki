@@ -1,12 +1,12 @@
 # AppOptions
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/core/AppOptions.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/core/AppOptions.sol)
 
 **Inherits:**
-[IAppOptions](/contracts/interfaces/IAppOptions.sol/interface.IAppOptions.md), [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), ERC721Enumerable, ReentrancyGuard
+[IAppOptions](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IAppOptions.sol/interface.IAppOptions.md), [AppAccessControlled](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), ERC721Enumerable, ReentrancyGuard
 
 Implementation of the options system that allows users to buy and redeem options
 
-*This contract handles options positions as NFTs*
+This contract handles options positions as NFTs
 
 
 ## State Variables
@@ -15,7 +15,7 @@ Returns the RZR token contract
 
 
 ```solidity
-IApp public rzr;
+IApp public rzr
 ```
 
 
@@ -24,7 +24,7 @@ Returns the RZR tracking token contract used for option accounting
 
 
 ```solidity
-IPermissionedERC20 public rzrTrackingToken;
+IPermissionedERC20 public rzrTrackingToken
 ```
 
 
@@ -33,7 +33,7 @@ Returns the ID of the last created position
 
 
 ```solidity
-uint256 public lastPositionId;
+uint256 public lastPositionId
 ```
 
 
@@ -42,28 +42,28 @@ Returns the ID of the last created offering
 
 
 ```solidity
-uint256 public lastOfferingId;
+uint256 public lastOfferingId
 ```
 
 
 ### _positions
 
 ```solidity
-mapping(uint256 tokenId => Position position) private _positions;
+mapping(uint256 tokenId => Position position) private _positions
 ```
 
 
 ### _offerings
 
 ```solidity
-mapping(uint256 tokenId => Offering offering) private _offerings;
+mapping(uint256 tokenId => Offering offering) private _offerings
 ```
 
 
 ### blacklisted
 
 ```solidity
-mapping(uint256 tokenId => bool blacklisted) public blacklisted;
+mapping(uint256 tokenId => bool blacklisted) public blacklisted
 ```
 
 
@@ -79,7 +79,7 @@ constructor(address _authority, address _rzr, address _factory) ERC721("RZR Opti
 
 
 ```solidity
-modifier onlyOwnerOrAuthorized(uint256 tokenId);
+modifier onlyOwnerOrAuthorized(uint256 tokenId) ;
 ```
 
 ### createOffering
@@ -182,7 +182,7 @@ function cancelRedemption(uint256 positionId) external onlyOwnerOrAuthorized(pos
 
 Redeems an option position to recover quote tokens without exercising
 
-*Redemption must be requested first via requestRedemption and the withdrawal delay must have passed*
+Redemption must be requested first via requestRedemption and the withdrawal delay must have passed
 
 
 ```solidity
@@ -201,7 +201,10 @@ Exercises an option position to receive RZR tokens
 
 
 ```solidity
-function excercise(uint256 positionId, uint256 percentageE18) external nonReentrant onlyOwnerOrAuthorized(positionId);
+function excercise(uint256 positionId, uint256 percentageE18)
+    external
+    nonReentrant
+    onlyOwnerOrAuthorized(positionId);
 ```
 **Parameters**
 
@@ -279,7 +282,7 @@ function blacklist(uint256 tokenId) external onlyGuardianOrGovernor;
 
 ### _checkPositionInvariants
 
-*Check that the position invariants are satisfied*
+Check that the position invariants are satisfied
 
 
 ```solidity

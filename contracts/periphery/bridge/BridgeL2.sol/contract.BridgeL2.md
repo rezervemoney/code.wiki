@@ -1,8 +1,8 @@
 # BridgeL2
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/periphery/bridge/BridgeL2.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/periphery/bridge/BridgeL2.sol)
 
 **Inherits:**
-[AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), OAppRead, OAppOptionsType3, [IBridgeL2](/contracts/interfaces/IBridgeL2.sol/interface.IBridgeL2.md)
+[AppAccessControlled](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), OAppRead, OAppOptionsType3, [IBridgeL2](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IBridgeL2.sol/interface.IBridgeL2.md)
 
 
 ## State Variables
@@ -11,7 +11,7 @@ The read channel
 
 
 ```solidity
-uint32 public READ_CHANNEL;
+uint32 public READ_CHANNEL
 ```
 
 
@@ -20,7 +20,7 @@ Message type identifier for read operations
 
 
 ```solidity
-uint16 public constant READ_TYPE = 1;
+uint16 public constant READ_TYPE = 1
 ```
 
 
@@ -29,21 +29,21 @@ The liquid staking
 
 
 ```solidity
-address public immutable LIQUID_STAKING_MAINNET = 0xB33f4B9C6f0624EdeAE8881c97381837760D52CB;
+address public immutable LIQUID_STAKING_MAINNET = 0xB33f4B9C6f0624EdeAE8881c97381837760D52CB
 ```
 
 
 ### BOND_TOKEN_MAINNET
 
 ```solidity
-address public immutable BOND_TOKEN_MAINNET = 0x3839A0DD920463eB5d8231eFe4d8c5edC44145eC;
+address public immutable BOND_TOKEN_MAINNET = 0x3839A0DD920463eB5d8231eFe4d8c5edC44145eC
 ```
 
 
 ### BRIDGE_MAINNET
 
 ```solidity
-address public immutable BRIDGE_MAINNET = 0x507427Db12766d70445C85e683eFD30143Bf99DF;
+address public immutable BRIDGE_MAINNET = 0x507427Db12766d70445C85e683eFD30143Bf99DF
 ```
 
 
@@ -52,51 +52,51 @@ The mainnet eid
 
 
 ```solidity
-uint32 public immutable MAINNET_EID = 30101;
+uint32 public immutable MAINNET_EID = 30101
 ```
 
 
 ### eid
 
 ```solidity
-uint32 public immutable eid;
+uint32 public immutable eid
 ```
 
 
 ### liquidStaking
 
 ```solidity
-IStaking4626L2 public liquidStaking;
+IStaking4626L2 public liquidStaking
 ```
 
 
 ### treasury
 
 ```solidity
-IAppTreasury public treasury;
+IAppTreasury public treasury
 ```
 
 
 ### rzr
 
 ```solidity
-IOFT public immutable rzr;
+IOFT public immutable rzr
 ```
 
 
 ### usdcOft
-*stargate usdc oft*
+stargate usdc oft
 
 
 ```solidity
-IOFT public immutable usdcOft;
+IOFT public immutable usdcOft
 ```
 
 
 ### usdc
 
 ```solidity
-IERC20 public immutable usdc;
+IERC20 public immutable usdc
 ```
 
 
@@ -252,7 +252,7 @@ function _readData(uint256 fee, bytes calldata _extraOptions) internal returns (
 
 Get the state of the bridge
 
-*This function is used to get the state of the bridge*
+This function is used to get the state of the bridge
 
 
 ```solidity
@@ -265,6 +265,14 @@ Internal function to process the received data from the target chain
 
 
 ```solidity
-function _lzReceive(Origin calldata, bytes32, bytes calldata _message, address, bytes calldata) internal override;
+function _lzReceive(
+    Origin calldata,
+    bytes32, /*_guid*/
+    bytes calldata _message,
+    address, /*_executor*/
+    bytes calldata /*_extraData*/
+)
+    internal
+    override;
 ```
 

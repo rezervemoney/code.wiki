@@ -1,29 +1,29 @@
 # EulerBorrowerHelper
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/periphery/treasury/EulerBorrowerHelper.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/periphery/treasury/EulerBorrowerHelper.sol)
 
 **Inherits:**
-[BaseTreasuryHelper](/contracts/periphery/treasury/BaseTreasuryHelper.sol/abstract.BaseTreasuryHelper.md)
+[BaseTreasuryHelper](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/periphery/treasury/BaseTreasuryHelper.sol/abstract.BaseTreasuryHelper.md)
 
 
 ## State Variables
 ### evc
 
 ```solidity
-IEVC public immutable evc;
+IEVC public immutable evc
 ```
 
 
 ### borrowVault
 
 ```solidity
-IEVault public immutable borrowVault;
+IEVault public immutable borrowVault
 ```
 
 
 ### collateralVault
 
 ```solidity
-IEVault public immutable collateralVault;
+IEVault public immutable collateralVault
 ```
 
 
@@ -32,7 +32,7 @@ IEVault public immutable collateralVault;
 
 
 ```solidity
-constructor(address _evc, address _borrowVault, address _collateralVault);
+constructor(address _evc, address _borrowVault, address _collateralVault) ;
 ```
 
 ### _collateral
@@ -93,7 +93,11 @@ Borrow from Euler
 
 
 ```solidity
-function _borrow(uint256 amount, address receiver) internal view whenNotKilled returns (IEVC.BatchItem memory item);
+function _borrow(uint256 amount, address receiver)
+    internal
+    view
+    whenNotKilled
+    returns (IEVC.BatchItem memory item);
 ```
 **Parameters**
 

@@ -1,15 +1,15 @@
 # TotalReservesOracle
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/oracles/crosschain/TotalReservesOracle.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/oracles/crosschain/TotalReservesOracle.sol)
 
 **Inherits:**
-[AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), [ITotalReservesOracle](/contracts/interfaces/ITotalReservesOracle.sol/interface.ITotalReservesOracle.md)
+[AppAccessControlled](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), [ITotalReservesOracle](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/ITotalReservesOracle.sol/interface.ITotalReservesOracle.md)
 
 Oracle for the total RZR and USD reserves across multiple chains
 
-*The total reserves oracle tracks RZR and USD reserves across multiple chains.
+The total reserves oracle tracks RZR and USD reserves across multiple chains.
 It uses layerzero to get the reserves from other chains and uses a server-side oracle to get
 the reserves off-chain. The main reason for having two sources is to avoid the need for a
-single point of failure.*
+single point of failure.
 
 
 ## State Variables
@@ -18,7 +18,7 @@ The maximum deviation from the onchain reserves (1% = 0.01e18)
 
 
 ```solidity
-uint256 public maxDeviation;
+uint256 public maxDeviation
 ```
 
 
@@ -27,7 +27,7 @@ The staleness of the offchain reserves
 
 
 ```solidity
-uint256 public staleness;
+uint256 public staleness
 ```
 
 
@@ -36,7 +36,7 @@ The offchain RZR reserves
 
 
 ```solidity
-uint256 public offchainRzrReserves;
+uint256 public offchainRzrReserves
 ```
 
 
@@ -45,7 +45,7 @@ The offchain USD reserves
 
 
 ```solidity
-uint256 public offchainUsdReserves;
+uint256 public offchainUsdReserves
 ```
 
 
@@ -54,7 +54,7 @@ The last time the offchain reserves were updated
 
 
 ```solidity
-uint256 public lastUpdatedOffchainAt;
+uint256 public lastUpdatedOffchainAt
 ```
 
 
@@ -63,7 +63,7 @@ The address of the offchain updater
 
 
 ```solidity
-address public offchainUpdater;
+address public offchainUpdater
 ```
 
 
@@ -72,7 +72,7 @@ The reserves credit for the current epoch
 
 
 ```solidity
-uint256 public reservesCreditUsd;
+uint256 public reservesCreditUsd
 ```
 
 
@@ -81,18 +81,18 @@ The reserves credit for the current epoch
 
 
 ```solidity
-uint256 public reservesCreditRzr;
+uint256 public reservesCreditRzr
 ```
 
 
 ### crosschainReserves
 The crosschain reserves for each chain
 
-*Mapping from chain eid to a struct containing RZR and USD reserves*
+Mapping from chain eid to a struct containing RZR and USD reserves
 
 
 ```solidity
-mapping(uint256 eid => ChainReserves) public crosschainReserves;
+mapping(uint256 eid => ChainReserves) public crosschainReserves
 ```
 
 
@@ -101,7 +101,7 @@ The eids of the chains that are supported
 
 
 ```solidity
-EnumerableSet.UintSet internal _eids;
+EnumerableSet.UintSet internal _eids
 ```
 
 
@@ -221,7 +221,9 @@ Overwrite the crosschain reserves for a specific chain
 
 
 ```solidity
-function overwriteCrosschainReserves(uint256 eid, uint256 _rzrReserves, uint256 _usdReserves) external onlyGovernor;
+function overwriteCrosschainReserves(uint256 eid, uint256 _rzrReserves, uint256 _usdReserves)
+    external
+    onlyGovernor;
 ```
 **Parameters**
 

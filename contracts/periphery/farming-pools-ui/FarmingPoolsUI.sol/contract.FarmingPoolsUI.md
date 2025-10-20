@@ -1,33 +1,33 @@
 # FarmingPoolsUI
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/periphery/farming-pools-ui/FarmingPoolsUI.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/periphery/farming-pools-ui/FarmingPoolsUI.sol)
 
 **Inherits:**
-AccessControl, [IFarmingPoolsUI](/contracts/interfaces/IFarmingPoolsUI.sol/interface.IFarmingPoolsUI.md)
+AccessControl, [IFarmingPoolsUI](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IFarmingPoolsUI.sol/interface.IFarmingPoolsUI.md)
 
 This contract provides both unified and individual pool data access methods
 
-*Unified contract to fetch user data from various farming pools with optimized structure*
+Unified contract to fetch user data from various farming pools with optimized structure
 
 
 ## State Variables
 ### _poolConfigs
 
 ```solidity
-mapping(address => PoolConfig) private _poolConfigs;
+mapping(address => PoolConfig) private _poolConfigs
 ```
 
 
 ### markets
 
 ```solidity
-address[] public markets;
+address[] public markets
 ```
 
 
 ### rzrOracle
 
 ```solidity
-address public rzrOracle;
+address public rzrOracle
 ```
 
 
@@ -36,12 +36,12 @@ address public rzrOracle;
 
 
 ```solidity
-constructor(address _rzrOracle);
+constructor(address _rzrOracle) ;
 ```
 
 ### getPoolData
 
-*Get data for a single pool - main entry point*
+Get data for a single pool - main entry point
 
 
 ```solidity
@@ -63,7 +63,7 @@ function getPoolData(address user, address pool) external view returns (PoolData
 
 ### getAllPoolsData
 
-*Get data for multiple pools in a single call - most efficient*
+Get data for multiple pools in a single call - most efficient
 
 
 ```solidity
@@ -87,7 +87,7 @@ function getAllPoolsData(address user, address[] calldata pools) external view r
 
 Only callable by admin role
 
-*Set RZR oracle address*
+Set RZR oracle address
 
 
 ```solidity
@@ -104,7 +104,7 @@ function setRzrOracle(address _rzrOracle) external onlyRole(DEFAULT_ADMIN_ROLE);
 
 Only callable by admin role
 
-*Set complete pool configuration in one call*
+Set complete pool configuration in one call
 
 
 ```solidity
@@ -121,7 +121,7 @@ function setPoolConfig(PoolConfig calldata poolConfig) external onlyRole(DEFAULT
 
 Only callable by admin role
 
-*Batch set multiple pool configurations*
+Batch set multiple pool configurations
 
 
 ```solidity
@@ -136,7 +136,7 @@ function batchSetPoolConfigs(PoolConfig[] calldata poolsConfigs) external onlyRo
 
 ### getPoolConfig
 
-*Get pool configuration*
+Get pool configuration
 
 
 ```solidity
@@ -157,7 +157,7 @@ function getPoolConfig(address pool) external view returns (PoolConfig memory);
 
 ### isPoolConfigured
 
-*Check if pool is configured*
+Check if pool is configured
 
 
 ```solidity
@@ -178,7 +178,7 @@ function isPoolConfigured(address pool) external view returns (bool);
 
 ### poolConfigs
 
-*Get pool configuration by address*
+Get pool configuration by address
 
 
 ```solidity
@@ -199,7 +199,7 @@ function poolConfigs(address pool) external view returns (PoolConfig memory);
 
 ### length
 
-*Get the total number of configured pools*
+Get the total number of configured pools
 
 
 ```solidity
@@ -216,7 +216,7 @@ function length() external view returns (uint256);
 
 Similar to getAllStakingPositions in AppUIHelperRead with pagination
 
-*Get paginated pool data for all configured pools for a specific user*
+Get paginated pool data for all configured pools for a specific user
 
 
 ```solidity
@@ -242,7 +242,7 @@ function getAllPoolsDataPaginated(address user, uint256 startingIndex, uint256 e
 
 ### _getPoolData
 
-*Core function to get protocol data*
+Core function to get protocol data
 
 
 ```solidity

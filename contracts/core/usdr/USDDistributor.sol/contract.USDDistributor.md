@@ -1,29 +1,29 @@
 # USDDistributor
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/core/usdr/USDDistributor.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/core/usdr/USDDistributor.sol)
 
 **Inherits:**
-[AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md)
+[AppAccessControlled](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md)
 
 
 ## State Variables
 ### _assets
 
 ```solidity
-EnumerableSet.AddressSet private _assets;
+EnumerableSet.AddressSet private _assets
 ```
 
 
 ### _shares
 
 ```solidity
-mapping(address asset => uint256 shares) private _shares;
+mapping(address asset => uint256 shares) private _shares
 ```
 
 
 ### usdr
 
 ```solidity
-IERC20 public immutable usdr;
+IERC20 public immutable usdr
 ```
 
 
@@ -32,14 +32,14 @@ IERC20 public immutable usdr;
 
 
 ```solidity
-constructor(address _authority, IERC20 _usdr);
+constructor(address _authority, IERC20 _usdr) ;
 ```
 
 ### setDistribution
 
 Set the distribution
 
-*This function is only callable by the governor*
+This function is only callable by the governor
 
 
 ```solidity
@@ -56,7 +56,7 @@ function setDistribution(Distribution[] memory _distributions) external onlyGove
 
 Distribute the USDR to the assets
 
-*This function is only callable by the executor*
+This function is only callable by the executor
 
 
 ```solidity

@@ -1,36 +1,36 @@
 # BalancerBorrowAndAdd
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/periphery/treasury/BalancerBorrowAndAdd.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/periphery/treasury/BalancerBorrowAndAdd.sol)
 
 **Inherits:**
-[EulerBorrowerHelper](/contracts/periphery/treasury/EulerBorrowerHelper.sol/abstract.EulerBorrowerHelper.md)
+[EulerBorrowerHelper](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/periphery/treasury/EulerBorrowerHelper.sol/abstract.EulerBorrowerHelper.md)
 
 
 ## State Variables
 ### router
 
 ```solidity
-IBalancerV3Router public immutable router;
+IBalancerV3Router public immutable router
 ```
 
 
 ### odos
 
 ```solidity
-address public immutable odos;
+address public immutable odos
 ```
 
 
 ### permit2
 
 ```solidity
-IPermit2 public immutable permit2;
+IPermit2 public immutable permit2
 ```
 
 
 ### pool
 
 ```solidity
-IBalancerPool public pool;
+IBalancerPool public pool
 ```
 
 

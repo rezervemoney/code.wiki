@@ -1,45 +1,45 @@
 # OFTCoreProxy
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/periphery/oft/OFTCoreProxy.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/periphery/oft/OFTCoreProxy.sol)
 
 **Inherits:**
-IOFT, [OAppProxy](/contracts/periphery/oft/OAppProxy.sol/abstract.OAppProxy.md), [OAppPreCrimeSimulatorProxy](/contracts/periphery/oft/OAppPreCrimeSimulatorProxy.sol/abstract.OAppPreCrimeSimulatorProxy.md), [OAppOptionsType3Proxy](/contracts/periphery/oft/OAppOptionsType3Proxy.sol/abstract.OAppOptionsType3Proxy.md)
+IOFT, [OAppProxy](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/periphery/oft/OAppProxy.sol/abstract.OAppProxy.md), [OAppPreCrimeSimulatorProxy](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/periphery/oft/OAppPreCrimeSimulatorProxy.sol/abstract.OAppPreCrimeSimulatorProxy.md), [OAppOptionsType3Proxy](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/periphery/oft/OAppOptionsType3Proxy.sol/abstract.OAppOptionsType3Proxy.md)
 
-*Abstract contract for the OftChain (OFT) token.*
+Abstract contract for the OftChain (OFT) token.
 
 
 ## State Variables
 ### decimalConversionRate
 
 ```solidity
-uint256 public decimalConversionRate;
+uint256 public decimalConversionRate
 ```
 
 
 ### SEND
 
 ```solidity
-uint16 public immutable SEND = 1;
+uint16 public immutable SEND = 1
 ```
 
 
 ### SEND_AND_CALL
 
 ```solidity
-uint16 public immutable SEND_AND_CALL = 2;
+uint16 public immutable SEND_AND_CALL = 2
 ```
 
 
 ### msgInspector
 
 ```solidity
-address public msgInspector;
+address public msgInspector
 ```
 
 
 ## Functions
 ### __OFTCoreProxy_init
 
-*Constructor.*
+Constructor.
 
 
 ```solidity
@@ -58,12 +58,12 @@ function __OFTCoreProxy_init(uint8 _localDecimals, address _endpoint, address _d
 
 Retrieves interfaceID and the version of the OFT.
 
-*interfaceId: This specific interface ID is '0x02e49c2c'.*
+interfaceId: This specific interface ID is '0x02e49c2c'.
 
-*version: Indicates a cross-chain compatible msg encoding with other OFTs.*
+version: Indicates a cross-chain compatible msg encoding with other OFTs.
 
-*If a new feature is added to the OFT cross-chain msg encoding, the version will be incremented.
-ie. localOFT version(x,1) CAN send messages to remoteOFT version(x,1)*
+If a new feature is added to the OFT cross-chain msg encoding, the version will be incremented.
+ie. localOFT version(x,1) CAN send messages to remoteOFT version(x,1)
 
 
 ```solidity
@@ -79,13 +79,13 @@ function oftVersion() external pure virtual returns (bytes4 interfaceId, uint64 
 
 ### sharedDecimals
 
-*Retrieves the shared decimals of the OFT.*
+Retrieves the shared decimals of the OFT.
 
-*Sets an implicit cap on the amount of tokens, over uint64.max() will need some sort of outbound cap / totalSupply cap
+Sets an implicit cap on the amount of tokens, over uint64.max() will need some sort of outbound cap / totalSupply cap
 Lowest common decimal denominator between chains.
 Defaults to 6 decimal places to provide up to 18,446,744,073,709.551615 units (max uint64).
 For tokens exceeding this totalSupply(), they will need to override the sharedDecimals function with something smaller.
-ie. 4 sharedDecimals would be 1,844,674,407,370,955.1615*
+ie. 4 sharedDecimals would be 1,844,674,407,370,955.1615
 
 
 ```solidity
@@ -100,11 +100,11 @@ function sharedDecimals() public view virtual returns (uint8);
 
 ### setMsgInspector
 
-*Sets the message inspector address for the OFT.*
+Sets the message inspector address for the OFT.
 
-*This is an optional contract that can be used to inspect both 'message' and 'options'.*
+This is an optional contract that can be used to inspect both 'message' and 'options'.
 
-*Set it to address(0) to disable it, or set it to a contract address to enable it.*
+Set it to address(0) to disable it, or set it to a contract address to enable it.
 
 
 ```solidity
@@ -148,9 +148,9 @@ function quoteOFT(SendParam calldata _sendParam)
 
 Provides a quote for the send() operation.
 
-*MessagingFee: LayerZero msg fee
+MessagingFee: LayerZero msg fee
 - nativeFee: The native fee.
-- lzTokenFee: The lzToken fee.*
+- lzTokenFee: The lzToken fee.
 
 
 ```solidity
@@ -176,12 +176,12 @@ function quoteSend(SendParam calldata _sendParam, bool _payInLzToken)
 
 ### send
 
-*Executes the send operation.*
+Executes the send operation.
 
-*MessagingReceipt: LayerZero msg receipt
+MessagingReceipt: LayerZero msg receipt
 - guid: The unique identifier for the sent message.
 - nonce: The nonce of the sent message.
-- fee: The LayerZero fee incurred for the message.*
+- fee: The LayerZero fee incurred for the message.
 
 
 ```solidity
@@ -209,7 +209,7 @@ function send(SendParam calldata _sendParam, MessagingFee calldata _fee, address
 
 ### _buildMsgAndOptions
 
-*Internal function to build the message and options.*
+Internal function to build the message and options.
 
 
 ```solidity
@@ -236,15 +236,22 @@ function _buildMsgAndOptions(SendParam calldata _sendParam, uint256 _amountLD)
 
 ### _lzReceive
 
-*Internal function to handle the receive on the LayerZero endpoint.*
+Internal function to handle the receive on the LayerZero endpoint.
 
-*_executor The address of the executor.*
+_executor The address of the executor.
 
-*_extraData Additional data.*
+_extraData Additional data.
 
 
 ```solidity
-function _lzReceive(Origin calldata _origin, bytes32 _guid, bytes calldata _message, address, bytes calldata)
+function _lzReceive(
+    Origin calldata _origin,
+    bytes32 _guid,
+    bytes calldata _message,
+    address,
+    /*_executor*/ // @dev unused in the default implementation.
+    bytes calldata /*_extraData*/ // @dev unused in the default implementation.
+)
     internal
     virtual
     override;
@@ -262,10 +269,10 @@ function _lzReceive(Origin calldata _origin, bytes32 _guid, bytes calldata _mess
 
 ### _lzReceiveSimulate
 
-*Internal function to handle the OAppPreCrimeSimulator simulated receive.*
+Internal function to handle the OAppPreCrimeSimulator simulated receive.
 
-*Enables the preCrime simulator to mock sending lzReceive() messages,
-routes the msg down from the OAppPreCrimeSimulator, and back up to the OAppReceiver.*
+Enables the preCrime simulator to mock sending lzReceive() messages,
+routes the msg down from the OAppPreCrimeSimulator, and back up to the OAppReceiver.
 
 
 ```solidity
@@ -290,9 +297,9 @@ function _lzReceiveSimulate(
 
 ### isPeer
 
-*Check if the peer is considered 'trusted' by the OApp.*
+Check if the peer is considered 'trusted' by the OApp.
 
-*Enables OAppPreCrimeSimulator to check whether a potential Inbound Packet is from a trusted source.*
+Enables OAppPreCrimeSimulator to check whether a potential Inbound Packet is from a trusted source.
 
 
 ```solidity
@@ -314,11 +321,11 @@ function isPeer(uint32 _eid, bytes32 _peer) public view virtual override returns
 
 ### _removeDust
 
-*Internal function to remove dust from the given local decimal amount.*
+Internal function to remove dust from the given local decimal amount.
 
-*Prevents the loss of dust when moving amounts between chains with different decimals.*
+Prevents the loss of dust when moving amounts between chains with different decimals.
 
-*eg. uint(123) with a conversion rate of 100 becomes uint(100).*
+eg. uint(123) with a conversion rate of 100 becomes uint(100).
 
 
 ```solidity
@@ -339,7 +346,7 @@ function _removeDust(uint256 _amountLD) internal view virtual returns (uint256 a
 
 ### _toLD
 
-*Internal function to convert an amount from shared decimals into local decimals.*
+Internal function to convert an amount from shared decimals into local decimals.
 
 
 ```solidity
@@ -360,7 +367,7 @@ function _toLD(uint64 _amountSD) internal view virtual returns (uint256 amountLD
 
 ### _toSD
 
-*Internal function to convert an amount from local decimals into shared decimals.*
+Internal function to convert an amount from local decimals into shared decimals.
 
 
 ```solidity
@@ -381,15 +388,19 @@ function _toSD(uint256 _amountLD) internal view virtual returns (uint64 amountSD
 
 ### _debitView
 
-*Internal function to mock the amount mutation from a OFT debit() operation.*
+Internal function to mock the amount mutation from a OFT debit() operation.
 
-*_dstEid The destination endpoint ID.*
+_dstEid The destination endpoint ID.
 
-*This is where things like fees would be calculated and deducted from the amount to be received on the remote.*
+This is where things like fees would be calculated and deducted from the amount to be received on the remote.
 
 
 ```solidity
-function _debitView(uint256 _amountLD, uint256 _minAmountLD, uint32)
+function _debitView(
+    uint256 _amountLD,
+    uint256 _minAmountLD,
+    uint32 /*_dstEid*/
+)
     internal
     view
     virtual
@@ -413,11 +424,11 @@ function _debitView(uint256 _amountLD, uint256 _minAmountLD, uint32)
 
 ### _debit
 
-*Internal function to perform a debit operation.*
+Internal function to perform a debit operation.
 
-*Defined here but are intended to be overriden depending on the OFT implementation.*
+Defined here but are intended to be overriden depending on the OFT implementation.
 
-*Depending on OFT implementation the _amountLD could differ from the amountReceivedLD.*
+Depending on OFT implementation the _amountLD could differ from the amountReceivedLD.
 
 
 ```solidity
@@ -445,11 +456,11 @@ function _debit(address _from, uint256 _amountLD, uint256 _minAmountLD, uint32 _
 
 ### _credit
 
-*Internal function to perform a credit operation.*
+Internal function to perform a credit operation.
 
-*Defined here but are intended to be overriden depending on the OFT implementation.*
+Defined here but are intended to be overriden depending on the OFT implementation.
 
-*Depending on OFT implementation the _amountLD could differ from the amountReceivedLD.*
+Depending on OFT implementation the _amountLD could differ from the amountReceivedLD.
 
 
 ```solidity

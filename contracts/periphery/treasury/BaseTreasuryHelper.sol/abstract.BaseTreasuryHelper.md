@@ -1,15 +1,15 @@
 # BaseTreasuryHelper
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/periphery/treasury/BaseTreasuryHelper.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/periphery/treasury/BaseTreasuryHelper.sol)
 
 **Inherits:**
-[AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md)
+[AppAccessControlled](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md)
 
 
 ## State Variables
 ### killed
 
 ```solidity
-bool public killed;
+bool public killed
 ```
 
 
@@ -18,7 +18,7 @@ bool public killed;
 
 
 ```solidity
-modifier whenNotKilled();
+modifier whenNotKilled() ;
 ```
 
 ### __BaseTreasuryHelper_init
@@ -34,7 +34,7 @@ function __BaseTreasuryHelper_init(address _authority) internal;
 
 Returns the treasury
 
-*This will return the treasury*
+This will return the treasury
 
 
 ```solidity
@@ -45,7 +45,7 @@ function _treasury() internal view returns (IAppTreasury);
 
 Returns the rzr app
 
-*This will return the rzr app*
+This will return the rzr app
 
 
 ```solidity
@@ -56,7 +56,7 @@ function _rzr() internal view returns (IApp);
 
 Mints rzr
 
-*This will mint rzr*
+This will mint rzr
 
 
 ```solidity
@@ -67,7 +67,7 @@ function _mint(address to, uint256 amount) internal;
 
 Burns rzr
 
-*This will burn rzr*
+This will burn rzr
 
 
 ```solidity
@@ -78,7 +78,7 @@ function _burn(uint256 amount) internal;
 
 Burns the pending balance of rzr
 
-*This will burn the pending balance of rzr*
+This will burn the pending balance of rzr
 
 
 ```solidity
@@ -89,7 +89,7 @@ function _burnPendingBalance() internal;
 
 Kills the contract
 
-*This will prevent the contract from being used*
+This will prevent the contract from being used
 
 
 ```solidity

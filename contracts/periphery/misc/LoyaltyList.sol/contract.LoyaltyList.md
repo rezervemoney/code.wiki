@@ -1,12 +1,12 @@
 # LoyaltyList
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/periphery/misc/LoyaltyList.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/periphery/misc/LoyaltyList.sol)
 
 **Inherits:**
-[AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), [ILoyaltyList](/contracts/interfaces/ILoyaltyList.sol/interface.ILoyaltyList.md)
+[AppAccessControlled](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), [ILoyaltyList](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/ILoyaltyList.sol/interface.ILoyaltyList.md)
 
 This contract manages a list of loyalty wallets and provides verification functionality
 
-*Allows authorized contracts to verify if a wallet is a loyalty wallet*
+Allows authorized contracts to verify if a wallet is a loyalty wallet
 
 
 ## State Variables
@@ -15,7 +15,7 @@ Set of loyalty wallet addresses
 
 
 ```solidity
-EnumerableSet.AddressSet private _loyaltyWallets;
+EnumerableSet.AddressSet private _loyaltyWallets
 ```
 
 
@@ -24,14 +24,14 @@ EnumerableSet.AddressSet private _loyaltyWallets;
 
 
 ```solidity
-constructor(address _authority);
+constructor(address _authority) ;
 ```
 
 ### addLoyaltyWallet
 
 Adds a single loyalty wallet to the list
 
-*Only callable by the owner*
+Only callable by the owner
 
 
 ```solidity
@@ -48,7 +48,7 @@ function addLoyaltyWallet(address _wallet) external onlyExecutor;
 
 Adds multiple loyalty wallets to the list in a single transaction
 
-*Only callable by the owner*
+Only callable by the owner
 
 
 ```solidity
@@ -65,7 +65,7 @@ function addLoyaltyWalletsBatch(address[] calldata _wallets) external onlyExecut
 
 Removes a single loyalty wallet from the list
 
-*Only callable by the owner*
+Only callable by the owner
 
 
 ```solidity
@@ -82,7 +82,7 @@ function removeLoyaltyWallet(address _wallet) external onlyExecutor;
 
 Removes multiple loyalty wallets from the list in a single transaction
 
-*Only callable by the owner*
+Only callable by the owner
 
 
 ```solidity
@@ -135,7 +135,7 @@ function getLoyaltyWalletCount() external view returns (uint256);
 
 Returns a paginated list of loyalty wallet addresses
 
-*Useful for large lists to avoid gas limit issues*
+Useful for large lists to avoid gas limit issues
 
 
 ```solidity
@@ -178,7 +178,7 @@ function areLoyaltyWallets(address[] calldata _wallets) external view returns (b
 
 ### _addLoyaltyWallet
 
-*Internal function to add a loyalty wallet to the list*
+Internal function to add a loyalty wallet to the list
 
 
 ```solidity
@@ -199,7 +199,7 @@ function _addLoyaltyWallet(address _wallet) internal returns (bool);
 
 ### _removeLoyaltyWallet
 
-*Internal function to remove a loyalty wallet from the list*
+Internal function to remove a loyalty wallet from the list
 
 
 ```solidity

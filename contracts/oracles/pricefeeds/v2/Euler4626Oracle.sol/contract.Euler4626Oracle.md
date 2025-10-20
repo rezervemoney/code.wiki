@@ -1,29 +1,29 @@
 # Euler4626Oracle
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/oracles/pricefeeds/v2/Euler4626Oracle.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/oracles/pricefeeds/v2/Euler4626Oracle.sol)
 
 **Inherits:**
-[IOracleV2](/contracts/interfaces/IOracleV2.sol/interface.IOracleV2.md)
+[IOracleV2](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IOracleV2.sol/interface.IOracleV2.md)
 
 
 ## State Variables
 ### VAULT
 
 ```solidity
-IERC4626 public immutable VAULT;
+IERC4626 public immutable VAULT
 ```
 
 
 ### UNDERLYING_ORACLE
 
 ```solidity
-IOracleV2 public immutable UNDERLYING_ORACLE;
+IOracleV2 public immutable UNDERLYING_ORACLE
 ```
 
 
 ### asset
 
 ```solidity
-IERC20Metadata public immutable asset;
+IERC20Metadata public immutable asset
 ```
 
 
@@ -32,14 +32,14 @@ IERC20Metadata public immutable asset;
 
 
 ```solidity
-constructor(IERC4626 _vault, address _underlyingOracle);
+constructor(IERC4626 _vault, address _underlyingOracle) ;
 ```
 
 ### getPriceForAmount
 
 Get the price of an asset for a given amount
 
-*If the asset is an LP token, the RZR and USD amounts are the amounts of RZR and USD in the LP*
+If the asset is an LP token, the RZR and USD amounts are the amounts of RZR and USD in the LP
 
 
 ```solidity

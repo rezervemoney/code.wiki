@@ -1,5 +1,5 @@
 # StakingDistributionLogic
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/libraries/StakingDistributionLogic.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/libraries/StakingDistributionLogic.sol)
 
 Library‐style contract that, given one epoch's inputs, returns:
 - how many RZR tokens to mint to stakers
@@ -7,7 +7,7 @@ Library‐style contract that, given one epoch's inputs, returns:
 - how much goes to the ops wallet
 - the bumped floor price (if the 5 % surplus rule is met)
 
-*All dollar values use 18-decimals fixed-point (1e18 == 1 USD).
+All dollar values use 18-decimals fixed-point (1e18 == 1 USD).
 The caller must pass in `supply` (current circulating RZR) so the
 function can test whether the floor should ratchet.
 Inputs
@@ -19,14 +19,14 @@ Outputs
 ───────
 • toStakers     – tokens that go to the staking contract
 • toOps         – tokens that go to the DAO operations wallet (10 %)
-• toBurner      – tokens that go to the burner contract*
+• toBurner      – tokens that go to the burner contract
 
 
 ## State Variables
 ### ONE
 
 ```solidity
-uint256 private constant ONE = 1e18;
+uint256 private constant ONE = 1e18
 ```
 
 
@@ -39,10 +39,10 @@ function allocate(
     uint256 yield,
     uint256 totalSupply,
     uint256 stakedSupply,
-    uint256 targetOpsPct,
-    uint256 minFloorPct,
-    uint256 maxFloorPct,
-    uint256 floorSlope
+    uint256 targetOpsPct, // ideally 10%
+    uint256 minFloorPct, // minimum to the floor price ideally 15%
+    uint256 maxFloorPct, // maximum to the floor price ideally 50%
+    uint256 floorSlope // ideally 50%
 ) public pure returns (uint256 toStakers, uint256 toOps, uint256 toBurner);
 ```
 

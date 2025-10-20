@@ -1,8 +1,8 @@
 # BalancerLPOracle
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/oracles/pricefeeds/v2/BalancerLPOracle.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/oracles/pricefeeds/v2/BalancerLPOracle.sol)
 
 **Inherits:**
-[IOracleV2](/contracts/interfaces/IOracleV2.sol/interface.IOracleV2.md)
+[IOracleV2](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IOracleV2.sol/interface.IOracleV2.md)
 
 An oracle for a Balancer LP token.
 
@@ -13,7 +13,7 @@ The Balancer vault
 
 
 ```solidity
-IBalancerVault public immutable vault;
+IBalancerVault public immutable vault
 ```
 
 
@@ -22,7 +22,7 @@ The app oracle
 
 
 ```solidity
-IAppOracle public immutable appOracle;
+IAppOracle public immutable appOracle
 ```
 
 
@@ -31,7 +31,7 @@ Get the asset of the oracle
 
 
 ```solidity
-IERC20Metadata public immutable asset;
+IERC20Metadata public immutable asset
 ```
 
 
@@ -42,7 +42,7 @@ Constructor
 
 
 ```solidity
-constructor(address _vault, address _balancerLP, IAppOracle _appOracle);
+constructor(address _vault, address _balancerLP, IAppOracle _appOracle) ;
 ```
 **Parameters**
 
@@ -57,7 +57,7 @@ constructor(address _vault, address _balancerLP, IAppOracle _appOracle);
 
 Get the price of an asset for a given amount
 
-*If the asset is an LP token, the RZR and USD amounts are the amounts of RZR and USD in the LP*
+If the asset is an LP token, the RZR and USD amounts are the amounts of RZR and USD in the LP
 
 
 ```solidity

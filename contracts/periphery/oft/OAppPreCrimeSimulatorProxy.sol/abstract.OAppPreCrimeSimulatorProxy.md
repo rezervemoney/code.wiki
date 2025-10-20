@@ -1,28 +1,28 @@
 # OAppPreCrimeSimulatorProxy
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/periphery/oft/OAppPreCrimeSimulatorProxy.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/periphery/oft/OAppPreCrimeSimulatorProxy.sol)
 
 **Inherits:**
 IOAppPreCrimeSimulator, OwnableUpgradeable
 
-*Abstract contract serving as the base for preCrime simulation functionality in an OApp.*
+Abstract contract serving as the base for preCrime simulation functionality in an OApp.
 
 
 ## State Variables
 ### preCrime
 
 ```solidity
-address public preCrime;
+address public preCrime
 ```
 
 
 ## Functions
 ### oApp
 
-*Retrieves the address of the OApp contract.*
+Retrieves the address of the OApp contract.
 
-*The simulator contract is the base contract for the OApp by default.*
+The simulator contract is the base contract for the OApp by default.
 
-*If the simulator is a separate contract, override this function.*
+If the simulator is a separate contract, override this function.
 
 
 ```solidity
@@ -37,7 +37,7 @@ function oApp() external view virtual returns (address);
 
 ### setPreCrime
 
-*Sets the preCrime contract address.*
+Sets the preCrime contract address.
 
 
 ```solidity
@@ -52,12 +52,12 @@ function setPreCrime(address _preCrime) public virtual onlyOwner;
 
 ### lzReceiveAndRevert
 
-*Interface for pre-crime simulations. Always reverts at the end with the simulation results.*
+Interface for pre-crime simulations. Always reverts at the end with the simulation results.
 
-*WARNING: MUST revert at the end with the simulation results.*
+WARNING: MUST revert at the end with the simulation results.
 
-*Gives the preCrime implementation the ability to mock sending packets to the lzReceive function,
-WITHOUT actually executing them.*
+Gives the preCrime implementation the ability to mock sending packets to the lzReceive function,
+WITHOUT actually executing them.
 
 
 ```solidity
@@ -72,8 +72,8 @@ function lzReceiveAndRevert(InboundPacket[] calldata _packets) public payable vi
 
 ### lzReceiveSimulate
 
-*Is effectively an internal function because msg.sender must be address(this).
-Allows resetting the call stack for 'internal' calls.*
+Is effectively an internal function because msg.sender must be address(this).
+Allows resetting the call stack for 'internal' calls.
 
 
 ```solidity
@@ -98,10 +98,10 @@ function lzReceiveSimulate(
 
 ### _lzReceiveSimulate
 
-*Internal function to handle the OAppPreCrimeSimulator simulated receive.*
+Internal function to handle the OAppPreCrimeSimulator simulated receive.
 
-*Enables the preCrime simulator to mock sending lzReceive() messages,
-routes the msg down from the OAppPreCrimeSimulator, and back up to the OAppReceiver.*
+Enables the preCrime simulator to mock sending lzReceive() messages,
+routes the msg down from the OAppPreCrimeSimulator, and back up to the OAppReceiver.
 
 
 ```solidity
@@ -126,7 +126,7 @@ function _lzReceiveSimulate(
 
 ### isPeer
 
-*checks if the specified peer is considered 'trusted' by the OApp.*
+checks if the specified peer is considered 'trusted' by the OApp.
 
 
 ```solidity

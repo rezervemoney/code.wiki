@@ -1,29 +1,29 @@
 # DiaAdapterOracle
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/oracles/pricefeeds/v2/DiaAdapterOracle.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/oracles/pricefeeds/v2/DiaAdapterOracle.sol)
 
 **Inherits:**
-[IOracleV2](/contracts/interfaces/IOracleV2.sol/interface.IOracleV2.md), [IAggregatorV3](/contracts/interfaces/IAggregatorV3.sol/interface.IAggregatorV3.md)
+[IOracleV2](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IOracleV2.sol/interface.IOracleV2.md), [IAggregatorV3](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IAggregatorV3.sol/interface.IAggregatorV3.md)
 
 
 ## State Variables
 ### DIAL_ORACLE
 
 ```solidity
-IDiaOracle public immutable DIAL_ORACLE;
+IDiaOracle public immutable DIAL_ORACLE
 ```
 
 
 ### asset
 
 ```solidity
-IERC20Metadata public immutable asset;
+IERC20Metadata public immutable asset
 ```
 
 
 ### key
 
 ```solidity
-string public key;
+string public key
 ```
 
 
@@ -32,7 +32,7 @@ string public key;
 
 
 ```solidity
-constructor(IDiaOracle _diaOracle, string memory _key, address _asset);
+constructor(IDiaOracle _diaOracle, string memory _key, address _asset) ;
 ```
 
 ### description
@@ -53,7 +53,7 @@ function version() external pure returns (uint256);
 
 Get the price of an asset for a given amount
 
-*If the asset is an LP token, the RZR and USD amounts are the amounts of RZR and USD in the LP*
+If the asset is an LP token, the RZR and USD amounts are the amounts of RZR and USD in the LP
 
 
 ```solidity

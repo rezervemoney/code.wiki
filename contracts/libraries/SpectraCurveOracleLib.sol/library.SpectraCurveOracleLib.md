@@ -1,14 +1,14 @@
 # SpectraCurveOracleLib
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/libraries/SpectraCurveOracleLib.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/libraries/SpectraCurveOracleLib.sol)
 
-*Utilities for computing prices of Spectra PTs, YTs and LP tokens in Curve CryptoSwap pools.*
+Utilities for computing prices of Spectra PTs, YTs and LP tokens in Curve CryptoSwap pools.
 
 
 ## State Variables
 ### CURVE_UNIT
 
 ```solidity
-uint256 public constant CURVE_UNIT = 1e18;
+uint256 public constant CURVE_UNIT = 1e18
 ```
 
 
@@ -59,8 +59,8 @@ function getPTToAssetRateSNG(address pool) public view returns (uint256);
 
 ### getPTToIBTRate
 
-*This function returns the TWAP rate PT/IBT on a Curve Cryptoswap pool
-This accounts for special cases where underlying asset becomes insolvent and has decreasing exchangeRate*
+This function returns the TWAP rate PT/IBT on a Curve Cryptoswap pool
+This accounts for special cases where underlying asset becomes insolvent and has decreasing exchangeRate
 
 
 ```solidity
@@ -81,8 +81,8 @@ function getPTToIBTRate(address pool) internal view returns (uint256);
 
 ### getPTToIBTRateSNG
 
-*This function returns the TWAP rate PT/IBT on a Curve StableSwap NG pool
-This accounts for special cases where underlying asset becomes insolvent and has decreasing exchangeRate*
+This function returns the TWAP rate PT/IBT on a Curve StableSwap NG pool
+This accounts for special cases where underlying asset becomes insolvent and has decreasing exchangeRate
 
 
 ```solidity
@@ -145,7 +145,7 @@ function getYTToAssetRateSNG(address pool) internal view returns (uint256);
 
 ### getYTToIBTRate
 
-*This function returns the TWAP rate YT/IBT on a Curve Cryptoswap pool*
+This function returns the TWAP rate YT/IBT on a Curve Cryptoswap pool
 
 
 ```solidity
@@ -166,7 +166,7 @@ function getYTToIBTRate(address pool) internal view returns (uint256);
 
 ### getYTToIBTRateSNG
 
-*This function returns the TWAP rate YT/IBT on a Curve StableSwap NG pool*
+This function returns the TWAP rate YT/IBT on a Curve StableSwap NG pool
 
 
 ```solidity
@@ -208,7 +208,7 @@ function getLPTToAssetRate(address pool) internal view returns (uint256);
 
 ### getLPTToIBTRate
 
-*This function returns the TWAP rate LP/IBT on a Curve CryptoSwap pool*
+This function returns the TWAP rate LP/IBT on a Curve CryptoSwap pool
 
 
 ```solidity
@@ -250,7 +250,7 @@ function getLPTToAssetRateSNG(address pool) internal view returns (uint256);
 
 ### getLPTToIBTRateSNG
 
-*This function returns the TWAP rate LP/IBT on a Curve StableSwap NG pool*
+This function returns the TWAP rate LP/IBT on a Curve StableSwap NG pool
 
 
 ```solidity

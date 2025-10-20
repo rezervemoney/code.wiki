@@ -1,5 +1,5 @@
 # SelectorAccessControl
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/periphery/euler/SelectorAccessControl.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/periphery/euler/SelectorAccessControl.sol)
 
 **Inherits:**
 EVCUtil, AccessControlEnumerableUpgradeable
@@ -19,7 +19,7 @@ The wildcard for all selectors. A caller with this role can call any function se
 
 
 ```solidity
-bytes32 public constant WILD_CARD = bytes32(type(uint256).max);
+bytes32 public constant WILD_CARD = bytes32(type(uint256).max)
 ```
 
 
@@ -57,7 +57,7 @@ function initialize(address admin) public initializer;
 
 ### grantRole
 
-*Grants `role` to `account`.*
+Grants `role` to `account`.
 
 
 ```solidity
@@ -70,7 +70,7 @@ function grantRole(bytes32 role, address account)
 
 ### revokeRole
 
-*Revokes `role` from `account`.*
+Revokes `role` from `account`.
 
 
 ```solidity
@@ -83,7 +83,7 @@ function revokeRole(bytes32 role, address account)
 
 ### renounceRole
 
-*Revokes `role` from the calling account.*
+Revokes `role` from the calling account.
 
 
 ```solidity
@@ -98,9 +98,9 @@ function renounceRole(bytes32 role, address callerConfirmation)
 
 Authenticates the caller based on their role and the function selector called
 
-*Checks if the caller has either the wildcard role or the specific role for the current function selector*
+Checks if the caller has either the wildcard role or the specific role for the current function selector
 
-*If the caller doesn't have the required role, it reverts with a NotAuthorized error*
+If the caller doesn't have the required role, it reverts with a NotAuthorized error
 
 
 ```solidity
@@ -111,8 +111,8 @@ function _authenticateCaller() internal view virtual;
 
 Retrieves the message sender in the context of the EVC.
 
-*This function returns the account on behalf of which the current operation is being performed, which is
-either msg.sender or the account authenticated by the EVC.*
+This function returns the account on behalf of which the current operation is being performed, which is
+either msg.sender or the account authenticated by the EVC.
 
 
 ```solidity

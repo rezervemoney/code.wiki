@@ -1,5 +1,5 @@
 # ArbitrageWallet
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/periphery/misc/ArbitrageWallet.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/periphery/misc/ArbitrageWallet.sol)
 
 **Inherits:**
 Ownable
@@ -9,28 +9,28 @@ Ownable
 ### bot
 
 ```solidity
-address public bot;
+address public bot
 ```
 
 
 ### SWAPPER
 
 ```solidity
-address public immutable SWAPPER;
+address public immutable SWAPPER
 ```
 
 
 ### TOKEN0
 
 ```solidity
-IERC20 public immutable TOKEN0;
+IERC20 public immutable TOKEN0
 ```
 
 
 ### TOKEN1
 
 ```solidity
-IERC20 public immutable TOKEN1;
+IERC20 public immutable TOKEN1
 ```
 
 
@@ -53,7 +53,7 @@ receive() external payable;
 
 
 ```solidity
-modifier onlyBot();
+modifier onlyBot() ;
 ```
 
 ### setBot

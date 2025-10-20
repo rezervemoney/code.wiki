@@ -1,5 +1,5 @@
 # ITotalReservesOracle
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/interfaces/ITotalReservesOracle.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/interfaces/ITotalReservesOracle.sol)
 
 
 ## Functions
@@ -190,7 +190,9 @@ Emitted when the offchain reserves are updated
 
 
 ```solidity
-event ReservesOffchainUpdated(uint256 indexed rzrReserves, uint256 indexed usdReserves, uint256 indexed lastUpdatedAt);
+event ReservesOffchainUpdated(
+    uint256 indexed rzrReserves, uint256 indexed usdReserves, uint256 indexed lastUpdatedAt
+);
 ```
 
 **Parameters**

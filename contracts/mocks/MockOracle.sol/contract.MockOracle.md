@@ -1,15 +1,15 @@
 # MockOracle
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/mocks/MockOracle.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/mocks/MockOracle.sol)
 
 **Inherits:**
-[IOracle](/contracts/interfaces/IOracle.sol/interface.IOracle.md)
+[IOracle](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IOracle.sol/interface.IOracle.md)
 
 
 ## State Variables
 ### _price
 
 ```solidity
-uint256 private _price;
+uint256 private _price
 ```
 
 
@@ -18,7 +18,7 @@ uint256 private _price;
 
 
 ```solidity
-constructor(uint256 price_);
+constructor(uint256 price_) ;
 ```
 
 ### getPrice

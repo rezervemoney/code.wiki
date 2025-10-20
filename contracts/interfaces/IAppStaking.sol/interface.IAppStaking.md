@@ -1,12 +1,12 @@
 # IAppStaking
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/interfaces/IAppStaking.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/interfaces/IAppStaking.sol)
 
 **Inherits:**
 IERC721Enumerable
 
 Interface for the staking system that allows users to stake RZR tokens and earn rewards
 
-*This interface extends IERC721Enumerable to provide NFT functionality for staking positions*
+This interface extends IERC721Enumerable to provide NFT functionality for staking positions
 
 
 ## Functions
@@ -578,7 +578,11 @@ Emitted when variables are overwritten
 
 ```solidity
 event VariablesOverwritten(
-    uint256 periodFinish, uint256 rewardRate, uint256 lastUpdateTime, uint256 rewardPerTokenStored, uint256 totalStaked
+    uint256 periodFinish,
+    uint256 rewardRate,
+    uint256 lastUpdateTime,
+    uint256 rewardPerTokenStored,
+    uint256 totalStaked
 );
 ```
 

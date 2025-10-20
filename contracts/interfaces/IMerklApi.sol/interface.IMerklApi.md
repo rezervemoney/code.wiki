@@ -1,5 +1,5 @@
 # IMerklApi
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/interfaces/IMerklApi.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/interfaces/IMerklApi.sol)
 
 
 ## Functions
@@ -15,13 +15,24 @@ function createCampaign(CampaignParameters memory newCampaign) external returns 
 
 ```solidity
 struct CampaignParameters {
+    // ID of the campaign. This can be left as a null bytes32 when creating campaigns
+    // on Merkl.
     bytes32 campaignId;
+    // Address of the campaign creator, if marked as address(0), it will be overriden with the
+    // address of the `msg.sender` creating the campaign
     address creator;
+    // Address of the token used as a reward
     address rewardToken;
+    // Amount of `rewardToken` to distribute across all the epochs
+    // Amount distributed per epoch is `amount/numEpoch`
     uint256 amount;
+    // Type of campaign
     uint32 campaignType;
+    // Timestamp at which the campaign should start
     uint32 startTimestamp;
+    // Duration of the campaign in seconds. Has to be a multiple of EPOCH = 3600
     uint32 duration;
+    // Extra data to pass to specify the campaign
     bytes campaignData;
 }
 ```

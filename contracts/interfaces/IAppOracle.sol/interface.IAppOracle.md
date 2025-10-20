@@ -1,5 +1,5 @@
 # IAppOracle
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/interfaces/IAppOracle.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/interfaces/IAppOracle.sol)
 
 
 ## Functions
@@ -7,7 +7,7 @@
 
 Initializes the AppOracle contract
 
-*This function is only callable once*
+This function is only callable once
 
 
 ```solidity
@@ -161,7 +161,9 @@ event FloorPriceUpdated(uint256 oldPrice, uint256 newPrice);
 ### PriceFetched
 
 ```solidity
-event PriceFetched(address indexed token, uint256 amount, uint256 rzrAmount, uint256 usdAmount, uint256 lastUpdatedAt);
+event PriceFetched(
+    address indexed token, uint256 amount, uint256 rzrAmount, uint256 usdAmount, uint256 lastUpdatedAt
+);
 ```
 
 ## Errors

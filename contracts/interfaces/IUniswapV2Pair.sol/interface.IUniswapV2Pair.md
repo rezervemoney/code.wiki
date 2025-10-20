@@ -1,8 +1,8 @@
 # IUniswapV2Pair
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/interfaces/IUniswapV2Pair.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/interfaces/IUniswapV2Pair.sol)
 
 **Inherits:**
-[IUniswapV2ERC20](/contracts/interfaces/IUniswapV2ERC20.sol/interface.IUniswapV2ERC20.md)
+[IUniswapV2ERC20](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IUniswapV2ERC20.sol/interface.IUniswapV2ERC20.md)
 
 
 ## Functions

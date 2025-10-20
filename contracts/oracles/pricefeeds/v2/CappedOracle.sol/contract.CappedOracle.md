@@ -1,12 +1,12 @@
 # CappedOracle
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/oracles/pricefeeds/v2/CappedOracle.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/oracles/pricefeeds/v2/CappedOracle.sol)
 
 **Inherits:**
-[IOracleV2](/contracts/interfaces/IOracleV2.sol/interface.IOracleV2.md)
+[IOracleV2](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IOracleV2.sol/interface.IOracleV2.md)
 
 This contract takes an oracle and reverts if the price is outside of a certain range
 
-*Uses a percentage-based deviation check to ensure oracle reliability*
+Uses a percentage-based deviation check to ensure oracle reliability
 
 
 ## State Variables
@@ -15,7 +15,7 @@ The oracle to cap
 
 
 ```solidity
-IOracleV2 public oracle;
+IOracleV2 public oracle
 ```
 
 
@@ -24,7 +24,7 @@ Maximum allowed upper bound for USD
 
 
 ```solidity
-uint256 public maxUpperBoundUsd;
+uint256 public maxUpperBoundUsd
 ```
 
 
@@ -33,7 +33,7 @@ Maximum allowed lower bound for USD
 
 
 ```solidity
-uint256 public maxLowerBoundUsd;
+uint256 public maxLowerBoundUsd
 ```
 
 
@@ -42,7 +42,7 @@ Maximum allowed upper bound for RZR
 
 
 ```solidity
-uint256 public maxUpperBoundRzr;
+uint256 public maxUpperBoundRzr
 ```
 
 
@@ -51,7 +51,7 @@ Maximum allowed lower bound for RZR
 
 
 ```solidity
-uint256 public maxLowerBoundRzr;
+uint256 public maxLowerBoundRzr
 ```
 
 
@@ -60,7 +60,7 @@ The asset
 
 
 ```solidity
-IERC20Metadata public immutable asset;
+IERC20Metadata public immutable asset
 ```
 
 
@@ -78,7 +78,7 @@ constructor(
     uint256 _maxUpperBoundRzr,
     uint256 _maxLowerBoundRzr,
     address _asset
-);
+) ;
 ```
 **Parameters**
 
@@ -96,7 +96,7 @@ constructor(
 
 Get the price of an asset for a given amount
 
-*If the asset is an LP token, the RZR and USD amounts are the amounts of RZR and USD in the LP*
+If the asset is an LP token, the RZR and USD amounts are the amounts of RZR and USD in the LP
 
 
 ```solidity

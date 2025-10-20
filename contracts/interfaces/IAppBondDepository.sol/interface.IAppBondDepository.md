@@ -1,12 +1,12 @@
 # IAppBondDepository
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/interfaces/IAppBondDepository.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/interfaces/IAppBondDepository.sol)
 
 **Inherits:**
 IERC721Enumerable
 
 Interface for managing bond depository operations, including bond creation, deposits, claims, and staking
 
-*This interface extends IERC721Enumerable to provide NFT functionality for bond positions*
+This interface extends IERC721Enumerable to provide NFT functionality for bond positions
 
 
 ## Functions
@@ -615,17 +615,17 @@ Represents a bond offering
 ```solidity
 struct Bond {
     bool enabled;
-    uint256 capacity;
-    IERC20 quoteToken;
-    uint256 totalDebt;
-    uint256 maxPayout;
-    uint256 sold;
-    uint256 purchased;
-    uint256 startTime;
-    uint256 endTime;
+    uint256 capacity; // capacity remaining
+    IERC20 quoteToken; // token to accept as payment
+    uint256 totalDebt; // total debt from bond
+    uint256 maxPayout; // max tokens in/out
+    uint256 sold; // RZR tokens out
+    uint256 purchased; // quote tokens in
+    uint256 startTime; // when the bond starts
+    uint256 endTime; // when the bond ends
     uint256 minPrice;
-    uint256 initialPrice;
-    uint256 finalPrice;
+    uint256 initialPrice; // starting price in quote token
+    uint256 finalPrice; // ending price in quote token
     uint256 vestingPeriod;
     uint256 stakingLockPeriod;
     bool isLoyaltyBond;
@@ -659,13 +659,13 @@ Represents a user's bond position
 ```solidity
 struct BondPosition {
     uint256 bondId;
-    uint256 amount;
-    uint256 quoteAmount;
-    uint256 startTime;
-    uint256 lastClaimTime;
-    uint256 claimedAmount;
-    uint256 vestingPeriod;
-    bool isStaked;
+    uint256 amount; // amount of RZR tokens
+    uint256 quoteAmount; // amount of quote tokens paid
+    uint256 startTime; // when the bond was purchased
+    uint256 lastClaimTime; // last time tokens were claimed
+    uint256 claimedAmount; // amount of tokens already claimed
+    uint256 vestingPeriod; // vesting period of the bond
+    bool isStaked; // whether the position is staked
 }
 ```
 

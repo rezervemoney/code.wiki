@@ -1,19 +1,19 @@
 # UniV4LPPosOracle
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/oracles/pricefeeds/v2/UniV4LPPosOracle.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/oracles/pricefeeds/v2/UniV4LPPosOracle.sol)
 
 **Inherits:**
-[IOracleV2](/contracts/interfaces/IOracleV2.sol/interface.IOracleV2.md), IERC20Metadata, [UniV4PositionHelper](/contracts/libraries/UniV4PositionHelper.sol/contract.UniV4PositionHelper.md)
+[IOracleV2](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IOracleV2.sol/interface.IOracleV2.md), IERC20Metadata, [UniV4PositionHelper](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/libraries/UniV4PositionHelper.sol/contract.UniV4PositionHelper.md)
 
 An oracle for a Uniswap V4 LP token.
 
-*This oracle is used to get the price of a Uniswap V4 LP token in RZR and USD.*
+This oracle is used to get the price of a Uniswap V4 LP token in RZR and USD.
 
 
 ## State Variables
 ### appOracle
 
 ```solidity
-IAppOracle public appOracle;
+IAppOracle public appOracle
 ```
 
 
@@ -22,49 +22,49 @@ The asset
 
 
 ```solidity
-IERC20Metadata public immutable asset;
+IERC20Metadata public immutable asset
 ```
 
 
 ### name
 
 ```solidity
-string public name;
+string public name
 ```
 
 
 ### symbol
 
 ```solidity
-string public symbol;
+string public symbol
 ```
 
 
 ### positionManager
 
 ```solidity
-IERC721 public positionManager;
+IERC721 public positionManager
 ```
 
 
 ### poolManager
 
 ```solidity
-address public poolManager;
+address public poolManager
 ```
 
 
 ### tokenId
 
 ```solidity
-uint256 public tokenId;
+uint256 public tokenId
 ```
 
 
 ### weth
 
 ```solidity
-address public immutable weth = 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2;
+address public immutable weth = 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2
 ```
 
 
@@ -80,7 +80,7 @@ constructor(
     address _poolManager,
     uint256 _tokenId,
     IAppOracle _appOracle
-);
+) ;
 ```
 
 ### decimals
@@ -136,7 +136,7 @@ function approve(address, uint256) external pure override returns (bool);
 
 Get the price of an asset for a given amount
 
-*If the asset is an LP token, the RZR and USD amounts are the amounts of RZR and USD in the LP*
+If the asset is an LP token, the RZR and USD amounts are the amounts of RZR and USD in the LP
 
 
 ```solidity

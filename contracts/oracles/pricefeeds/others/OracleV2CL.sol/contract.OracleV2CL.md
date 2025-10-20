@@ -1,36 +1,36 @@
 # OracleV2CL
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/oracles/pricefeeds/others/OracleV2CL.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/oracles/pricefeeds/others/OracleV2CL.sol)
 
 **Inherits:**
-[IAggregatorV3](/contracts/interfaces/IAggregatorV3.sol/interface.IAggregatorV3.md)
+[IAggregatorV3](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IAggregatorV3.sol/interface.IAggregatorV3.md)
 
 
 ## State Variables
 ### appOracle
 
 ```solidity
-IAppOracle public appOracle;
+IAppOracle public appOracle
 ```
 
 
 ### rzrSpotOracle
 
 ```solidity
-IOracleV2 public rzrSpotOracle;
+IOracleV2 public rzrSpotOracle
 ```
 
 
 ### asset
 
 ```solidity
-address public asset;
+address public asset
 ```
 
 
 ### amount
 
 ```solidity
-uint256 public amount;
+uint256 public amount
 ```
 
 
@@ -39,7 +39,7 @@ uint256 public amount;
 
 
 ```solidity
-constructor(IAppOracle _appOracle, IOracleV2 _rzrSpotOracle, address _asset, uint256 _amount);
+constructor(IAppOracle _appOracle, IOracleV2 _rzrSpotOracle, address _asset, uint256 _amount) ;
 ```
 
 ### getPrice
@@ -89,7 +89,7 @@ function latestAnswer() external view override returns (int256);
 
 Returns the latest round data
 
-*Returns the TWAP as the answer with current timestamp*
+Returns the TWAP as the answer with current timestamp
 
 
 ```solidity
@@ -104,7 +104,7 @@ function latestRoundData()
 
 Returns round data for a specific round
 
-*For this implementation, returns the same as latestRoundData*
+For this implementation, returns the same as latestRoundData
 
 
 ```solidity

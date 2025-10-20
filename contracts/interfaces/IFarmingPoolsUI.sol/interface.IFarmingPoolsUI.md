@@ -1,11 +1,11 @@
 # IFarmingPoolsUI
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/interfaces/IFarmingPoolsUI.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/interfaces/IFarmingPoolsUI.sol)
 
 
 ## Functions
 ### getPoolData
 
-*Get data for a single pool - main entry point*
+Get data for a single pool - main entry point
 
 
 ```solidity
@@ -27,7 +27,7 @@ function getPoolData(address user, address pool) external view returns (PoolData
 
 ### getAllPoolsData
 
-*Get data for multiple pools in a single call - most efficient*
+Get data for multiple pools in a single call - most efficient
 
 
 ```solidity
@@ -51,7 +51,7 @@ function getAllPoolsData(address user, address[] calldata pools) external view r
 
 Only callable by admin role
 
-*Set RZR oracle address*
+Set RZR oracle address
 
 
 ```solidity
@@ -68,7 +68,7 @@ function setRzrOracle(address _rzrOracle) external;
 
 Only callable by admin role
 
-*Set complete pool configuration in one call*
+Set complete pool configuration in one call
 
 
 ```solidity
@@ -85,7 +85,7 @@ function setPoolConfig(PoolConfig calldata poolConfig) external;
 
 Only callable by admin role
 
-*Batch set multiple pool configurations*
+Batch set multiple pool configurations
 
 
 ```solidity
@@ -100,7 +100,7 @@ function batchSetPoolConfigs(PoolConfig[] calldata poolsConfigs) external;
 
 ### getPoolConfig
 
-*Get pool configuration*
+Get pool configuration
 
 
 ```solidity
@@ -121,7 +121,7 @@ function getPoolConfig(address pool) external view returns (PoolConfig memory);
 
 ### isPoolConfigured
 
-*Check if pool is configured*
+Check if pool is configured
 
 
 ```solidity
@@ -142,7 +142,7 @@ function isPoolConfigured(address pool) external view returns (bool);
 
 ### rzrOracle
 
-*Get the RZR oracle address*
+Get the RZR oracle address
 
 
 ```solidity
@@ -157,7 +157,7 @@ function rzrOracle() external view returns (address);
 
 ### poolConfigs
 
-*Get pool configuration by address*
+Get pool configuration by address
 
 
 ```solidity
@@ -178,7 +178,7 @@ function poolConfigs(address pool) external view returns (PoolConfig memory);
 
 ### length
 
-*Get the total number of configured pools*
+Get the total number of configured pools
 
 
 ```solidity
@@ -195,7 +195,7 @@ function length() external view returns (uint256);
 
 Similar to getAllStakingPositions in AppUIHelperRead with pagination
 
-*Get paginated pool data for all configured pools for a specific user*
+Get paginated pool data for all configured pools for a specific user
 
 
 ```solidity
@@ -221,7 +221,7 @@ function getAllPoolsDataPaginated(address user, uint256 startingIndex, uint256 e
 
 ## Events
 ### PoolConfigSet
-*Emitted when a pool configuration is set*
+Emitted when a pool configuration is set
 
 
 ```solidity
@@ -238,7 +238,7 @@ event PoolConfigSet(address indexed pool, PoolType poolType, address gauge, addr
 |`oracle`|`address`|The oracle address|
 
 ### RzrOracleUpdated
-*Emitted when the RZR oracle is updated*
+Emitted when the RZR oracle is updated
 
 
 ```solidity
@@ -254,7 +254,7 @@ event RzrOracleUpdated(address indexed oldOracle, address indexed newOracle);
 
 ## Errors
 ### ZeroAddress
-*Thrown when a zero address is provided where it's not allowed*
+Thrown when a zero address is provided where it's not allowed
 
 
 ```solidity
@@ -262,7 +262,7 @@ error ZeroAddress();
 ```
 
 ### InvalidPoolAddress
-*Thrown when an invalid pool address is provided*
+Thrown when an invalid pool address is provided
 
 
 ```solidity
@@ -271,7 +271,7 @@ error InvalidPoolAddress();
 
 ## Structs
 ### PoolData
-*Pool data structure containing all relevant information about a user's position in a pool*
+Pool data structure containing all relevant information about a user's position in a pool
 
 
 ```solidity
@@ -295,7 +295,7 @@ struct PoolData {
 |`usdValue`|`uint256`|The USD value of the user's position|
 
 ### PoolConfig
-*Pool configuration structure for setting up pool parameters*
+Pool configuration structure for setting up pool parameters
 
 
 ```solidity
@@ -320,21 +320,21 @@ struct PoolConfig {
 ### PoolType
 Each pool type represents a different DeFi protocol or farming mechanism
 
-*Enumeration of supported farming pool types*
+Enumeration of supported farming pool types
 
 
 ```solidity
 enum PoolType {
-    PENDLE,
-    SPECTRA,
-    BEETS,
-    SHADOW,
-    EQUALIZER,
-    EULER,
-    REZERVE,
-    BALANCER,
-    CURVE,
-    UNISWAP
+    PENDLE, // Pendle protocol pools
+    SPECTRA, // Spectra protocol pools
+    BEETS, // Beethoven X (Beets) pools
+    SHADOW, // Shadow protocol pools
+    EQUALIZER, // Equalizer protocol pools
+    EULER, // Euler protocol pools
+    REZERVE, // Rezerve protocol pools
+    BALANCER, // Balancer protocol pools
+    CURVE, // Curve protocol pools
+    UNISWAP // Uniswap protocol pools
 }
 ```
 

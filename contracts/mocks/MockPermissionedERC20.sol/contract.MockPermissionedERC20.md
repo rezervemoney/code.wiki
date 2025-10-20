@@ -1,8 +1,8 @@
 # MockPermissionedERC20
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/mocks/MockPermissionedERC20.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/mocks/MockPermissionedERC20.sol)
 
 **Inherits:**
-ERC20, [IPermissionedERC20](/contracts/interfaces/IPermissionedERC20.sol/interface.IPermissionedERC20.md)
+ERC20, [IPermissionedERC20](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IPermissionedERC20.sol/interface.IPermissionedERC20.md)
 
 A mock permissioned ERC20 token for testing
 
@@ -11,14 +11,14 @@ A mock permissioned ERC20 token for testing
 ### authorizedMinters
 
 ```solidity
-mapping(address => bool) public authorizedMinters;
+mapping(address => bool) public authorizedMinters
 ```
 
 
 ### authorizedBurners
 
 ```solidity
-mapping(address => bool) public authorizedBurners;
+mapping(address => bool) public authorizedBurners
 ```
 
 

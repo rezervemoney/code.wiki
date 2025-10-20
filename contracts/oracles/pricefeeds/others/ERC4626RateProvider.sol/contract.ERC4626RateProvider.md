@@ -1,8 +1,8 @@
 # ERC4626RateProvider
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/oracles/pricefeeds/others/ERC4626RateProvider.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/oracles/pricefeeds/others/ERC4626RateProvider.sol)
 
 **Inherits:**
-[IRateProvider](/contracts/interfaces/IRateProvider.sol/interface.IRateProvider.md)
+[IRateProvider](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IRateProvider.sol/interface.IRateProvider.md)
 
 Returns an 18 decimal fixed point number that is the exchange rate of the
 shares of an ERC4626 to the underlying asset
@@ -12,14 +12,14 @@ shares of an ERC4626 to the underlying asset
 ### erc4626
 
 ```solidity
-IERC4626 public immutable erc4626;
+IERC4626 public immutable erc4626
 ```
 
 
 ### fixedPointOne
 
 ```solidity
-uint256 public immutable fixedPointOne;
+uint256 public immutable fixedPointOne
 ```
 
 
@@ -28,7 +28,7 @@ uint256 public immutable fixedPointOne;
 
 
 ```solidity
-constructor(IERC4626 _erc4626);
+constructor(IERC4626 _erc4626) ;
 ```
 
 ### getRate

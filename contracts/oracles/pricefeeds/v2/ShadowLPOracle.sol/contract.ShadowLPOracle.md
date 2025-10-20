@@ -1,14 +1,14 @@
 # ShadowLPOracle
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/oracles/pricefeeds/v2/ShadowLPOracle.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/oracles/pricefeeds/v2/ShadowLPOracle.sol)
 
 **Inherits:**
-[IOracleV2](/contracts/interfaces/IOracleV2.sol/interface.IOracleV2.md)
+[IOracleV2](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IOracleV2.sol/interface.IOracleV2.md)
 
 This contract fetches the price from a shadow LP pair
 
-*Do not use this by any means use this contract directly in any onchain code. Use it only for frontend*
+Do not use this by any means use this contract directly in any onchain code. Use it only for frontend
 
-*Price is returned in 18 decimals*
+Price is returned in 18 decimals
 
 
 ## State Variables
@@ -17,7 +17,7 @@ The decimal offset
 
 
 ```solidity
-uint256 public decimalOffset;
+uint256 public decimalOffset
 ```
 
 
@@ -26,7 +26,7 @@ The quote token
 
 
 ```solidity
-IERC20Metadata public quoteToken;
+IERC20Metadata public quoteToken
 ```
 
 
@@ -35,7 +35,7 @@ The base token
 
 
 ```solidity
-IERC20Metadata public baseToken;
+IERC20Metadata public baseToken
 ```
 
 
@@ -44,7 +44,7 @@ The asset
 
 
 ```solidity
-IERC20Metadata public immutable asset;
+IERC20Metadata public immutable asset
 ```
 
 
@@ -55,7 +55,7 @@ Constructor
 
 
 ```solidity
-constructor(IShadowLP _amm, address _baseToken);
+constructor(IShadowLP _amm, address _baseToken) ;
 ```
 **Parameters**
 
@@ -69,7 +69,7 @@ constructor(IShadowLP _amm, address _baseToken);
 
 Get the price of an asset for a given amount
 
-*If the asset is an LP token, the RZR and USD amounts are the amounts of RZR and USD in the LP*
+If the asset is an LP token, the RZR and USD amounts are the amounts of RZR and USD in the LP
 
 
 ```solidity

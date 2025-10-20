@@ -1,8 +1,8 @@
 # AppBurner
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/core/AppBurner.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/core/AppBurner.sol)
 
 **Inherits:**
-[AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md)
+[AppAccessControlled](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md)
 
 This contract is used to burn the balance of the App contract
 
@@ -11,21 +11,21 @@ This contract is used to burn the balance of the App contract
 ### ONE
 
 ```solidity
-uint256 private immutable ONE = 1e18;
+uint256 private immutable ONE = 1e18
 ```
 
 
 ### appOracle
 
 ```solidity
-IAppOracle public appOracle;
+IAppOracle public appOracle
 ```
 
 
 ### app
 
 ```solidity
-IApp public app;
+IApp public app
 ```
 
 
@@ -34,7 +34,7 @@ IApp public app;
 
 Initializes the AppBurner contract
 
-*This function is only callable once*
+This function is only callable once
 
 
 ```solidity
@@ -53,7 +53,7 @@ function initialize(address _appOracle, address _rzr, address _authority) extern
 
 Burns the balance of the App contract
 
-*This function is only callable by the executor*
+This function is only callable by the executor
 
 
 ```solidity
@@ -90,7 +90,7 @@ function calculateFloorUpdate(uint256 amountToBurn, uint256 totalSupply, uint256
 
 Recovers ERC20 tokens from the contract
 
-*This function is only callable by the governor*
+This function is only callable by the governor
 
 
 ```solidity
@@ -108,7 +108,7 @@ function recoverERC20(address token, uint256 amount) external onlyGovernor;
 
 Executes a function on the contract
 
-*This function is only callable by the governor*
+This function is only callable by the governor
 
 
 ```solidity

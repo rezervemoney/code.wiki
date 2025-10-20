@@ -1,75 +1,75 @@
 # TwapOracleV3
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/oracles/pricefeeds/v2/TwapOracleV3.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/oracles/pricefeeds/v2/TwapOracleV3.sol)
 
 **Inherits:**
-[IOracleV2](/contracts/interfaces/IOracleV2.sol/interface.IOracleV2.md), [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md)
+[IOracleV2](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IOracleV2.sol/interface.IOracleV2.md), [AppAccessControlled](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md)
 
 This contract implements a Time-Weighted Average Price (TWAP) oracle
 
-*Uses a circular buffer to store price _observations and calculate TWAP*
+Uses a circular buffer to store price _observations and calculate TWAP
 
 
 ## State Variables
 ### MAX_STALENESS
 
 ```solidity
-uint256 public immutable MAX_STALENESS = 25 hours;
+uint256 public immutable MAX_STALENESS = 25 hours
 ```
 
 
 ### EPOCH_DURATION
 
 ```solidity
-uint256 public immutable EPOCH_DURATION = 23 hours;
+uint256 public immutable EPOCH_DURATION = 23 hours
 ```
 
 
 ### oracle
 
 ```solidity
-IOracleV2 public oracle;
+IOracleV2 public oracle
 ```
 
 
 ### _observations
 
 ```solidity
-Observation[] private _observations;
+Observation[] private _observations
 ```
 
 
 ### _lastEpochId
 
 ```solidity
-uint256 private _lastEpochId;
+uint256 private _lastEpochId
 ```
 
 
 ### _maxObservations
 
 ```solidity
-uint256 private _maxObservations;
+uint256 private _maxObservations
 ```
 
 
 ### twapPriceUsd
 
 ```solidity
-uint256 public twapPriceUsd;
+uint256 public twapPriceUsd
 ```
 
 
 ### twapPriceRzr
 
 ```solidity
-uint256 public twapPriceRzr;
+uint256 public twapPriceRzr
 ```
 
 
 ### lastUpdateTime
 
 ```solidity
-uint256 public lastUpdateTime;
+uint256 public lastUpdateTime
 ```
 
 
@@ -80,7 +80,7 @@ Constructor
 
 
 ```solidity
-constructor(IOracleV2 oracle_, uint256 maxObservations_, address authority_);
+constructor(IOracleV2 oracle_, uint256 maxObservations_, address authority_) ;
 ```
 **Parameters**
 
@@ -95,7 +95,7 @@ constructor(IOracleV2 oracle_, uint256 maxObservations_, address authority_);
 
 Updates the price observation
 
-*Can be called by anyone to update the price*
+Can be called by anyone to update the price
 
 
 ```solidity

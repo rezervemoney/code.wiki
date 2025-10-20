@@ -1,11 +1,11 @@
 # IAppVeStaking
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/interfaces/IAppVeStaking.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/interfaces/IAppVeStaking.sol)
 
 Interface for the AppVeStaking contract that manages vote-escrowed RZR token staking
 
-*Implements a ve-tokenomics model where users lock RZR tokens for voting power*
+Implements a ve-tokenomics model where users lock RZR tokens for voting power
 
-*Each staking position is represented as an ERC721 NFT that can be transferred, split, or merged*
+Each staking position is represented as an ERC721 NFT that can be transferred, split, or merged
 
 
 ## Functions
@@ -45,7 +45,7 @@ function rzr() external view returns (IERC20);
 
 Returns the voting power token contract
 
-*This token tracks voting power and is non-transferable except through position transfers*
+This token tracks voting power and is non-transferable except through position transfers
 
 
 ```solidity
@@ -134,9 +134,9 @@ function blacklisted(uint256 tokenId) external view returns (bool);
 
 Creates a new lock position by staking RZR tokens
 
-*Mints an NFT representing the lock position to the receiver*
+Mints an NFT representing the lock position to the receiver
 
-*Voting power is calculated as: amount * duration / MAX_LOCK_DURATION*
+Voting power is calculated as: amount * duration / MAX_LOCK_DURATION
 
 
 ```solidity
@@ -155,9 +155,9 @@ function lock(uint256 amount, uint256 duration, address receiver) external;
 
 Unlocks a position and returns the staked RZR tokens
 
-*Can only be called after the lock duration has expired*
+Can only be called after the lock duration has expired
 
-*Burns the position NFT and voting power tokens*
+Burns the position NFT and voting power tokens
 
 
 ```solidity
@@ -174,9 +174,9 @@ function unlock(uint256 tokenId) external;
 
 Increases the duration of an existing lock
 
-*Increases voting power proportionally to the duration increase*
+Increases voting power proportionally to the duration increase
 
-*The new total duration cannot exceed MAX_LOCK_DURATION*
+The new total duration cannot exceed MAX_LOCK_DURATION
 
 
 ```solidity
@@ -194,11 +194,11 @@ function increaseLockDuration(uint256 tokenId, uint256 duration) external;
 
 Increases the amount of tokens locked in an existing position
 
-*Anyone can call this to increase any position's locked amount*
+Anyone can call this to increase any position's locked amount
 
-*Increases voting power proportionally to the amount increase*
+Increases voting power proportionally to the amount increase
 
-*Voting power is minted to the position owner, not the caller*
+Voting power is minted to the position owner, not the caller
 
 
 ```solidity
@@ -216,9 +216,9 @@ function increaseLockAmount(uint256 tokenId, uint256 amount) external;
 
 Splits a lock position into two separate positions
 
-*The original position is reduced and a new position is created*
+The original position is reduced and a new position is created
 
-*Voting power is transferred proportionally from owner to recipient*
+Voting power is transferred proportionally from owner to recipient
 
 
 ```solidity
@@ -237,11 +237,11 @@ function split(uint256 tokenId, uint256 percentageE18, address to) external;
 
 Merges two lock positions owned by the same user into one
 
-*The second position is burned and its amounts are added to the first*
+The second position is burned and its amounts are added to the first
 
-*Takes the maximum duration and latest start date of the two positions*
+Takes the maximum duration and latest start date of the two positions
 
-*Caller must own or be approved for both positions*
+Caller must own or be approved for both positions
 
 
 ```solidity
@@ -259,11 +259,11 @@ function merge(uint256 tokenId1, uint256 tokenId2) external;
 
 Blacklists a staking position, preventing most operations
 
-*Only callable by guardian or governor*
+Only callable by guardian or governor
 
-*Blacklisted positions cannot be unlocked, transferred, or have duration increased*
+Blacklisted positions cannot be unlocked, transferred, or have duration increased
 
-*However, they can still have their locked amount increased*
+However, they can still have their locked amount increased
 
 
 ```solidity
@@ -280,9 +280,9 @@ function blacklist(uint256 tokenId) external;
 
 Calculates voting power for a given amount and duration
 
-*Formula: votingPower = amount * duration / MAX_LOCK_DURATION*
+Formula: votingPower = amount * duration / MAX_LOCK_DURATION
 
-*Maximum voting power (1:1 with amount) is achieved at MAX_LOCK_DURATION*
+Maximum voting power (1:1 with amount) is achieved at MAX_LOCK_DURATION
 
 
 ```solidity
@@ -441,7 +441,12 @@ Emitted when a staking position is split into two positions
 
 ```solidity
 event Split(
-    uint256 tokenId, uint256 newTokenId, address indexed owner, address indexed to, uint256 amount, uint256 votingPower
+    uint256 tokenId,
+    uint256 newTokenId,
+    address indexed owner,
+    address indexed to,
+    uint256 amount,
+    uint256 votingPower
 );
 ```
 
@@ -477,14 +482,18 @@ event Merged(uint256 tokenId1, uint256 tokenId2, uint256 amount, uint256 votingP
 ### Lock
 Represents an individual ve staking lock position
 
-*Each lock is represented as an ERC721 token*
+Each lock is represented as an ERC721 token
 
 
 ```solidity
 struct Lock {
+    /// @notice Amount of RZR tokens locked in this position
     uint256 amount;
+    /// @notice Duration of the lock in seconds
     uint256 duration;
+    /// @notice Current voting power of this position (amount * duration / MAX_LOCK_DURATION)
     uint256 votingPower;
+    /// @notice Timestamp when the lock was created
     uint256 lockStartDate;
 }
 ```

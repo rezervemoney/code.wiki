@@ -1,5 +1,5 @@
 # IMorphoChainlinkOracleV2Factory
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/interfaces/IMorphoOracle.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/interfaces/IMorphoOracle.sol)
 
 **Author:**
 Morpho Labs
@@ -22,14 +22,14 @@ function isMorphoChainlinkOracleV2(address target) external view returns (bool);
 
 ### createMorphoChainlinkOracleV2
 
-*Here is the list of assumptions that guarantees the oracle behaves as expected:
+Here is the list of assumptions that guarantees the oracle behaves as expected:
 - The vaults, if set, are ERC4626-compliant.
 - The feeds, if set, are Chainlink-interface-compliant.
 - Decimals passed as argument are correct.
 - The base vaults's sample shares quoted as assets and the base feed prices don't overflow when multiplied.
-- The quote vault's sample shares quoted as assets and the quote feed prices don't overflow when multiplied.*
+- The quote vault's sample shares quoted as assets and the quote feed prices don't overflow when multiplied.
 
-*The base asset should be the collateral token and the quote asset the loan token.*
+The base asset should be the collateral token and the quote asset the loan token.
 
 
 ```solidity

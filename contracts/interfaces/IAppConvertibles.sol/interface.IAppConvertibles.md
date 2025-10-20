@@ -1,5 +1,5 @@
 # IAppConvertibles
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/interfaces/IAppConvertibles.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/interfaces/IAppConvertibles.sol)
 
 **Inherits:**
 IERC721Enumerable
@@ -560,7 +560,11 @@ Emitted when a user converts their convertible position to RZR tokens
 
 ```solidity
 event Converted(
-    address indexed user, uint256 indexed tokenId, uint256 amountStaked, uint256 amountConvertible, uint256 twapPrice
+    address indexed user,
+    uint256 indexed tokenId,
+    uint256 amountStaked,
+    uint256 amountConvertible,
+    uint256 twapPrice
 );
 ```
 
@@ -630,7 +634,11 @@ Emitted when a convertible NFT is transferred between addresses
 
 ```solidity
 event PositionTransferred(
-    address indexed from, address indexed to, uint256 indexed tokenId, uint256 amountStaked, uint256 amountConvertible
+    address indexed from,
+    address indexed to,
+    uint256 indexed tokenId,
+    uint256 amountStaked,
+    uint256 amountConvertible
 );
 ```
 

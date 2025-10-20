@@ -1,119 +1,119 @@
 # RebaseController
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/core/RebaseController.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/core/RebaseController.sol)
 
 **Inherits:**
-[AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), [IRebaseController](/contracts/interfaces/IRebaseController.sol/interface.IRebaseController.md)
+[AppAccessControlled](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), [IRebaseController](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IRebaseController.sol/interface.IRebaseController.md)
 
-*Minimal reference implementation of RZR's bonding-curve logic.
+Minimal reference implementation of RZR's bonding-curve logic.
 ─ Calculates backing ratio β = PCV / supply
 ─ Determines epochic rebase rate r_t using piece-wise curve
 ─ Mints RZR supply for stakers each epoch once called by a keeper
-─ Exposes view helpers for front-end gauges*
+─ Exposes view helpers for front-end gauges
 
 
 ## State Variables
 ### EPOCH
 
 ```solidity
-uint256 public immutable EPOCH = 23 hours;
+uint256 public immutable EPOCH = 23 hours
 ```
 
 
 ### app
 
 ```solidity
-IApp public app;
+IApp public app
 ```
 
 
 ### appOracle
 
 ```solidity
-IAppOracle public appOracle;
+IAppOracle public appOracle
 ```
 
 
 ### totalReservesOracle
 
 ```solidity
-ITotalReservesOracle public totalReservesOracle;
+ITotalReservesOracle public totalReservesOracle
 ```
 
 
 ### staking
 
 ```solidity
-IAppStaking public staking;
+IAppStaking public staking
 ```
 
 
 ### burner
 
 ```solidity
-address public burner;
+address public burner
 ```
 
 
 ### lastEpochTime
 
 ```solidity
-uint256 public lastEpochTime;
+uint256 public lastEpochTime
 ```
 
 
 ### targetOpsPct
 
 ```solidity
-uint256 public targetOpsPct;
+uint256 public targetOpsPct
 ```
 
 
 ### minFloorPct
 
 ```solidity
-uint256 public minFloorPct;
+uint256 public minFloorPct
 ```
 
 
 ### maxFloorPct
 
 ```solidity
-uint256 public maxFloorPct;
+uint256 public maxFloorPct
 ```
 
 
 ### floorSlope
 
 ```solidity
-uint256 public floorSlope;
+uint256 public floorSlope
 ```
 
 
 ### floorApr
 
 ```solidity
-uint16 public floorApr;
+uint16 public floorApr
 ```
 
 
 ### ceilApr
 
 ```solidity
-uint16 public ceilApr;
+uint16 public ceilApr
 ```
 
 
 ### k1
 
 ```solidity
-uint16 public k1;
+uint16 public k1
 ```
 
 
 ### k2
 
 ```solidity
-uint16 public k2;
+uint16 public k2
 ```
 
 

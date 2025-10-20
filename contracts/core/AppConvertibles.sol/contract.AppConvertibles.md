@@ -1,15 +1,15 @@
 # AppConvertibles
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/core/AppConvertibles.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/core/AppConvertibles.sol)
 
 **Inherits:**
-[IAppConvertibles](/contracts/interfaces/IAppConvertibles.sol/interface.IAppConvertibles.md), [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), ERC721EnumerableUpgradeable, ReentrancyGuardUpgradeable
+[IAppConvertibles](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IAppConvertibles.sol/interface.IAppConvertibles.md), [AppAccessControlled](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), ERC721EnumerableUpgradeable, ReentrancyGuardUpgradeable
 
 **Author:**
 RZR Protocol
 
 Implementation of the convertibles system that allows users to purchase convertibles with quote tokens
 
-*This contract handles convertibles creation, management, and NFT-based convertibles positions*
+This contract handles convertibles creation, management, and NFT-based convertibles positions
 
 
 ## State Variables
@@ -18,7 +18,7 @@ Maximum lock duration for convertible positions (4 years)
 
 
 ```solidity
-uint256 public immutable MAX_LOCK_DURATION = 4 * 365 days;
+uint256 public immutable MAX_LOCK_DURATION = 4 * 365 days
 ```
 
 
@@ -27,7 +27,7 @@ Minimum lock duration for convertible positions (30 days)
 
 
 ```solidity
-uint256 public immutable MIN_LOCK_DURATION = 30 days;
+uint256 public immutable MIN_LOCK_DURATION = 30 days
 ```
 
 
@@ -36,7 +36,7 @@ Maximum age of oracle price data before considered stale (1 day)
 
 
 ```solidity
-uint256 public immutable MAX_ORACLE_STALENESS = 1 days;
+uint256 public immutable MAX_ORACLE_STALENESS = 1 days
 ```
 
 
@@ -45,7 +45,7 @@ Minimum bond duration for convertible positions (7 days)
 
 
 ```solidity
-uint256 public immutable MIN_BOND_DURATION = 7 days;
+uint256 public immutable MIN_BOND_DURATION = 7 days
 ```
 
 
@@ -54,7 +54,7 @@ The RZR token contract
 
 
 ```solidity
-IApp public rzr;
+IApp public rzr
 ```
 
 
@@ -63,7 +63,7 @@ The tracking token for loan positions
 
 
 ```solidity
-IPermissionedERC20 public stakingPowerToken;
+IPermissionedERC20 public stakingPowerToken
 ```
 
 
@@ -72,7 +72,7 @@ The tracking token for RZR convertible positions
 
 
 ```solidity
-IPermissionedERC20 public rzrTrackingToken;
+IPermissionedERC20 public rzrTrackingToken
 ```
 
 
@@ -81,7 +81,7 @@ The oracle contract for price feeds
 
 
 ```solidity
-IAppOracle public oracle;
+IAppOracle public oracle
 ```
 
 
@@ -90,7 +90,7 @@ The spot oracle contract for conversion price validation
 
 
 ```solidity
-IOracleV2 public spotOracle;
+IOracleV2 public spotOracle
 ```
 
 
@@ -99,7 +99,7 @@ The TWAP oracle contract for conversion price validation
 
 
 ```solidity
-IOracleV2 public twapOracle;
+IOracleV2 public twapOracle
 ```
 
 
@@ -108,7 +108,7 @@ The last issued token ID
 
 
 ```solidity
-uint256 public lastId;
+uint256 public lastId
 ```
 
 
@@ -117,25 +117,25 @@ Total amount of RZR tokens convertible across all positions
 
 
 ```solidity
-uint256 public totalConvertible;
+uint256 public totalConvertible
 ```
 
 
 ### _positions
-*Mapping of tokenId to position*
+Mapping of tokenId to position
 
 
 ```solidity
-mapping(uint256 tokenId => Position) private _positions;
+mapping(uint256 tokenId => Position) private _positions
 ```
 
 
 ### _variables
-*Mapping of loan token to variables*
+Mapping of loan token to variables
 
 
 ```solidity
-mapping(IERC20 loanToken => Variables variables) private _variables;
+mapping(IERC20 loanToken => Variables variables) private _variables
 ```
 
 
@@ -144,7 +144,7 @@ The factory contract for creating permissioned ERC20 tokens
 
 
 ```solidity
-IPermissionedERC20Factory public factory;
+IPermissionedERC20Factory public factory
 ```
 
 
@@ -180,7 +180,7 @@ function initialize(
 
 
 ```solidity
-modifier onlyOwnerOrAuthorized(uint256 tokenId);
+modifier onlyOwnerOrAuthorized(uint256 tokenId) ;
 ```
 
 ### enableToken

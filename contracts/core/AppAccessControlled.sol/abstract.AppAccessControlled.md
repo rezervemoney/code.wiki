@@ -1,5 +1,5 @@
 # AppAccessControlled
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/core/AppAccessControlled.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/core/AppAccessControlled.sol)
 
 **Inherits:**
 Initializable
@@ -13,7 +13,7 @@ The authority contract
 
 
 ```solidity
-IAppAuthority public authority;
+IAppAuthority public authority
 ```
 
 
@@ -22,7 +22,7 @@ IAppAuthority public authority;
 
 Initializes the AppAccessControlled contract
 
-*This function is only callable once*
+This function is only callable once
 
 
 ```solidity
@@ -39,139 +39,139 @@ function __AppAccessControlled_init(address _authority) internal;
 
 Modifier to check if the caller is a governor
 
-*This modifier is only callable by the governor*
+This modifier is only callable by the governor
 
 
 ```solidity
-modifier onlyGovernor();
+modifier onlyGovernor() ;
 ```
 
 ### onlyGuardianOrGovernor
 
 Modifier to check if the caller is a guardian or governor
 
-*This modifier is only callable by the guardian or governor*
+This modifier is only callable by the guardian or governor
 
 
 ```solidity
-modifier onlyGuardianOrGovernor();
+modifier onlyGuardianOrGovernor() ;
 ```
 
 ### onlyReserveManager
 
 Modifier to check if the caller is a reserve manager
 
-*This modifier is only callable by the reserve manager*
+This modifier is only callable by the reserve manager
 
 
 ```solidity
-modifier onlyReserveManager();
+modifier onlyReserveManager() ;
 ```
 
 ### onlyReserveDepositor
 
 Modifier to check if the caller is a reserve depositor
 
-*This modifier is only callable by the reserve depositor*
+This modifier is only callable by the reserve depositor
 
 
 ```solidity
-modifier onlyReserveDepositor();
+modifier onlyReserveDepositor() ;
 ```
 
 ### onlyGuardian
 
 Modifier to check if the caller is a guardian
 
-*This modifier is only callable by the guardian*
+This modifier is only callable by the guardian
 
 
 ```solidity
-modifier onlyGuardian();
+modifier onlyGuardian() ;
 ```
 
 ### onlyPolicy
 
 Modifier to check if the caller is a policy
 
-*This modifier is only callable by the policy*
+This modifier is only callable by the policy
 
 
 ```solidity
-modifier onlyPolicy();
+modifier onlyPolicy() ;
 ```
 
 ### onlyTreasury
 
 Modifier to check if the caller is the treasury
 
-*This modifier is only callable by the treasury*
+This modifier is only callable by the treasury
 
 
 ```solidity
-modifier onlyTreasury();
+modifier onlyTreasury() ;
 ```
 
 ### onlyExecutor
 
 Modifier to check if the caller is an executor
 
-*This modifier is only callable by the executor*
+This modifier is only callable by the executor
 
 
 ```solidity
-modifier onlyExecutor();
+modifier onlyExecutor() ;
 ```
 
 ### onlyBondManager
 
 Modifier to check if the caller is a bond manager
 
-*This modifier is only callable by the bond manager*
+This modifier is only callable by the bond manager
 
 
 ```solidity
-modifier onlyBondManager();
+modifier onlyBondManager() ;
 ```
 
 ### onlyBridge
 
 Modifier to check if the caller is a bridge
 
-*This modifier is only callable by the bridge*
+This modifier is only callable by the bridge
 
 
 ```solidity
-modifier onlyBridge();
+modifier onlyBridge() ;
 ```
 
 ### onlyBridgeOrGovernor
 
 Modifier to check if the caller is a bridge
 
-*This modifier is only callable by the bridge*
+This modifier is only callable by the bridge
 
 
 ```solidity
-modifier onlyBridgeOrGovernor();
+modifier onlyBridgeOrGovernor() ;
 ```
 
 ### whenNotPaused
 
 Modifier to check if the contract is not paused
 
-*This modifier is only callable if the contract is not paused*
+This modifier is only callable if the contract is not paused
 
 
 ```solidity
-modifier whenNotPaused();
+modifier whenNotPaused() ;
 ```
 
 ### setAuthority
 
 Sets the authority for the contract
 
-*This function is only callable by the governor*
+This function is only callable by the governor
 
 
 ```solidity
@@ -188,7 +188,7 @@ function setAuthority(IAppAuthority _newAuthority) external onlyGovernor;
 
 Sets the authority for the contract
 
-*This function is only callable by the governor*
+This function is only callable by the governor
 
 
 ```solidity
@@ -205,7 +205,7 @@ function _setAuthority(IAppAuthority _newAuthority) internal;
 
 Sets the project ID for the fee registry
 
-*This function is only callable by the governor*
+This function is only callable by the governor
 
 
 ```solidity

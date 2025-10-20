@@ -1,33 +1,33 @@
 # OAppCoreProxy
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/periphery/oft/OAppCoreProxy.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/periphery/oft/OAppCoreProxy.sol)
 
 **Inherits:**
 IOAppCore, OwnableUpgradeable
 
-*Abstract contract implementing the IOAppCore interface with basic OApp configurations.*
+Abstract contract implementing the IOAppCore interface with basic OApp configurations.
 
 
 ## State Variables
 ### endpoint
 
 ```solidity
-ILayerZeroEndpointV2 public endpoint;
+ILayerZeroEndpointV2 public endpoint
 ```
 
 
 ### peers
 
 ```solidity
-mapping(uint32 eid => bytes32 peer) public peers;
+mapping(uint32 eid => bytes32 peer) public peers
 ```
 
 
 ## Functions
 ### __OAppCoreProxy_init
 
-*Constructor to initialize the OAppCore with the provided endpoint and delegate.*
+Constructor to initialize the OAppCore with the provided endpoint and delegate.
 
-*The delegate typically should be set as the owner of the contract.*
+The delegate typically should be set as the owner of the contract.
 
 
 ```solidity
@@ -45,13 +45,13 @@ function __OAppCoreProxy_init(address _endpoint, address _delegate) internal onl
 
 Sets the peer address (OApp instance) for a corresponding endpoint.
 
-*Only the owner/admin of the OApp can call this function.*
+Only the owner/admin of the OApp can call this function.
 
-*Indicates that the peer is trusted to send LayerZero messages to this OApp.*
+Indicates that the peer is trusted to send LayerZero messages to this OApp.
 
-*Set this to bytes32(0) to remove the peer address.*
+Set this to bytes32(0) to remove the peer address.
 
-*Peer is a bytes32 to accommodate non-evm chains.*
+Peer is a bytes32 to accommodate non-evm chains.
 
 
 ```solidity
@@ -69,11 +69,11 @@ function setPeer(uint32 _eid, bytes32 _peer) public virtual onlyOwner;
 
 Sets the peer address (OApp instance) for a corresponding endpoint.
 
-*Indicates that the peer is trusted to send LayerZero messages to this OApp.*
+Indicates that the peer is trusted to send LayerZero messages to this OApp.
 
-*Set this to bytes32(0) to remove the peer address.*
+Set this to bytes32(0) to remove the peer address.
 
-*Peer is a bytes32 to accommodate non-evm chains.*
+Peer is a bytes32 to accommodate non-evm chains.
 
 
 ```solidity
@@ -113,9 +113,9 @@ function _getPeerOrRevert(uint32 _eid) internal view virtual returns (bytes32);
 
 Sets the delegate address for the OApp.
 
-*Only the owner/admin of the OApp can call this function.*
+Only the owner/admin of the OApp can call this function.
 
-*Provides the ability for a delegate to set configs, on behalf of the OApp, directly on the Endpoint contract.*
+Provides the ability for a delegate to set configs, on behalf of the OApp, directly on the Endpoint contract.
 
 
 ```solidity

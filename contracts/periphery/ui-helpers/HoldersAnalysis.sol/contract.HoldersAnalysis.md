@@ -1,12 +1,12 @@
 # HoldersAnalysis
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/periphery/ui-helpers/HoldersAnalysis.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/periphery/ui-helpers/HoldersAnalysis.sol)
 
 
 ## State Variables
 ### appOracle
 
 ```solidity
-IAppOracle public immutable appOracle;
+IAppOracle public immutable appOracle
 ```
 
 
@@ -15,7 +15,7 @@ IAppOracle public immutable appOracle;
 
 
 ```solidity
-constructor(address _appOracle);
+constructor(address _appOracle) ;
 ```
 
 ### getInfoAboutHolders

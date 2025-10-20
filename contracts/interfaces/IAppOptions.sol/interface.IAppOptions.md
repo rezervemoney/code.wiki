@@ -1,12 +1,12 @@
 # IAppOptions
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/interfaces/IAppOptions.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/interfaces/IAppOptions.sol)
 
 **Inherits:**
 IERC721Enumerable
 
 Interface for the AppOptions contract that manages RZR token option offerings
 
-*Extends ERC721Enumerable to represent each option position as an NFT*
+Extends ERC721Enumerable to represent each option position as an NFT
 
 
 ## Functions
@@ -187,7 +187,7 @@ function buy(uint256 offeringId, uint256 quoteAmount, address receiver) external
 
 Redeems an option position to recover quote tokens without exercising
 
-*Redemption must be requested first via requestRedemption and the withdrawal delay must have passed*
+Redemption must be requested first via requestRedemption and the withdrawal delay must have passed
 
 
 ```solidity
@@ -459,19 +459,28 @@ event PositionTransferred(address indexed from, address indexed to, uint256 toke
 ### Position
 Represents an individual option position held by a user
 
-*Each position is represented as an ERC721 token*
+Each position is represented as an ERC721 token
 
 
 ```solidity
 struct Position {
+    /// @notice The ID of the offering this position belongs to
     uint256 offeringId;
+    /// @notice Total amount of quote tokens used to fill this position
     uint256 quoteAmountFilled;
+    /// @notice Amount of quote tokens that have been redeemed
     uint256 quoteAmountRedeemed;
+    /// @notice Amount of quote tokens that have been exercised
     uint256 quoteAmountExercised;
+    /// @notice Amount of RZR tokens allocated to this position
     uint256 rzrAmountAllocated;
+    /// @notice Amount of RZR tokens that have been redeemed
     uint256 rzrAmountRedeemed;
+    /// @notice Amount of RZR tokens that have been exercised
     uint256 rzrAmountExercised;
+    /// @notice Timestamp when the position can be withdrawn
     uint256 withdrawalTimestamp;
+    /// @notice Percentage of the position that has been redeemed
     uint256 withdrawalPercentage;
 }
 ```
@@ -479,18 +488,26 @@ struct Position {
 ### Offering
 Represents an option offering campaign
 
-*Defines the terms and conditions for an option offering period*
+Defines the terms and conditions for an option offering period
 
 
 ```solidity
 struct Offering {
+    /// @notice The ERC20 token accepted as payment for this offering
     IERC20 quoteToken;
+    /// @notice Whether this offering is currently active and accepting purchases
     bool enabled;
+    /// @notice Timestamp when the offering ends
     uint256 dateEnd;
+    /// @notice Timestamp when the offering starts
     uint256 dateStart;
+    /// @notice Maximum amount of quote tokens that can be collected in this offering
     uint256 maxQuoteToken;
+    /// @notice Current amount of quote tokens that have been filled
     uint256 filled;
+    /// @notice Price in quote tokens to redeem the option (without exercising)
     uint256 redemptionPrice;
+    /// @notice Delay before the offering can be withdrawn
     uint256 withdrawalDelay;
 }
 ```

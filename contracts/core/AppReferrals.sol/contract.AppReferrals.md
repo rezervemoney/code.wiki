@@ -1,124 +1,124 @@
 # AppReferrals
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/core/AppReferrals.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/core/AppReferrals.sol)
 
 **Inherits:**
-[AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), ReentrancyGuardUpgradeable, [IAppReferrals](/contracts/interfaces/IAppReferrals.sol/interface.IAppReferrals.md)
+[AppAccessControlled](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), ReentrancyGuardUpgradeable, [IAppReferrals](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IAppReferrals.sol/interface.IAppReferrals.md)
 
 This contract is used to track referrals and rewards
 
-*Reward calculations are done off-chain in future yields*
+Reward calculations are done off-chain in future yields
 
 
 ## State Variables
 ### staking
 
 ```solidity
-IAppStaking public staking;
+IAppStaking public staking
 ```
 
 
 ### rzr
 
 ```solidity
-IApp public rzr;
+IApp public rzr
 ```
 
 
 ### usdr
 
 ```solidity
-IApp public usdr;
+IApp public usdr
 ```
 
 
 ### bond4626
 
 ```solidity
-IERC4626 public bond4626;
+IERC4626 public bond4626
 ```
 
 
 ### usdtreasury
 
 ```solidity
-IUSDTreasury public usdtreasury;
+IUSDTreasury public usdtreasury
 ```
 
 
 ### appTreasury
 
 ```solidity
-IAppTreasury public appTreasury;
+IAppTreasury public appTreasury
 ```
 
 
 ### staking4626
 
 ```solidity
-IStaking4626 public staking4626;
+IStaking4626 public staking4626
 ```
 
 
 ### merkleRoot
 
 ```solidity
-bytes32 public merkleRoot;
+bytes32 public merkleRoot
 ```
 
 
 ### claimedRewards
 
 ```solidity
-mapping(address user => uint256 claimed) public claimedRewards;
+mapping(address user => uint256 claimed) public claimedRewards
 ```
 
 
 ### trackedReferrals
 
 ```solidity
-mapping(address user => bytes8 referralCode) public trackedReferrals;
+mapping(address user => bytes8 referralCode) public trackedReferrals
 ```
 
 
 ### _referrals
 
 ```solidity
-mapping(bytes8 referrerCode => EnumerableSet.AddressSet referrals) private _referrals;
+mapping(bytes8 referrerCode => EnumerableSet.AddressSet referrals) private _referrals
 ```
 
 
 ### userToReferralCode
 
 ```solidity
-mapping(address user => bytes8 code) public userToReferralCode;
+mapping(address user => bytes8 code) public userToReferralCode
 ```
 
 
 ### referralCodeToUser
 
 ```solidity
-mapping(bytes8 code => address user) public referralCodeToUser;
+mapping(bytes8 code => address user) public referralCodeToUser
 ```
 
 
 ### merkleServer
 
 ```solidity
-address public merkleServer;
+address public merkleServer
 ```
 
 
 ### totalClaimed
 
 ```solidity
-uint256 public totalClaimed;
+uint256 public totalClaimed
 ```
 
 
 ### allowReferralCodeRegistration
 
 ```solidity
-bool public allowReferralCodeRegistration;
+bool public allowReferralCodeRegistration
 ```
 
 
@@ -190,7 +190,7 @@ function setMerkleRoot(bytes32 _merkleRoot) external;
 
 Claims rewards using a merkle proof
 
-*The proofs are the two parts of the merkle proof*
+The proofs are the two parts of the merkle proof
 
 
 ```solidity
@@ -352,7 +352,7 @@ function bondWithReferral(uint256 _amount, bytes8 _referralCode, address _to)
 
 ### _registerReferral
 
-*Registers a referral for the given user*
+Registers a referral for the given user
 
 
 ```solidity
@@ -368,7 +368,7 @@ function _registerReferral(bytes8 _code, address _user) internal returns (bytes8
 
 ### _registerReferralCode
 
-*Registers a referral code for the given referrer*
+Registers a referral code for the given referrer
 
 
 ```solidity
@@ -384,7 +384,7 @@ function _registerReferralCode(bytes8 _referralCode, address _referrer) internal
 
 ### _claimRewards
 
-*Claims rewards for the given input*
+Claims rewards for the given input
 
 
 ```solidity

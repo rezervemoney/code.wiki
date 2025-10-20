@@ -1,29 +1,29 @@
 # MockAppOracle
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/mocks/MockAppOracle.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/mocks/MockAppOracle.sol)
 
 **Inherits:**
-[IAppOracle](/contracts/interfaces/IAppOracle.sol/interface.IAppOracle.md)
+[IAppOracle](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IAppOracle.sol/interface.IAppOracle.md)
 
 
 ## State Variables
 ### rzrAmounts
 
 ```solidity
-mapping(address => uint256) public rzrAmounts;
+mapping(address => uint256) public rzrAmounts
 ```
 
 
 ### usdAmounts
 
 ```solidity
-mapping(address => uint256) public usdAmounts;
+mapping(address => uint256) public usdAmounts
 ```
 
 
 ### tokenPrice
 
 ```solidity
-uint256 public tokenPrice = 1e18;
+uint256 public tokenPrice = 1e18
 ```
 
 

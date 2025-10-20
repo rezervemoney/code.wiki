@@ -1,40 +1,40 @@
 # AppOracle
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/core/AppOracle.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/core/AppOracle.sol)
 
 **Inherits:**
-[IAppOracle](/contracts/interfaces/IAppOracle.sol/interface.IAppOracle.md), [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md)
+[IAppOracle](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IAppOracle.sol/interface.IAppOracle.md), [AppAccessControlled](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md)
 
 Central repository for managing token oracles
 
-*Allows adding, updating, and removing oracles for different tokens*
+Allows adding, updating, and removing oracles for different tokens
 
 
 ## State Variables
 ### oracles
 
 ```solidity
-mapping(IERC20Metadata => IOracleV2) public oracles;
+mapping(IERC20Metadata => IOracleV2) public oracles
 ```
 
 
 ### maxStaleness
 
 ```solidity
-mapping(IERC20Metadata => uint256) public maxStaleness;
+mapping(IERC20Metadata => uint256) public maxStaleness
 ```
 
 
 ### _floorPrice
 
 ```solidity
-uint256 private _floorPrice;
+uint256 private _floorPrice
 ```
 
 
 ### app
 
 ```solidity
-IApp public app;
+IApp public app
 ```
 
 
@@ -43,7 +43,7 @@ IApp public app;
 
 Initializes the AppOracle contract
 
-*This function is only callable once*
+This function is only callable once
 
 
 ```solidity

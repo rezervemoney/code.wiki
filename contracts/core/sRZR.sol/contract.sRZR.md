@@ -1,8 +1,8 @@
 # sRZR
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/core/sRZR.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/core/sRZR.sol)
 
 **Inherits:**
-ERC20Permit, [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md)
+ERC20Permit, [AppAccessControlled](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md)
 
 
 ## State Variables
@@ -11,7 +11,7 @@ The staking contract
 
 
 ```solidity
-address public stakingContract;
+address public stakingContract
 ```
 
 
@@ -20,18 +20,18 @@ address public stakingContract;
 
 Modifier to check if the caller is the staking contract
 
-*This modifier is only callable by the staking contract*
+This modifier is only callable by the staking contract
 
 
 ```solidity
-modifier onlyStakingContract();
+modifier onlyStakingContract() ;
 ```
 
 ### constructor
 
 Constructor
 
-*This function is only callable once*
+This function is only callable once
 
 
 ```solidity
@@ -48,7 +48,7 @@ constructor(address _authority) ERC20("Staked RZR", "sRZR") ERC20Permit("Staked 
 
 Set the staking contract
 
-*This function is only callable by the governor*
+This function is only callable by the governor
 
 
 ```solidity
@@ -65,7 +65,7 @@ function setStakingContract(address _stakingContract) external onlyGovernor;
 
 Mint function is only callable by the staking contract
 
-*This function is only callable by the staking contract*
+This function is only callable by the staking contract
 
 
 ```solidity
@@ -83,7 +83,7 @@ function mint(address to, uint256 amount) external onlyStakingContract;
 
 Burn function is not allowed
 
-*This function is not allowed*
+This function is not allowed
 
 
 ```solidity
@@ -101,7 +101,7 @@ function burn(address from, uint256 amount) external onlyStakingContract;
 
 Transfer function is not allowed
 
-*This function is not allowed*
+This function is not allowed
 
 
 ```solidity
@@ -125,7 +125,7 @@ function transfer(address to, uint256 value) public override returns (bool);
 
 Transfer function is not allowed
 
-*This function is not allowed*
+This function is not allowed
 
 
 ```solidity

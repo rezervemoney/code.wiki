@@ -1,8 +1,8 @@
 # SpectraLPOracle
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/oracles/pricefeeds/v2/SpectraLPOracle.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/oracles/pricefeeds/v2/SpectraLPOracle.sol)
 
 **Inherits:**
-[IOracleV2](/contracts/interfaces/IOracleV2.sol/interface.IOracleV2.md)
+[IOracleV2](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IOracleV2.sol/interface.IOracleV2.md)
 
 
 ## State Variables
@@ -11,21 +11,21 @@ The Chainlink price feed for asset pricing
 
 
 ```solidity
-IOracleV2 public immutable FEED_ASSET;
+IOracleV2 public immutable FEED_ASSET
 ```
 
 
 ### pool
 
 ```solidity
-address public pool;
+address public pool
 ```
 
 
 ### pt
 
 ```solidity
-ISpectraPrincipalToken public pt;
+ISpectraPrincipalToken public pt
 ```
 
 
@@ -34,7 +34,7 @@ TWAP duration in seconds
 
 
 ```solidity
-uint32 public immutable TWAP_DURATION;
+uint32 public immutable TWAP_DURATION
 ```
 
 
@@ -45,7 +45,7 @@ Constructor for LP oracle with Chainlink interface
 
 
 ```solidity
-constructor(address _pool, IOracleV2 _priceFeedAsset, uint32 _twapDuration);
+constructor(address _pool, IOracleV2 _priceFeedAsset, uint32 _twapDuration) ;
 ```
 **Parameters**
 
@@ -75,7 +75,7 @@ function asset() external view override returns (IERC20Metadata);
 
 Get the price of an asset for a given amount
 
-*If the asset is an LP token, the RZR and USD amounts are the amounts of RZR and USD in the LP*
+If the asset is an LP token, the RZR and USD amounts are the amounts of RZR and USD in the LP
 
 
 ```solidity

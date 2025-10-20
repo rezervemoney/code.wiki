@@ -1,10 +1,10 @@
 # IAppAuthority
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/interfaces/IAppAuthority.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/interfaces/IAppAuthority.sol)
 
 Interface for managing different roles and authorities in the application
 
-*This interface defines the core access control functionality for the application, including role management,
-treasury management, and candidate tracking for various roles in the system*
+This interface defines the core access control functionality for the application, including role management,
+treasury management, and candidate tracking for various roles in the system
 
 
 ## Functions

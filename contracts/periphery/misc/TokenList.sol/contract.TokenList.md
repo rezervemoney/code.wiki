@@ -1,5 +1,5 @@
 # TokenList
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/periphery/misc/TokenList.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/periphery/misc/TokenList.sol)
 
 **Inherits:**
 Ownable
@@ -11,14 +11,14 @@ This contract is used to manage the list of tokens
 ### _tokens
 
 ```solidity
-EnumerableSet.AddressSet private _tokens;
+EnumerableSet.AddressSet private _tokens
 ```
 
 
 ### _lpTokens
 
 ```solidity
-EnumerableSet.AddressSet private _lpTokens;
+EnumerableSet.AddressSet private _lpTokens
 ```
 
 

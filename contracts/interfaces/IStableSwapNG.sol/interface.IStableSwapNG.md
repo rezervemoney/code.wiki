@@ -1,5 +1,5 @@
 # IStableSwapNG
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/interfaces/IStableSwapNG.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/interfaces/IStableSwapNG.sol)
 
 
 ## Functions
@@ -284,9 +284,15 @@ function offpeg_fee_multiplier() external view returns (uint256);
 
 
 ```solidity
-function permit(address _owner, address _spender, uint256 _value, uint256 _deadline, uint8 _v, bytes32 _r, bytes32 _s)
-    external
-    returns (bool);
+function permit(
+    address _owner,
+    address _spender,
+    uint256 _value,
+    uint256 _deadline,
+    uint8 _v,
+    bytes32 _r,
+    bytes32 _s
+) external returns (bool);
 ```
 
 ### price_oracle

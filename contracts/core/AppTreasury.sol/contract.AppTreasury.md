@@ -1,29 +1,29 @@
 # AppTreasury
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/core/AppTreasury.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/core/AppTreasury.sol)
 
 **Inherits:**
-[AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), [IAppTreasury](/contracts/interfaces/IAppTreasury.sol/interface.IAppTreasury.md), ReentrancyGuardUpgradeable
+[AppAccessControlled](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), [IAppTreasury](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IAppTreasury.sol/interface.IAppTreasury.md), ReentrancyGuardUpgradeable
 
 
 ## State Variables
 ### _totalReservesUsd
 
 ```solidity
-uint256 private _totalReservesUsd;
+uint256 private _totalReservesUsd
 ```
 
 
 ### _totalReservesRzr
 
 ```solidity
-uint256 private _totalReservesRzr;
+uint256 private _totalReservesRzr
 ```
 
 
 ### _tokens
 
 ```solidity
-EnumerableSet.AddressSet private _tokens;
+EnumerableSet.AddressSet private _tokens
 ```
 
 
@@ -32,7 +32,7 @@ Gets the app
 
 
 ```solidity
-IApp public override app;
+IApp public override app
 ```
 
 
@@ -41,7 +41,7 @@ Gets the app oracle
 
 
 ```solidity
-IAppOracle public appOracle;
+IAppOracle public appOracle
 ```
 
 
@@ -50,7 +50,7 @@ Gets the reserve fee
 
 
 ```solidity
-uint256 public reserveFee;
+uint256 public reserveFee
 ```
 
 
@@ -59,21 +59,21 @@ used for revenue calculations
 
 
 ```solidity
-address public revenueDestination;
+address public revenueDestination
 ```
 
 
 ### rateProviders
 
 ```solidity
-mapping(address asset => address rateProvider) public rateProviders;
+mapping(address asset => address rateProvider) public rateProviders
 ```
 
 
 ### rateSnapshots
 
 ```solidity
-mapping(address asset => uint256 rateSnapshot) public rateSnapshots;
+mapping(address asset => uint256 rateSnapshot) public rateSnapshots
 ```
 
 
@@ -289,7 +289,7 @@ function tokenValueE18(address _token) public view override returns (uint256 rzr
 
 Returns the total reserves of the treasury in USD terms (including credit and debit)
 
-*This is the total USD reserves of the treasury, including credit and debit*
+This is the total USD reserves of the treasury, including credit and debit
 
 
 ```solidity
@@ -306,7 +306,7 @@ function totalReservesUsd() public view override returns (uint256);
 
 Returns the total reserves of the treasury in RZR terms (including credit and debit)
 
-*This is the total RZR reserves of the treasury, including credit and debit*
+This is the total RZR reserves of the treasury, including credit and debit
 
 
 ```solidity

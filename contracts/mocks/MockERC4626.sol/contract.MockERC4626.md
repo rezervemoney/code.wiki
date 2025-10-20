@@ -1,5 +1,5 @@
 # MockERC4626
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/mocks/MockERC4626.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/mocks/MockERC4626.sol)
 
 **Inherits:**
 ERC20, IERC4626
@@ -11,35 +11,35 @@ A mock ERC4626 vault that simulates a lending token that appreciates over time
 ### _asset
 
 ```solidity
-ERC20 private immutable _asset;
+ERC20 private immutable _asset
 ```
 
 
 ### totalAssets
 
 ```solidity
-uint256 public totalAssets;
+uint256 public totalAssets
 ```
 
 
 ### exchangeRate
 
 ```solidity
-uint256 public exchangeRate = 1e18;
+uint256 public exchangeRate = 1e18
 ```
 
 
 ### lastUpdateTime
 
 ```solidity
-uint256 public lastUpdateTime;
+uint256 public lastUpdateTime
 ```
 
 
 ### interestRatePerSecond
 
 ```solidity
-uint256 public interestRatePerSecond = 1e15;
+uint256 public interestRatePerSecond = 1e15
 ```
 
 

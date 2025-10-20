@@ -1,16 +1,16 @@
 # OAppProxy
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/periphery/oft/OAppProxy.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/periphery/oft/OAppProxy.sol)
 
 **Inherits:**
-[OAppSenderProxy](/contracts/periphery/oft/OAppSenderProxy.sol/abstract.OAppSenderProxy.md), [OAppReceiverProxy](/contracts/periphery/oft/OAppReceiverProxy.sol/abstract.OAppReceiverProxy.md)
+[OAppSenderProxy](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/periphery/oft/OAppSenderProxy.sol/abstract.OAppSenderProxy.md), [OAppReceiverProxy](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/periphery/oft/OAppReceiverProxy.sol/abstract.OAppReceiverProxy.md)
 
-*Abstract contract serving as the base for OApp implementation, combining OAppSender and OAppReceiver functionality.*
+Abstract contract serving as the base for OApp implementation, combining OAppSender and OAppReceiver functionality.
 
 
 ## Functions
 ### __OAppProxy_init
 
-*Constructor to initialize the OApp with the provided endpoint and owner.*
+Constructor to initialize the OApp with the provided endpoint and owner.
 
 
 ```solidity

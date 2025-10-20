@@ -1,5 +1,5 @@
 # IBridgeL2
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/interfaces/IBridgeL2.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/interfaces/IBridgeL2.sol)
 
 
 ## Functions
@@ -34,7 +34,7 @@ function LIQUID_STAKING_MAINNET() external view returns (address);
 
 Get the state of the bridge
 
-*This function is used to get the state of the bridge*
+This function is used to get the state of the bridge
 
 
 ```solidity

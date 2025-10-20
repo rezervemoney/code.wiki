@@ -1,12 +1,12 @@
 # IMorphoOracle
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/interfaces/IMorphoOracle.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/interfaces/IMorphoOracle.sol)
 
 **Author:**
 Morpho Labs
 
 Interface that oracles used by Morpho must implement.
 
-*It is the user's responsibility to select markets with safe oracles.*
+It is the user's responsibility to select markets with safe oracles.
 
 **Note:**
 contact: security@morpho.org
@@ -17,9 +17,9 @@ contact: security@morpho.org
 
 Returns the price of 1 asset of collateral token quoted in 1 asset of loan token, scaled by 1e36.
 
-*It corresponds to the price of 10**(collateral token decimals) assets of collateral token quoted in
+It corresponds to the price of 10**(collateral token decimals) assets of collateral token quoted in
 10**(loan token decimals) assets of loan token with `36 + loan token decimals - collateral token decimals`
-decimals of precision.*
+decimals of precision.
 
 
 ```solidity

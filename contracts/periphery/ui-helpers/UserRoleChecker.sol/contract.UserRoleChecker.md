@@ -1,5 +1,5 @@
 # UserRoleChecker
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/periphery/ui-helpers/UserRoleChecker.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/periphery/ui-helpers/UserRoleChecker.sol)
 
 A UI helper contract that provides read functions
 to check various user roles and conditions with detailed metrics
@@ -11,7 +11,7 @@ The app oracle
 
 
 ```solidity
-IAppOracle public immutable appOracle;
+IAppOracle public immutable appOracle
 ```
 
 
@@ -20,7 +20,7 @@ The spot oracle
 
 
 ```solidity
-IOracleV2 public immutable spotOracle;
+IOracleV2 public immutable spotOracle
 ```
 
 
@@ -31,7 +31,7 @@ Constructor
 
 
 ```solidity
-constructor(address _appOracle, address _spotOracle);
+constructor(address _appOracle, address _spotOracle) ;
 ```
 **Parameters**
 

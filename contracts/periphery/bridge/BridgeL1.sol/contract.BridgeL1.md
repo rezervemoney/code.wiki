@@ -1,15 +1,15 @@
 # BridgeL1
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/periphery/bridge/BridgeL1.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/periphery/bridge/BridgeL1.sol)
 
 **Inherits:**
-[AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), OAppRead, OAppOptionsType3, [IBridgeL1](/contracts/interfaces/IBridgeL1.sol/interface.IBridgeL1.md)
+[AppAccessControlled](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), OAppRead, OAppOptionsType3, [IBridgeL1](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IBridgeL1.sol/interface.IBridgeL1.md)
 
 
 ## State Variables
 ### MAINNET_EID
 
 ```solidity
-uint32 public immutable MAINNET_EID = 30101;
+uint32 public immutable MAINNET_EID = 30101
 ```
 
 
@@ -18,7 +18,7 @@ The read channel
 
 
 ```solidity
-uint32 public READ_CHANNEL;
+uint32 public READ_CHANNEL
 ```
 
 
@@ -27,7 +27,7 @@ Message type identifier for read operations
 
 
 ```solidity
-uint16 public constant READ_TYPE = 1;
+uint16 public constant READ_TYPE = 1
 ```
 
 
@@ -36,7 +36,7 @@ The bridge L2 readers
 
 
 ```solidity
-mapping(uint32 eid => address bridgeL2Reader) public bridgeL2Readers;
+mapping(uint32 eid => address bridgeL2Reader) public bridgeL2Readers
 ```
 
 
@@ -45,7 +45,7 @@ The total reserves oracle
 
 
 ```solidity
-ITotalReservesOracle public totalReservesOracle;
+ITotalReservesOracle public totalReservesOracle
 ```
 
 
@@ -54,28 +54,28 @@ The treasury
 
 
 ```solidity
-IAppTreasury public treasury;
+IAppTreasury public treasury
 ```
 
 
 ### lstrzrOFT
 
 ```solidity
-address public lstrzrOFT;
+address public lstrzrOFT
 ```
 
 
 ### lstRZR
 
 ```solidity
-IStaking4626 public lstRZR;
+IStaking4626 public lstRZR
 ```
 
 
 ### rzr
 
 ```solidity
-IERC20 public rzr;
+IERC20 public rzr
 ```
 
 
@@ -84,7 +84,7 @@ IERC20 public rzr;
 
 Initialize the cross-chain read contract
 
-*Sets up LayerZero connectivity and establishes read channel peer relationship*
+Sets up LayerZero connectivity and establishes read channel peer relationship
 
 
 ```solidity
@@ -215,7 +215,9 @@ Internal function to read data from a single bridge on the target chain
 
 
 ```solidity
-function _readData(uint32 eid, uint256 fee, bytes calldata _extraOptions) internal returns (MessagingReceipt memory);
+function _readData(uint32 eid, uint256 fee, bytes calldata _extraOptions)
+    internal
+    returns (MessagingReceipt memory);
 ```
 **Parameters**
 
@@ -260,6 +262,14 @@ Internal function to process the received data from the target chain
 
 
 ```solidity
-function _lzReceive(Origin calldata, bytes32, bytes calldata _message, address, bytes calldata) internal override;
+function _lzReceive(
+    Origin calldata,
+    bytes32, /*_guid*/
+    bytes calldata _message,
+    address, /*_executor*/
+    bytes calldata /*_extraData*/
+)
+    internal
+    override;
 ```
 

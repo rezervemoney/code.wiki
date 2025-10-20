@@ -1,16 +1,16 @@
 # OFTProxy
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/periphery/oft/OFTProxy.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/periphery/oft/OFTProxy.sol)
 
 **Inherits:**
-[OFTCoreProxy](/contracts/periphery/oft/OFTCoreProxy.sol/abstract.OFTCoreProxy.md), ERC20Upgradeable
+[OFTCoreProxy](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/periphery/oft/OFTCoreProxy.sol/abstract.OFTCoreProxy.md), ERC20Upgradeable
 
-*OFT is an ERC-20 token that extends the functionality of the OFTCore contract.*
+OFT is an ERC-20 token that extends the functionality of the OFTCore contract.
 
 
 ## Functions
 ### __OFTProxy_init
 
-*Constructor for the OFT contract.*
+Constructor for the OFT contract.
 
 
 ```solidity
@@ -30,9 +30,9 @@ function __OFTProxy_init(string memory _name, string memory _symbol, address _lz
 
 ### token
 
-*Retrieves the address of the underlying ERC20 implementation.*
+Retrieves the address of the underlying ERC20 implementation.
 
-*In the case of OFT, address(this) and erc20 are the same contract.*
+In the case of OFT, address(this) and erc20 are the same contract.
 
 
 ```solidity
@@ -49,7 +49,7 @@ function token() public view returns (address);
 
 Indicates whether the OFT contract requires approval of the 'token()' to send.
 
-*In the case of OFT where the contract IS the token, approval is NOT required.*
+In the case of OFT where the contract IS the token, approval is NOT required.
 
 
 ```solidity
@@ -64,7 +64,7 @@ function approvalRequired() external pure virtual returns (bool);
 
 ### _debit
 
-*Burns tokens from the sender's specified balance.*
+Burns tokens from the sender's specified balance.
 
 
 ```solidity
@@ -93,13 +93,21 @@ function _debit(address _from, uint256 _amountLD, uint256 _minAmountLD, uint32 _
 
 ### _credit
 
-*Credits tokens to the specified address.*
+Credits tokens to the specified address.
 
-*_srcEid The source chain ID.*
+_srcEid The source chain ID.
 
 
 ```solidity
-function _credit(address _to, uint256 _amountLD, uint32) internal virtual override returns (uint256 amountReceivedLD);
+function _credit(
+    address _to,
+    uint256 _amountLD,
+    uint32 /*_srcEid*/
+)
+    internal
+    virtual
+    override
+    returns (uint256 amountReceivedLD);
 ```
 **Parameters**
 

@@ -1,8 +1,8 @@
 # USDR
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/core/usdr/USDr.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/core/usdr/USDr.sol)
 
 **Inherits:**
-ERC20Permit, [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), [IApp](/contracts/interfaces/IApp.sol/interface.IApp.md)
+ERC20Permit, [AppAccessControlled](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), [IApp](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IApp.sol/interface.IApp.md)
 
 USDR is a stablecoin that is used to lock debt for the Rezerve.money protocol
 
@@ -12,7 +12,7 @@ USDR is a stablecoin that is used to lock debt for the Rezerve.money protocol
 
 Constructor
 
-*This function is only callable once*
+This function is only callable once
 
 
 ```solidity
@@ -29,7 +29,7 @@ constructor(address _authority) ERC20("Rezerve.money USD", "USDR") ERC20Permit("
 
 Mint function is only callable by the policy
 
-*This function is only callable by the policy*
+This function is only callable by the policy
 
 
 ```solidity
@@ -47,7 +47,7 @@ function mint(address account_, uint256 amount_) external override onlyPolicy wh
 
 Burn function is only callable by the policy
 
-*This function is only callable by the policy*
+This function is only callable by the policy
 
 
 ```solidity
@@ -62,10 +62,10 @@ function burn(uint256 amount) external override onlyPolicy whenNotPaused;
 
 ### _update
 
-*Transfers a `value` amount of tokens from `from` to `to`, or alternatively mints (or burns) if `from`
+Transfers a `value` amount of tokens from `from` to `to`, or alternatively mints (or burns) if `from`
 (or `to`) is the zero address. All customizations to transfers, mints, and burns should be done by overriding
 this function.
-Emits a {Transfer} event.*
+Emits a {Transfer} event.
 
 
 ```solidity

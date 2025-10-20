@@ -1,5 +1,5 @@
 # AppUIHelperBase
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/periphery/ui-helpers/AppUIHelperBase.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/periphery/ui-helpers/AppUIHelperBase.sol)
 
 **Author:**
 RZR Protocol
@@ -9,105 +9,105 @@ RZR Protocol
 ### odos
 
 ```solidity
-address public odos;
+address public odos
 ```
 
 
 ### appOracle
 
 ```solidity
-IAppOracle public appOracle;
+IAppOracle public appOracle
 ```
 
 
 ### staking
 
 ```solidity
-IAppStaking public staking;
+IAppStaking public staking
 ```
 
 
 ### treasury
 
 ```solidity
-IAppTreasury public treasury;
+IAppTreasury public treasury
 ```
 
 
 ### rzr
 
 ```solidity
-IERC20 public rzr;
+IERC20 public rzr
 ```
 
 
 ### usdr
 
 ```solidity
-IERC20 public usdr;
+IERC20 public usdr
 ```
 
 
 ### stakingToken
 
 ```solidity
-IERC20 public stakingToken;
+IERC20 public stakingToken
 ```
 
 
 ### spotOracle
 
 ```solidity
-IOracleV2 public spotOracle;
+IOracleV2 public spotOracle
 ```
 
 
 ### ethOracle
 
 ```solidity
-IOracleV2 public ethOracle;
+IOracleV2 public ethOracle
 ```
 
 
 ### rebaseController
 
 ```solidity
-IRebaseController public rebaseController;
+IRebaseController public rebaseController
 ```
 
 
 ### staking4626
 
 ```solidity
-IStaking4626 public staking4626;
+IStaking4626 public staking4626
 ```
 
 
 ### referrals
 
 ```solidity
-IAppReferrals public referrals;
+IAppReferrals public referrals
 ```
 
 
 ### totalReservesOracle
 
 ```solidity
-ITotalReservesOracle public totalReservesOracle;
+ITotalReservesOracle public totalReservesOracle
 ```
 
 
 ### convertibles
 
 ```solidity
-IAppConvertibles public convertibles;
+IAppConvertibles public convertibles
 ```
 
 
 ### usdtreasury
 
 ```solidity
-IUSDTreasury public usdtreasury;
+IUSDTreasury public usdtreasury
 ```
 
 
@@ -116,7 +116,7 @@ IUSDTreasury public usdtreasury;
 
 
 ```solidity
-constructor(InitParams memory params);
+constructor(InitParams memory params) ;
 ```
 
 ## Events
@@ -185,9 +185,9 @@ struct StakingPositionInfo {
     uint256 withdrawCooldownEnd;
     uint256 withdrawCooldownStart;
     bool isActive;
-    bool inCooldown;
-    bool inWithdrawCooldown;
-    bool isFrom4626;
+    bool inCooldown; // whether the position is in cooldown
+    bool inWithdrawCooldown; // whether the position is in withdraw cooldown
+    bool isFrom4626; // whether the position is from the 4626 staking contract
 }
 ```
 
@@ -214,17 +214,17 @@ struct ConvertiblePositionInfo {
 
 ```solidity
 struct BondVariables {
-    uint256 capacity;
-    IERC20 quoteToken;
-    uint256 totalDebt;
-    uint256 maxPayout;
-    uint256 sold;
-    uint256 purchased;
-    uint256 startTime;
-    uint256 endTime;
-    uint256 initialPrice;
-    uint256 finalPrice;
-    uint256 currentPrice;
+    uint256 capacity; // capacity remaining in quote tokens
+    IERC20 quoteToken; // token to accept as payment
+    uint256 totalDebt; // total debt from bond
+    uint256 maxPayout; // max tokens in/out
+    uint256 sold; // RZR tokens out
+    uint256 purchased; // quote tokens in
+    uint256 startTime; // when the bond starts
+    uint256 endTime; // when the bond ends
+    uint256 initialPrice; // starting price in quote token
+    uint256 finalPrice; // ending price in quote token
+    uint256 currentPrice; // current price in quote token
 }
 ```
 

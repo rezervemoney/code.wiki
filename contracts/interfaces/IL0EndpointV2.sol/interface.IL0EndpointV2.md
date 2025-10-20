@@ -1,5 +1,5 @@
 # IL0EndpointV2
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/interfaces/IL0EndpointV2.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/interfaces/IL0EndpointV2.sol)
 
 
 ## Functions
@@ -28,7 +28,13 @@ function getConfig(address, address, uint32, uint32) external view returns (byte
 
 
 ```solidity
-function skip(address _oapp, uint32 _srcEid, bytes32 _sender, uint64 _nonce) external;
+function skip(
+    address _oapp, //the Oapp address
+    uint32 _srcEid, //source chain endpoint id
+    bytes32 _sender, //the byte32 format of sender address
+    uint64 _nonce // the message nonce you wish to skip to
+)
+    external;
 ```
 
 ### setSendLibrary

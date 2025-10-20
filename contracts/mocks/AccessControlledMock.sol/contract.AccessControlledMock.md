@@ -1,36 +1,36 @@
 # AccessControlledMock
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/mocks/AccessControlledMock.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/mocks/AccessControlledMock.sol)
 
 **Inherits:**
-[AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md)
+[AppAccessControlled](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md)
 
 
 ## State Variables
 ### governorOnlyTest
 
 ```solidity
-bool public governorOnlyTest;
+bool public governorOnlyTest
 ```
 
 
 ### guardianOnlyTest
 
 ```solidity
-bool public guardianOnlyTest;
+bool public guardianOnlyTest
 ```
 
 
 ### policyOnlyTest
 
 ```solidity
-bool public policyOnlyTest;
+bool public policyOnlyTest
 ```
 
 
 ### vaultOnlyTest
 
 ```solidity
-bool public vaultOnlyTest;
+bool public vaultOnlyTest
 ```
 
 
@@ -39,7 +39,7 @@ bool public vaultOnlyTest;
 
 
 ```solidity
-constructor(address _auth);
+constructor(address _auth) ;
 ```
 
 ### governorTest

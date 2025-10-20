@@ -1,5 +1,5 @@
 # IAppTreasury
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/interfaces/IAppTreasury.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/interfaces/IAppTreasury.sol)
 
 
 ## Functions
@@ -146,7 +146,7 @@ function disable(address _address) external;
 
 Returns the total reserves of the treasury in USD terms (including credit and debit)
 
-*This is the total USD reserves of the treasury, including credit and debit*
+This is the total USD reserves of the treasury, including credit and debit
 
 
 ```solidity
@@ -163,7 +163,7 @@ function totalReservesUsd() external view returns (uint256);
 
 Returns the total reserves of the treasury in RZR terms (including credit and debit)
 
-*This is the total RZR reserves of the treasury, including credit and debit*
+This is the total RZR reserves of the treasury, including credit and debit
 
 
 ```solidity
@@ -488,6 +488,8 @@ event RevenueDestinationSet(address indexed revenueDestination);
 ### RevenueCollected
 
 ```solidity
-event RevenueCollected(address indexed asset, uint256 revenue, uint256 revenueToProtocol, uint256 revenueToTreasury);
+event RevenueCollected(
+    address indexed asset, uint256 revenue, uint256 revenueToProtocol, uint256 revenueToTreasury
+);
 ```
 

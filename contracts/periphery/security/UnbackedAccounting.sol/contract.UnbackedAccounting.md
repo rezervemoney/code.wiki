@@ -1,12 +1,12 @@
 # UnbackedAccounting
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/periphery/security/UnbackedAccounting.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/periphery/security/UnbackedAccounting.sol)
 
 **Inherits:**
-[AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md)
+[AppAccessControlled](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md)
 
 Contract that tracks RZR outflows and manages unbacked supply in the treasury
 
-*This contract monitors RZR token movements and updates the treasury's unbacked supply accordingly*
+This contract monitors RZR token movements and updates the treasury's unbacked supply accordingly
 
 
 ## State Variables
@@ -15,7 +15,7 @@ The monitored contracts
 
 
 ```solidity
-MonitoredContract[] public monitoredContracts;
+MonitoredContract[] public monitoredContracts
 ```
 
 
@@ -24,7 +24,7 @@ The RZR token contract
 
 
 ```solidity
-IApp public immutable rzrToken;
+IApp public immutable rzrToken
 ```
 
 
@@ -33,7 +33,7 @@ The treasury contract
 
 
 ```solidity
-IAppTreasury public immutable treasury;
+IAppTreasury public immutable treasury
 ```
 
 
@@ -42,7 +42,7 @@ The total outflow of all monitored contracts
 
 
 ```solidity
-uint256 public totalOutflow;
+uint256 public totalOutflow
 ```
 
 
@@ -51,7 +51,7 @@ The total unbacked supply of all monitored contracts
 
 
 ```solidity
-uint256 public totalUnbackedSupply;
+uint256 public totalUnbackedSupply
 ```
 
 
@@ -62,7 +62,7 @@ Constructor for UnbackedAccounting
 
 
 ```solidity
-constructor(address _rzrToken, address _treasury, address _authority);
+constructor(address _rzrToken, address _treasury, address _authority) ;
 ```
 **Parameters**
 
@@ -108,7 +108,7 @@ function removeMonitoredContract(address _contractAddress) external onlyGovernor
 
 Update the unbacked supply
 
-*This function is called by the executor to update the unbacked supply*
+This function is called by the executor to update the unbacked supply
 
 
 ```solidity
@@ -169,7 +169,7 @@ function calculateUnbackedSupply()
 
 Update the unbacked supply
 
-*This function is called by the executor to update the unbacked supply*
+This function is called by the executor to update the unbacked supply
 
 
 ```solidity
@@ -180,7 +180,7 @@ function _update() internal;
 
 Preview the unbacked supply
 
-*This function is used to preview the unbacked supply*
+This function is used to preview the unbacked supply
 
 
 ```solidity
@@ -230,8 +230,11 @@ The monitored contract
 
 ```solidity
 struct MonitoredContract {
+    /// @notice The address of the contract
     address contractAddress;
+    /// @notice The unbacked supply of the contract
     uint256 unbackedSupply;
+    /// @notice The outflow of the contract
     uint256 outflow;
 }
 ```

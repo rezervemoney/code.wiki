@@ -1,17 +1,17 @@
 # OAppReceiverProxy
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/periphery/oft/OAppReceiverProxy.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/periphery/oft/OAppReceiverProxy.sol)
 
 **Inherits:**
-IOAppReceiver, [OAppCoreProxy](/contracts/periphery/oft/OAppCoreProxy.sol/abstract.OAppCoreProxy.md)
+IOAppReceiver, [OAppCoreProxy](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/periphery/oft/OAppCoreProxy.sol/abstract.OAppCoreProxy.md)
 
-*Abstract contract implementing the ILayerZeroReceiver interface and extending OAppCore for OApp receivers.*
+Abstract contract implementing the ILayerZeroReceiver interface and extending OAppCore for OApp receivers.
 
 
 ## State Variables
 ### RECEIVER_VERSION
 
 ```solidity
-uint64 internal constant RECEIVER_VERSION = 2;
+uint64 internal constant RECEIVER_VERSION = 2
 ```
 
 
@@ -20,10 +20,10 @@ uint64 internal constant RECEIVER_VERSION = 2;
 
 Retrieves the OApp version information.
 
-*Providing 0 as the default for OAppSender version. Indicates that the OAppSender is not implemented.
-ie. this is a RECEIVE only OApp.*
+Providing 0 as the default for OAppSender version. Indicates that the OAppSender is not implemented.
+ie. this is a RECEIVE only OApp.
 
-*If the OApp uses both OAppSender and OAppReceiver, then this needs to be override returning the correct versions.*
+If the OApp uses both OAppSender and OAppReceiver, then this needs to be override returning the correct versions.
 
 
 ```solidity
@@ -41,20 +41,30 @@ function oAppVersion() public view virtual returns (uint64 senderVersion, uint64
 
 Indicates whether an address is an approved composeMsg sender to the Endpoint.
 
-*_origin The origin information containing the source endpoint and sender address.
+_origin The origin information containing the source endpoint and sender address.
 - srcEid: The source chain endpoint ID.
 - sender: The sender address on the src chain.
-- nonce: The nonce of the message.*
+- nonce: The nonce of the message.
 
-*_message The lzReceive payload.*
+_message The lzReceive payload.
 
-*Applications can optionally choose to implement separate composeMsg senders that are NOT the bridging layer.*
+Applications can optionally choose to implement separate composeMsg senders that are NOT the bridging layer.
 
-*The default sender IS the OAppReceiver implementer.*
+The default sender IS the OAppReceiver implementer.
 
 
 ```solidity
-function isComposeMsgSender(Origin calldata, bytes calldata, address _sender) public view virtual returns (bool);
+function isComposeMsgSender(
+    Origin calldata,
+    /*_origin*/
+    bytes calldata,
+    /*_message*/
+    address _sender
+)
+    public
+    view
+    virtual
+    returns (bool);
 ```
 **Parameters**
 
@@ -75,10 +85,10 @@ function isComposeMsgSender(Origin calldata, bytes calldata, address _sender) pu
 
 Checks if the path initialization is allowed based on the provided origin.
 
-*This indicates to the endpoint that the OApp has enabled msgs for this particular path to be received.*
+This indicates to the endpoint that the OApp has enabled msgs for this particular path to be received.
 
-*This defaults to assuming if a peer has been set, its initialized.
-Can be overridden by the OApp if there is other logic to determine this.*
+This defaults to assuming if a peer has been set, its initialized.
+Can be overridden by the OApp if there is other logic to determine this.
 
 
 ```solidity
@@ -101,21 +111,29 @@ function allowInitializePath(Origin calldata origin) public view virtual returns
 
 Retrieves the next nonce for a given source endpoint and sender address.
 
-*_srcEid The source endpoint ID.*
+_srcEid The source endpoint ID.
 
-*_sender The sender address.*
+_sender The sender address.
 
-*The path nonce starts from 1. If 0 is returned it means that there is NO nonce ordered enforcement.*
+The path nonce starts from 1. If 0 is returned it means that there is NO nonce ordered enforcement.
 
-*Is required by the off-chain executor to determine the OApp expects msg execution is ordered.*
+Is required by the off-chain executor to determine the OApp expects msg execution is ordered.
 
-*This is also enforced by the OApp.*
+This is also enforced by the OApp.
 
-*By default this is NOT enabled. ie. nextNonce is hardcoded to return 0.*
+By default this is NOT enabled. ie. nextNonce is hardcoded to return 0.
 
 
 ```solidity
-function nextNonce(uint32, bytes32) public view virtual returns (uint64 nonce);
+function nextNonce(
+    uint32,
+    /*_srcEid*/
+    bytes32 /*_sender*/
+)
+    public
+    view
+    virtual
+    returns (uint64 nonce);
 ```
 **Returns**
 
@@ -126,9 +144,9 @@ function nextNonce(uint32, bytes32) public view virtual returns (uint64 nonce);
 
 ### lzReceive
 
-*Entry point for receiving messages or packets from the endpoint.*
+Entry point for receiving messages or packets from the endpoint.
 
-*Entry point for receiving msg/packet from the LayerZero endpoint.*
+Entry point for receiving msg/packet from the LayerZero endpoint.
 
 
 ```solidity
@@ -153,7 +171,7 @@ function lzReceive(
 
 ### _lzReceive
 
-*Internal function to implement lzReceive logic without needing to copy the basic parameter validation.*
+Internal function to implement lzReceive logic without needing to copy the basic parameter validation.
 
 
 ```solidity

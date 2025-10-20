@@ -1,8 +1,8 @@
 # PendleLPOracle
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/oracles/pricefeeds/v2/PendleLPOracle.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/oracles/pricefeeds/v2/PendleLPOracle.sol)
 
 **Inherits:**
-[IOracleV2](/contracts/interfaces/IOracleV2.sol/interface.IOracleV2.md)
+[IOracleV2](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IOracleV2.sol/interface.IOracleV2.md)
 
 
 ## State Variables
@@ -11,7 +11,7 @@ The Chainlink price feed for asset pricing
 
 
 ```solidity
-IOracleV2 public immutable FEED_ASSET;
+IOracleV2 public immutable FEED_ASSET
 ```
 
 
@@ -20,7 +20,7 @@ The Pendle market interface
 
 
 ```solidity
-IPMarket public immutable PENDLE_MARKET;
+IPMarket public immutable PENDLE_MARKET
 ```
 
 
@@ -29,7 +29,7 @@ TWAP duration in seconds
 
 
 ```solidity
-uint32 public immutable TWAP_DURATION;
+uint32 public immutable TWAP_DURATION
 ```
 
 
@@ -40,7 +40,7 @@ Constructor for LP oracle with Chainlink interface
 
 
 ```solidity
-constructor(address _pendleMarketAddress, IOracleV2 _priceFeedAsset, uint32 _twapDuration);
+constructor(address _pendleMarketAddress, IOracleV2 _priceFeedAsset, uint32 _twapDuration) ;
 ```
 **Parameters**
 
@@ -70,7 +70,7 @@ function asset() external view override returns (IERC20Metadata);
 
 Get the price of an asset for a given amount
 
-*If the asset is an LP token, the RZR and USD amounts are the amounts of RZR and USD in the LP*
+If the asset is an LP token, the RZR and USD amounts are the amounts of RZR and USD in the LP
 
 
 ```solidity
@@ -99,11 +99,11 @@ function getPriceForAmount(uint256 amount)
 
 Get the LP to asset rate using Pendle's LP oracle library
 
-*This function simulates hypothetical AMM trades using PT oracle TWAP data*
+This function simulates hypothetical AMM trades using PT oracle TWAP data
 
-*The LP oracle inherently uses PT oracle through PendleLpOracleLib internal calls*
+The LP oracle inherently uses PT oracle through PendleLpOracleLib internal calls
 
-*Includes built-in insolvency protection for both LP and underlying assets*
+Includes built-in insolvency protection for both LP and underlying assets
 
 
 ```solidity
@@ -120,9 +120,9 @@ function getLpToAssetRate() public view returns (uint256);
 
 Get the LP to SY rate instead of LP to asset rate
 
-*Alternative pricing method for different use cases*
+Alternative pricing method for different use cases
 
-*SY (Standardized Yield) is the interest-bearing token wrapper*
+SY (Standardized Yield) is the interest-bearing token wrapper
 
 
 ```solidity

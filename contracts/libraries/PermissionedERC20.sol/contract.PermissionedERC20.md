@@ -1,15 +1,15 @@
 # PermissionedERC20
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/libraries/PermissionedERC20.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/libraries/PermissionedERC20.sol)
 
 **Inherits:**
-ERC20Votes, [IPermissionedERC20](/contracts/interfaces/IPermissionedERC20.sol/interface.IPermissionedERC20.md)
+ERC20Votes, [IPermissionedERC20](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IPermissionedERC20.sol/interface.IPermissionedERC20.md)
 
 
 ## State Variables
 ### __decimals
 
 ```solidity
-uint8 private immutable __decimals;
+uint8 private immutable __decimals
 ```
 
 
@@ -18,7 +18,7 @@ The staking contract
 
 
 ```solidity
-address public permissionedContract;
+address public permissionedContract
 ```
 
 
@@ -27,18 +27,18 @@ address public permissionedContract;
 
 Modifier to check if the caller is the staking contract
 
-*This modifier is only callable by the staking contract*
+This modifier is only callable by the staking contract
 
 
 ```solidity
-modifier onlyPermissionedContract();
+modifier onlyPermissionedContract() ;
 ```
 
 ### constructor
 
 Constructor
 
-*This function is only callable once*
+This function is only callable once
 
 
 ```solidity
@@ -75,7 +75,7 @@ function decimals() public view override returns (uint8);
 
 Mint function is only callable by the staking contract
 
-*This function is only callable by the staking contract*
+This function is only callable by the staking contract
 
 
 ```solidity
@@ -93,7 +93,7 @@ function mint(address to, uint256 amount) external onlyPermissionedContract;
 
 Burn function is not allowed
 
-*This function is not allowed*
+This function is not allowed
 
 
 ```solidity
@@ -111,7 +111,7 @@ function burn(address from, uint256 amount) external onlyPermissionedContract;
 
 Transfer function is only callable by the staking contract
 
-*This function is only callable by the staking contract*
+This function is only callable by the staking contract
 
 
 ```solidity
@@ -130,7 +130,7 @@ function transferPermissioned(address from, address to, uint256 amount) external
 
 Transfer function is not allowed
 
-*This function is not allowed*
+This function is not allowed
 
 
 ```solidity
@@ -154,7 +154,7 @@ function transfer(address to, uint256 value) public override(ERC20, IERC20) retu
 
 Transfer function is not allowed
 
-*This function is not allowed*
+This function is not allowed
 
 
 ```solidity

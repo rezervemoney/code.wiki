@@ -1,8 +1,8 @@
 # WhitelistedHook
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/periphery/euler/WhitelistedHook.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/periphery/euler/WhitelistedHook.sol)
 
 **Inherits:**
-[BaseHookTarget](/contracts/periphery/euler/BaseHookTarget.sol/abstract.BaseHookTarget.md), [SelectorAccessControl](/contracts/periphery/euler/SelectorAccessControl.sol/abstract.SelectorAccessControl.md)
+[BaseHookTarget](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/periphery/euler/BaseHookTarget.sol/abstract.BaseHookTarget.md), [SelectorAccessControl](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/periphery/euler/SelectorAccessControl.sol/abstract.SelectorAccessControl.md)
 
 **Author:**
 Euler Labs (https://www.eulerlabs.com/)
@@ -19,7 +19,7 @@ The role for privileged accounts that can bypass the Keyring credential check
 
 
 ```solidity
-bytes32 public constant PRIVILEGED_ACCOUNT_ROLE = keccak256("PRIVILEGED_ACCOUNT_ROLE");
+bytes32 public constant PRIVILEGED_ACCOUNT_ROLE = keccak256("PRIVILEGED_ACCOUNT_ROLE")
 ```
 
 
@@ -28,7 +28,7 @@ The loyalty list contract used for credential checking
 
 
 ```solidity
-ILoyaltyList public immutable loyaltyList;
+ILoyaltyList public immutable loyaltyList
 ```
 
 
@@ -212,7 +212,7 @@ function pullDebt(uint256, address from) external view;
 
 Checks if the EVC owner of the account has valid Keyring credential
 
-*If the EVC owner is not registered yet, the account is assumed to be the owner*
+If the EVC owner is not registered yet, the account is assumed to be the owner
 
 
 ```solidity
@@ -236,7 +236,7 @@ function checkCredential(address account) public view returns (bool);
 Checks if the EVC owner of the account has a valid Keyring credential or the account has the wildcard
 role
 
-*For the Keyring credential, if the EVC owner is not registered yet, the account is assumed to be the owner*
+For the Keyring credential, if the EVC owner is not registered yet, the account is assumed to be the owner
 
 
 ```solidity
@@ -259,7 +259,7 @@ function checkKeyringCredentialOrWildCard(address account) external view returns
 
 Authenticates both the caller and the specified account for access control
 
-*This function checks if either the caller or the account owner are authorized to call the function*
+This function checks if either the caller or the account owner are authorized to call the function
 
 
 ```solidity
@@ -276,9 +276,9 @@ function _authenticateCallerAndAccount(address account) internal view;
 
 Retrieves the message sender in the context of the EVC or calling vault.
 
-*If the caller is a vault deployed by the recognized EVault factory, this function extracts the real
+If the caller is a vault deployed by the recognized EVault factory, this function extracts the real
 caller address from the calldata. Otherwise, this function returns the account on behalf of which the current
-operation is being performed, which is either msg.sender or the account authenticated by the EVC.*
+operation is being performed, which is either msg.sender or the account authenticated by the EVC.
 
 
 ```solidity

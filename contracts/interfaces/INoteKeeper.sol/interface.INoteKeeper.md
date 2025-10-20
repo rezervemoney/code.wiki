@@ -1,5 +1,5 @@
 # INoteKeeper
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/interfaces/INoteKeeper.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/interfaces/INoteKeeper.sol)
 
 
 ## Functions
@@ -50,11 +50,11 @@ function pendingFor(address _user, uint256 _index) external view returns (uint25
 
 ```solidity
 struct Note {
-    uint256 payout;
-    uint48 created;
-    uint48 matured;
-    uint48 redeemed;
-    uint48 marketID;
+    uint256 payout; // gOHM remaining to be paid
+    uint48 created; // time market was created
+    uint48 matured; // timestamp when market is matured
+    uint48 redeemed; // time market was redeemed
+    uint48 marketID; // market ID of deposit. uint48 to avoid adding a slot.
 }
 ```
 

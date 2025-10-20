@@ -1,8 +1,8 @@
 # Staking4626L2
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/periphery/bridge/Staking4626L2.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/periphery/bridge/Staking4626L2.sol)
 
 **Inherits:**
-[IStaking4626L2](/contracts/interfaces/IStaking4626L2.sol/interface.IStaking4626L2.md), [OFTProxy](/contracts/periphery/oft/OFTProxy.sol/abstract.OFTProxy.md), [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md)
+[IStaking4626L2](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IStaking4626L2.sol/interface.IStaking4626L2.md), [OFTProxy](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/periphery/oft/OFTProxy.sol/abstract.OFTProxy.md), [AppAccessControlled](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md)
 
 
 ## State Variables
@@ -11,7 +11,7 @@ The rate of the staking
 
 
 ```solidity
-uint256 public rate;
+uint256 public rate
 ```
 
 
@@ -20,18 +20,18 @@ The deposit fee
 
 
 ```solidity
-uint256 public depositFee;
+uint256 public depositFee
 ```
 
 
 ### underlying
 The underlying token
 
-*This is the token that is being staked*
+This is the token that is being staked
 
 
 ```solidity
-IERC20 public underlying;
+IERC20 public underlying
 ```
 
 
@@ -40,7 +40,7 @@ Total fees collected from deposits
 
 
 ```solidity
-uint256 public totalFeesCollected;
+uint256 public totalFeesCollected
 ```
 
 
@@ -49,7 +49,7 @@ The last time the rate was updated
 
 
 ```solidity
-uint256 public lastRateUpdated;
+uint256 public lastRateUpdated
 ```
 
 
@@ -120,235 +120,279 @@ function setDepositFee(uint256 _depositFee) external onlyGovernor;
 
 ### convertToAssets
 
-Returns the amount of assets that the Vault would exchange for the amount of shares provided, in an ideal
-scenario where all the conditions are met.
-
-*
-- MUST NOT be inclusive of any fees that are charged against assets in the Vault.
-- MUST NOT show any variations depending on the caller.
-- MUST NOT reflect slippage or other on-chain conditions, when performing the actual exchange.
-- MUST NOT revert.
-NOTE: This calculation MAY NOT reflect the “per-user” price-per-share, and instead should reflect the
-“average-user’s” price-per-share, meaning what the average user should expect to see when exchanging to and
-from.*
+Calculate amount of assets corresponding to the requested shares amount
 
 
 ```solidity
 function convertToAssets(uint256 shares) public view returns (uint256);
 ```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`shares`|`uint256`|Amount of shares to convert|
+
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`<none>`|`uint256`|The amount of assets|
+
 
 ### convertToShares
 
-Returns the amount of shares that the Vault would exchange for the amount of assets provided, in an ideal
-scenario where all the conditions are met.
-
-*
-- MUST NOT be inclusive of any fees that are charged against assets in the Vault.
-- MUST NOT show any variations depending on the caller.
-- MUST NOT reflect slippage or other on-chain conditions, when performing the actual exchange.
-- MUST NOT revert.
-NOTE: This calculation MAY NOT reflect the “per-user” price-per-share, and instead should reflect the
-“average-user’s” price-per-share, meaning what the average user should expect to see when exchanging to and
-from.*
+Calculate amount of shares corresponding to the requested assets amount
 
 
 ```solidity
 function convertToShares(uint256 assets) public view returns (uint256);
 ```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`assets`|`uint256`|Amount of assets to convert|
+
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`<none>`|`uint256`|The amount of shares|
+
 
 ### maxDeposit
 
-Returns the maximum amount of the underlying asset that can be deposited into the Vault for the receiver,
-through a deposit call.
-
-*
-- MUST return a limited value if receiver is subject to some deposit limit.
-- MUST return 2 ** 256 - 1 if there is no limit on the maximum amount of assets that may be deposited.
-- MUST NOT revert.*
+Fetch the maximum amount of assets a user can deposit
 
 
 ```solidity
 function maxDeposit(address) external pure returns (uint256);
 ```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`<none>`|`address`||
+
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`<none>`|`uint256`|The max amount of assets the account can deposit|
+
 
 ### maxMint
 
-Returns the maximum amount of the Vault shares that can be minted for the receiver, through a mint call.
-
-*
-- MUST return a limited value if receiver is subject to some mint limit.
-- MUST return 2 ** 256 - 1 if there is no limit on the maximum amount of shares that may be minted.
-- MUST NOT revert.*
+Fetch the maximum amount of shares a user can mint
 
 
 ```solidity
 function maxMint(address) external pure returns (uint256);
 ```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`<none>`|`address`||
+
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`<none>`|`uint256`|The max amount of shares the account can mint|
+
 
 ### maxWithdraw
 
-Returns the maximum amount of the underlying asset that can be withdrawn from the owner balance in the
-Vault, through a withdraw call.
-
-*
-- MUST return a limited value if owner is subject to some withdrawal limit or timelock.
-- MUST NOT revert.*
+Fetch the maximum amount of assets a user is allowed to withdraw
 
 
 ```solidity
 function maxWithdraw(address) external pure returns (uint256);
 ```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`<none>`|`address`||
+
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`<none>`|`uint256`|The maximum amount of assets the owner is allowed to withdraw|
+
 
 ### maxRedeem
 
-Returns the maximum amount of Vault shares that can be redeemed from the owner balance in the Vault,
-through a redeem call.
-
-*
-- MUST return a limited value if owner is subject to some withdrawal limit or timelock.
-- MUST return balanceOf(owner) if owner is not subject to any withdrawal limit or timelock.
-- MUST NOT revert.*
+Fetch the maximum amount of shares a user is allowed to redeem for assets
 
 
 ```solidity
 function maxRedeem(address) external pure returns (uint256);
 ```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`<none>`|`address`||
+
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`<none>`|`uint256`|The maximum amount of shares the owner is allowed to redeem|
+
 
 ### asset
 
-Returns the address of the underlying token used for the Vault for accounting, depositing, and withdrawing.
-
-*
-- MUST be an ERC-20 token contract.
-- MUST NOT revert.*
+Vault's underlying asset
 
 
 ```solidity
 function asset() external view returns (address);
 ```
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`<none>`|`address`|The vault's underlying asset|
+
 
 ### previewDeposit
 
-Allows an on-chain or off-chain user to simulate the effects of their deposit at the current block, given
-current on-chain conditions.
-
-*
-- MUST return as close to and no more than the exact amount of Vault shares that would be minted in a deposit
-call in the same transaction. I.e. deposit should return the same or more shares as previewDeposit if called
-in the same transaction.
-- MUST NOT account for deposit limits like those returned from maxDeposit and should always act as though the
-deposit would be accepted, regardless if the user has enough tokens approved, etc.
-- MUST be inclusive of deposit fees. Integrators should be aware of the existence of deposit fees.
-- MUST NOT revert.
-NOTE: any unfavorable discrepancy between convertToShares and previewDeposit SHOULD be considered slippage in
-share price or some other type of condition, meaning the depositor will lose assets by depositing.*
+Calculate an amount of shares that would be created by depositing assets
 
 
 ```solidity
 function previewDeposit(uint256 assets) external view returns (uint256);
 ```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`assets`|`uint256`|Amount of assets deposited|
+
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`<none>`|`uint256`|Amount of shares received|
+
 
 ### previewMint
 
-Allows an on-chain or off-chain user to simulate the effects of their mint at the current block, given
-current on-chain conditions.
-
-*
-- MUST return as close to and no fewer than the exact amount of assets that would be deposited in a mint call
-in the same transaction. I.e. mint should return the same or fewer assets as previewMint if called in the
-same transaction.
-- MUST NOT account for mint limits like those returned from maxMint and should always act as though the mint
-would be accepted, regardless if the user has enough tokens approved, etc.
-- MUST be inclusive of deposit fees. Integrators should be aware of the existence of deposit fees.
-- MUST NOT revert.
-NOTE: any unfavorable discrepancy between convertToAssets and previewMint SHOULD be considered slippage in
-share price or some other type of condition, meaning the depositor will lose assets by minting.*
+Calculate an amount of assets that would be required to mint requested amount of shares
 
 
 ```solidity
 function previewMint(uint256 shares) external view returns (uint256);
 ```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`shares`|`uint256`|Amount of shares to be minted|
+
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`<none>`|`uint256`|Required amount of assets|
+
 
 ### previewWithdraw
 
-Allows an on-chain or off-chain user to simulate the effects of their withdrawal at the current block,
-given current on-chain conditions.
-
-*
-- MUST return as close to and no fewer than the exact amount of Vault shares that would be burned in a withdraw
-call in the same transaction. I.e. withdraw should return the same or fewer shares as previewWithdraw if
-called
-in the same transaction.
-- MUST NOT account for withdrawal limits like those returned from maxWithdraw and should always act as though
-the withdrawal would be accepted, regardless if the user has enough shares, etc.
-- MUST be inclusive of withdrawal fees. Integrators should be aware of the existence of withdrawal fees.
-- MUST NOT revert.
-NOTE: any unfavorable discrepancy between convertToShares and previewWithdraw SHOULD be considered slippage in
-share price or some other type of condition, meaning the depositor will lose assets by depositing.*
+Calculate the amount of shares that will be burned when withdrawing requested amount of assets
 
 
 ```solidity
 function previewWithdraw(uint256 assets) external view returns (uint256);
 ```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`assets`|`uint256`|Amount of assets withdrawn|
+
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`<none>`|`uint256`|Amount of shares burned|
+
 
 ### previewRedeem
 
-Allows an on-chain or off-chain user to simulate the effects of their redeemption at the current block,
-given current on-chain conditions.
-
-*
-- MUST return as close to and no more than the exact amount of assets that would be withdrawn in a redeem call
-in the same transaction. I.e. redeem should return the same or more assets as previewRedeem if called in the
-same transaction.
-- MUST NOT account for redemption limits like those returned from maxRedeem and should always act as though the
-redemption would be accepted, regardless if the user has enough shares, etc.
-- MUST be inclusive of withdrawal fees. Integrators should be aware of the existence of withdrawal fees.
-- MUST NOT revert.
-NOTE: any unfavorable discrepancy between convertToAssets and previewRedeem SHOULD be considered slippage in
-share price or some other type of condition, meaning the depositor will lose assets by redeeming.*
+Calculate the amount of assets that will be transferred when redeeming requested amount of shares
 
 
 ```solidity
 function previewRedeem(uint256 shares) external view returns (uint256);
 ```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`shares`|`uint256`|Amount of shares redeemed|
+
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`<none>`|`uint256`|Amount of assets transferred|
+
 
 ### deposit
 
-Mints shares Vault shares to receiver by depositing exactly amount of underlying tokens.
+Transfer requested amount of underlying tokens from sender to the vault pool in return for shares
 
-*
-- MUST emit the Deposit event.
-- MAY support an additional flow in which the underlying tokens are owned by the Vault contract before the
-deposit execution, and are accounted for during deposit.
-- MUST revert if all of assets cannot be deposited (due to deposit limit being reached, slippage, the user not
-approving enough underlying tokens to the Vault contract, etc).
-NOTE: most implementations will require pre-approval of the Vault with the Vault’s underlying asset token.*
+Deposit will round down the amount of assets that are converted to shares. To prevent losses consider using
+mint instead.
 
 
 ```solidity
 function deposit(uint256 assets, address receiver) external returns (uint256 shares);
 ```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`assets`|`uint256`||
+|`receiver`|`address`|An account to receive the shares|
+
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`shares`|`uint256`|Amount of shares minted|
+
 
 ### mint
 
-Mints exactly shares Vault shares to receiver by depositing amount of underlying tokens.
-
-*
-- MUST emit the Deposit event.
-- MAY support an additional flow in which the underlying tokens are owned by the Vault contract before the mint
-execution, and are accounted for during mint.
-- MUST revert if all of shares cannot be minted (due to deposit limit being reached, slippage, the user not
-approving enough underlying tokens to the Vault contract, etc).
-NOTE: most implementations will require pre-approval of the Vault with the Vault’s underlying asset token.*
+Transfer underlying tokens from sender to the vault pool in return for requested amount of shares
 
 
 ```solidity
 function mint(uint256 shares, address receiver) external returns (uint256 assets);
 ```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`shares`|`uint256`||
+|`receiver`|`address`|An account to receive the shares|
+
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`assets`|`uint256`|Amount of assets deposited|
+
 
 ### _processDeposit
 
-*Internal function to process deposits and mints*
+Internal function to process deposits and mints
 
 
 ```solidity
@@ -368,53 +412,64 @@ function _processDeposit(address caller, address receiver, uint256 assets, uint2
 
 ### withdraw
 
-Burns shares from owner and sends exactly assets of underlying tokens to receiver.
-
-*
-- MUST emit the Withdraw event.
-- MAY support an additional flow in which the underlying tokens are owned by the Vault contract before the
-withdraw execution, and are accounted for during withdraw.
-- MUST revert if all of assets cannot be withdrawn (due to withdrawal limit being reached, slippage, the owner
-not having enough shares, etc).
-Note that some implementations will require pre-requesting to the Vault before a withdrawal may be performed.
-Those methods should be performed separately.*
+Transfer requested amount of underlying tokens from the vault and decrease account's shares balance
 
 
 ```solidity
 function withdraw(uint256, address, address) external pure returns (uint256);
 ```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`<none>`|`uint256`||
+|`<none>`|`address`||
+|`<none>`|`address`||
+
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`<none>`|`uint256`|Amount of shares burned|
+
 
 ### redeem
 
-Burns exactly shares from owner and sends assets of underlying tokens to receiver.
-
-*
-- MUST emit the Withdraw event.
-- MAY support an additional flow in which the underlying tokens are owned by the Vault contract before the
-redeem execution, and are accounted for during redeem.
-- MUST revert if all of shares cannot be redeemed (due to withdrawal limit being reached, slippage, the owner
-not having enough shares, etc).
-NOTE: some implementations will require pre-requesting to the Vault before a withdrawal may be performed.
-Those methods should be performed separately.*
+Burn requested shares and transfer corresponding underlying tokens from the vault to the receiver
 
 
 ```solidity
 function redeem(uint256, address, address) external pure returns (uint256);
 ```
+**Parameters**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`<none>`|`uint256`||
+|`<none>`|`address`||
+|`<none>`|`address`||
+
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`<none>`|`uint256`|Amount of assets transferred|
+
 
 ### totalAssets
 
-Returns the total amount of the underlying asset that is “managed” by Vault.
-
-*
-- SHOULD include any compounding that occurs from yield.
-- MUST be inclusive of any fees that are charged against assets in the Vault.
-- MUST NOT revert.*
+Total amount of managed assets, cash and borrows
 
 
 ```solidity
 function totalAssets() external view returns (uint256);
 ```
+**Returns**
+
+|Name|Type|Description|
+|----|----|-----------|
+|`<none>`|`uint256`|The total amount of assets|
+
 
 ### _debit
 
@@ -431,6 +486,14 @@ function _debit(address _from, uint256 _amountLD, uint256 _minAmountLD, uint32 _
 
 
 ```solidity
-function _credit(address _to, uint256 _amountLD, uint32) internal virtual override returns (uint256 amountReceivedLD);
+function _credit(
+    address _to,
+    uint256 _amountLD,
+    uint32 /*_srcEid*/
+)
+    internal
+    virtual
+    override
+    returns (uint256 amountReceivedLD);
 ```
 

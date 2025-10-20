@@ -1,40 +1,40 @@
 # AppStaking
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/core/AppStaking.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/core/AppStaking.sol)
 
 **Inherits:**
-[IAppStaking](/contracts/interfaces/IAppStaking.sol/interface.IAppStaking.md), [AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), ERC721EnumerableUpgradeable, ReentrancyGuardUpgradeable
+[IAppStaking](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IAppStaking.sol/interface.IAppStaking.md), [AppAccessControlled](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md), ERC721EnumerableUpgradeable, ReentrancyGuardUpgradeable
 
 Implementation of the staking system that allows users to stake RZR tokens and earn rewards
 
-*This contract handles staking positions as NFTs, with harberger tax and reward distribution*
+This contract handles staking positions as NFTs, with harberger tax and reward distribution
 
 
 ## State Variables
 ### EPOCH_DURATION
 
 ```solidity
-uint256 public immutable EPOCH_DURATION = 23.5 hours;
+uint256 public immutable EPOCH_DURATION = 23.5 hours
 ```
 
 
 ### appToken
 
 ```solidity
-IERC20 public override appToken;
+IERC20 public override appToken
 ```
 
 
 ### trackingToken
 
 ```solidity
-IPermissionedERC20 public trackingToken;
+IPermissionedERC20 public trackingToken
 ```
 
 
 ### lastId
 
 ```solidity
-uint256 public lastId;
+uint256 public lastId
 ```
 
 
@@ -43,7 +43,7 @@ Gets the current reward rate
 
 
 ```solidity
-uint256 public periodFinish;
+uint256 public periodFinish
 ```
 
 
@@ -52,7 +52,7 @@ Gets the current reward rate
 
 
 ```solidity
-uint256 public rewardRate;
+uint256 public rewardRate
 ```
 
 
@@ -61,7 +61,7 @@ Gets the last time rewards were applicable
 
 
 ```solidity
-uint256 public lastUpdateTime;
+uint256 public lastUpdateTime
 ```
 
 
@@ -70,7 +70,7 @@ Gets the current reward per token rate
 
 
 ```solidity
-uint256 public rewardPerTokenStored;
+uint256 public rewardPerTokenStored
 ```
 
 
@@ -79,7 +79,7 @@ Gets the total amount of tokens staked
 
 
 ```solidity
-uint256 public override totalStaked;
+uint256 public override totalStaked
 ```
 
 
@@ -88,21 +88,21 @@ Gets the address of the burner contract
 
 
 ```solidity
-address public override burner;
+address public override burner
 ```
 
 
 ### _positions
 
 ```solidity
-mapping(uint256 => Position) private _positions;
+mapping(uint256 => Position) private _positions
 ```
 
 
 ### _variables
 
 ```solidity
-Variables private _variables;
+Variables private _variables
 ```
 
 
@@ -623,8 +623,8 @@ function _claimRewards(uint256 tokenId) internal returns (uint256 reward);
 
 Hooks into ERC721 transfers/mints/burns to keep trackingToken in sync.
 
-*When a position NFT moves between addresses, burn tracking tokens from the sender and mint to the receiver
-equivalent to the position.amount. Mints and burns keep their existing behaviour.*
+When a position NFT moves between addresses, burn tracking tokens from the sender and mint to the receiver
+equivalent to the position.amount. Mints and burns keep their existing behaviour.
 
 
 ```solidity

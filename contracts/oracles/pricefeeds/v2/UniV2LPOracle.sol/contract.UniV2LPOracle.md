@@ -1,26 +1,26 @@
 # UniV2LPOracle
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/oracles/pricefeeds/v2/UniV2LPOracle.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/oracles/pricefeeds/v2/UniV2LPOracle.sol)
 
 **Inherits:**
-[IOracleV2](/contracts/interfaces/IOracleV2.sol/interface.IOracleV2.md)
+[IOracleV2](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/interfaces/IOracleV2.sol/interface.IOracleV2.md)
 
 An oracle for a Uniswap V2 LP token.
 
-*This oracle is used to get the price of a Uniswap V2 LP token in RZR and USD.*
+This oracle is used to get the price of a Uniswap V2 LP token in RZR and USD.
 
 
 ## State Variables
 ### amm
 
 ```solidity
-IUniswapV2Pair public amm;
+IUniswapV2Pair public amm
 ```
 
 
 ### appOracle
 
 ```solidity
-IAppOracle public appOracle;
+IAppOracle public appOracle
 ```
 
 
@@ -29,7 +29,7 @@ The asset
 
 
 ```solidity
-IERC20Metadata public immutable asset;
+IERC20Metadata public immutable asset
 ```
 
 
@@ -38,14 +38,14 @@ IERC20Metadata public immutable asset;
 
 
 ```solidity
-constructor(address _uniV2LP, IAppOracle _appOracle);
+constructor(address _uniV2LP, IAppOracle _appOracle) ;
 ```
 
 ### getPriceForAmount
 
 Get the price of an asset for a given amount
 
-*If the asset is an LP token, the RZR and USD amounts are the amounts of RZR and USD in the LP*
+If the asset is an LP token, the RZR and USD amounts are the amounts of RZR and USD in the LP
 
 
 ```solidity

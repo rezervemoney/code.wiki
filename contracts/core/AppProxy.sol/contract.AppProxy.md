@@ -1,5 +1,5 @@
 # AppProxy
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/core/AppProxy.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/core/AppProxy.sol)
 
 **Inherits:**
 ERC1967Proxy
@@ -9,7 +9,7 @@ ERC1967Proxy
 ### _admin
 
 ```solidity
-address private immutable _admin;
+address private immutable _admin
 ```
 
 
@@ -23,7 +23,7 @@ constructor(address logic_, address admin_, bytes memory data_) payable ERC1967P
 
 ### proxyAdmin
 
-*Returns the admin of this proxy.*
+Returns the admin of this proxy.
 
 
 ```solidity
@@ -32,7 +32,7 @@ function proxyAdmin() public view virtual returns (address);
 
 ### implementation
 
-*Returns the implementation address of the proxy.*
+Returns the implementation address of the proxy.
 
 
 ```solidity
@@ -41,7 +41,7 @@ function implementation() public view virtual returns (address);
 
 ### _fallback
 
-*If caller is the admin process the call internally, otherwise transparently fallback to the proxy behavior.*
+If caller is the admin process the call internally, otherwise transparently fallback to the proxy behavior.
 
 
 ```solidity
@@ -50,9 +50,9 @@ function _fallback() internal virtual override;
 
 ### _dispatchUpgradeToAndCall
 
-*Upgrade the implementation of the proxy. See [ERC1967Utils-upgradeToAndCall](/lib/euler-vault-kit/lib/openzeppelin-contracts/contracts/proxy/utils/UUPSUpgradeable.sol/abstract.UUPSUpgradeable.md#upgradetoandcall).
+Upgrade the implementation of the proxy. See [ERC1967Utils-upgradeToAndCall](//home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/node_modules/@openzeppelin/contracts/proxy/ERC1967/ERC1967Utils.sol/library.ERC1967Utils.md#upgradetoandcall).
 Requirements:
-- If `data` is empty, `msg.value` must be zero.*
+- If `data` is empty, `msg.value` must be zero.
 
 
 ```solidity
@@ -61,7 +61,7 @@ function _dispatchUpgradeToAndCall() private;
 
 ## Errors
 ### ProxyDeniedAdminAccess
-*The proxy caller is the current admin, and can't fallback to the proxy target.*
+The proxy caller is the current admin, and can't fallback to the proxy target.
 
 
 ```solidity

@@ -1,22 +1,22 @@
 # AppStakingMigrator
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/periphery/misc/AppStakingMigrator.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/periphery/misc/AppStakingMigrator.sol)
 
 **Inherits:**
-[AppAccessControlled](/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md)
+[AppAccessControlled](/home/runner/work/contracts-rezerve/contracts-rezerve/docs/src/contracts/core/AppAccessControlled.sol/abstract.AppAccessControlled.md)
 
 
 ## State Variables
 ### staking
 
 ```solidity
-IAppStakingMigrator public immutable staking;
+IAppStakingMigrator public immutable staking
 ```
 
 
 ### migrated
 
 ```solidity
-mapping(uint256 => bool) public migrated;
+mapping(uint256 => bool) public migrated
 ```
 
 
@@ -25,7 +25,7 @@ mapping(uint256 => bool) public migrated;
 
 
 ```solidity
-constructor(address _staking, address _authority);
+constructor(address _staking, address _authority) ;
 ```
 
 ### migratePositions

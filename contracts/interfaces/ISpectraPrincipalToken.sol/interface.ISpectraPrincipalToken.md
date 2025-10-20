@@ -1,5 +1,5 @@
 # ISpectraPrincipalToken
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/801c0081d61a80c14604e3bfa7d0ef4b2b9b272b/contracts/interfaces/ISpectraPrincipalToken.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/ff1853eaf91e5cfac4e81f88812c22cd21c06892/contracts/interfaces/ISpectraPrincipalToken.sol)
 
 **Inherits:**
 IERC20
@@ -17,7 +17,7 @@ function initialize(address _ibt, uint256 _duration, address initialAuthority) e
 
 Toggle Pause
 
-*Should only be called in extraordinary situations by the admin of the contract*
+Should only be called in extraordinary situations by the admin of the contract
 
 
 ```solidity
@@ -28,7 +28,7 @@ function pause() external;
 
 Toggle UnPause
 
-*Should only be called in extraordinary situations by the admin of the contract*
+Should only be called in extraordinary situations by the admin of the contract
 
 
 ```solidity
@@ -208,7 +208,9 @@ and sends assets to receiver
 
 
 ```solidity
-function redeem(uint256 shares, address receiver, address owner, uint256 minAssets) external returns (uint256 assets);
+function redeem(uint256 shares, address receiver, address owner, uint256 minAssets)
+    external
+    returns (uint256 assets);
 ```
 **Parameters**
 
