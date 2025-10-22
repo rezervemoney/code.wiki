@@ -1,5 +1,5 @@
 # IUSDTreasury
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/a5111dde26f1cf544b5d804b2d375cd7f034ab89/contracts/interfaces/IUSDTreasury.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/08887ae15caaa808d19c0099a63e3cb8eba089d6/contracts/interfaces/IUSDTreasury.sol)
 
 Interface for USDR Treasury that manages asset-backed stablecoin operations
 
