@@ -1,5 +1,5 @@
 # IAppAuthority
-[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/4eaf41c1d58147ae967907d99621cd8bad0bd43c/contracts/interfaces/IAppAuthority.sol)
+[Git Source](https://github.com/vezuresdotxyz/contracts-rezerve/blob/05654aa56fc7215e7a856df3b4891a1b91706350/contracts/interfaces/IAppAuthority.sol)
 
 Interface for managing different roles and authorities in the application
 
